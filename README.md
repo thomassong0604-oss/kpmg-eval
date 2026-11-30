@@ -1,6 +1,6 @@
 # kpmg-eval — Evaluation & Testing workstream (KPMG × Columbia QMSS)
 
-**Final version: tag `final-2026-11-30` (code freeze 11/30).** After the freeze only bug fixes go to `main`.
+**Final version: tag `final-2026-11-30`, which is the last commit on `main` dated 2026-11-30 (code freeze).** After the freeze only bug fixes go to `main`.
 
 ## What this part does and how it connects
 
@@ -24,7 +24,7 @@ Python 3.11 or later (run here on 3.13). Each week folder is self-contained; Wee
 
 ```bash
 git clone https://github.com/thomassong0604-oss/kpmg-eval && cd kpmg-eval
-git checkout final-2026-11-30
+git checkout final-2026-11-30        # or the last commit on main dated 2026-11-30
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r "Week 8/requirements.txt"
 
