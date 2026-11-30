@@ -195,3 +195,15 @@ Hi Xiangxinrui, thank you for fixing the template so quickly, and for keeping A,
 2. One gap, in case you want to close it. The rule fires on the word "attributable", which covers the 5 net-income cases. The 2 equity cases have headings that name the company without that word: "Total McKesson Corporation stockholders' deficit" and "Total Republic Services, Inc. stockholders' equity". By a rough pattern match about 200 equity rows from 48 companies look like that. A possible rule: when an equity heading names the company or says "common shareholders", ask for "total shareholders' equity attributable to <company>". Your call, and only for later sets.
 
 3. Set A and the frozen-against-full comparison are still to come from us. Sorry for the wait.
+
+## Slack reply to RAG (Xiangxinrui), PR #44, 11/30 (draft)
+
+Hi Xiangxinrui, that was fast, thank you! We ran the new rule on the 11/16 metric rows and it does what you describe.
+
+1. Your counts reproduce: 370 of 2,168 equity rows from 99 companies, and net income unchanged at 427. Both of our equity cases (McKesson and Republic Services) are now caught.
+2. What the rule leaves as generic is right: the plain totals, plus rows with no heading, which have no linked cell and so cannot enter a set anyway.
+3. Two small notes, no action needed from our side:
+- The docstring of attributable_line() still says 340 rows and 89 companies.
+- 10 rows from 4 companies have a heading that says "common" shareholders' equity (PepsiCo, UHS, EQT, Bloom Energy). They will be asked as equity "attributable to" the company, which is a slightly different line where preferred stock exists.
+
+Inverting the rule to "anything that is not a generic total" is a better design than our name matching. Set A is next from us.

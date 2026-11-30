@@ -361,6 +361,11 @@ What it says:
 30 of 2,168 equity rows, both exact. The change covers the 5 net-income cases. It does not cover the 2 equity cases, whose headings
 name the company without the word "attributable" ("Total <company> stockholders' equity"); about 200 equity rows from 48 companies
 have that form (our rough pattern match). Sets A, B and C2 were built before the change and are unaffected.
+RAG closed that gap the same day (their PR #44): every equity heading that is not a generic total is now treated as the parent's
+line. Run on the metric rows, their rule marks 370 of 2,168 equity rows from 99 companies, as they reported, and both of the equity
+cases above. The rows it leaves as generic are the plain totals ("Total stockholders' equity", "Total equity" and the like) and rows
+with no heading, which have no linked cell and so cannot enter a set. One small residue: 10 rows from 4 companies whose heading says
+"common" shareholders' equity will be asked as equity "attributable to" the company, which is not the same line if preferred stock exists.
 
 Sets A and B run on the ten core companies; Set A's return file has still not reached this workspace, so the
 frozen-against-full comparison remains open.
