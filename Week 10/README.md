@@ -408,7 +408,7 @@ What it says:
 5. **Wrong values: 2, both the consolidated-against-attributable case** of section 10 (McKesson). Across Sets A, B and C2 the reader gave
    no figure that is not in the filing.
 6. **Apple is the weak company on both indexes** (7/15 and 8/15 with gold filters: 4 declines and 4 sign errors on the frozen index);
-   Medtronic 11/15 on both; six of the ten companies are at 14 or 15 of 15.
+   Medtronic 11/15 on both; seven of the ten companies are at 14 or 15 of 15.
 7. Against the hand-written holdout A numeric questions (28/30 = 0.933, same system, frozen index, gold filters), Set A is lower
    (0.867). The objective set draws line items evenly, including the cash-flow lines where the sign problem sits.
 

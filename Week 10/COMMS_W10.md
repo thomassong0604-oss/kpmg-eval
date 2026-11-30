@@ -229,6 +229,6 @@ Hi Xiangxinrui, Set A is scored, and thank you for your patience: the delay was 
 
 4. Where the remaining misses are
 - Sign: 9 answers on the frozen index with gold filters (capital expenditures 4, dividends 2, cost of revenue 2, current debt 1).
-- Apple: 7/15 and 8/15 with gold filters (4 declines and 4 sign errors on the frozen index). Six of the ten companies are at 14 or 15 of 15.
+- Apple: 7/15 and 8/15 with gold filters (4 declines and 4 sign errors on the frozen index). Seven of the ten companies are at 14 or 15 of 15.
 
 That completes A, B and C2 from our side. Thank you for running everything so carefully.
