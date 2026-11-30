@@ -185,3 +185,13 @@ Hi Xiangxinrui, thank you, C2 is scored. All six files match your checksums, the
 3. The data issue you recorded at 5fbc9a0: 3 questions in C2 are from those six companies, and all 3 are answered correctly, so it did not affect this run. Thank you for writing it down before opening the file.
 
 4. Set A: the official score and the frozen-against-full comparison still follow from us.
+
+## Slack reply to RAG (Xiangxinrui), template fix, 11/30 (draft)
+
+Hi Xiangxinrui, thank you for fixing the template so quickly, and for keeping A, B and C2 rebuildable at 6b7d53b.
+
+1. We checked PR #42 against the metric rows and your counts are exact: 427 of 2,141 net-income rows and 30 of 2,168 equity rows.
+
+2. One gap, in case you want to close it. The rule fires on the word "attributable", which covers the 5 net-income cases. The 2 equity cases have headings that name the company without that word: "Total McKesson Corporation stockholders' deficit" and "Total Republic Services, Inc. stockholders' equity". By a rough pattern match about 200 equity rows from 48 companies look like that. A possible rule: when an equity heading names the company or says "common shareholders", ask for "total shareholders' equity attributable to <company>". Your call, and only for later sets.
+
+3. Set A and the frozen-against-full comparison are still to come from us. Sorry for the wait.

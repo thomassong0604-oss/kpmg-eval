@@ -356,6 +356,12 @@ What it says:
 7. The known data issue RAG recorded before opening the file (missing section labels for 10 filings of six companies) touches
    3 questions in this set; all 3 are answered correctly.
 
+**Follow-up 11/30.** RAG changed the question template (their PR #42, merged 11/27): when the gold cell's heading says
+"attributable", the question now names that line. We checked their counts against the metric rows: 427 of 2,141 net-income rows and
+30 of 2,168 equity rows, both exact. The change covers the 5 net-income cases. It does not cover the 2 equity cases, whose headings
+name the company without the word "attributable" ("Total <company> stockholders' equity"); about 200 equity rows from 48 companies
+have that form (our rough pattern match). Sets A, B and C2 were built before the change and are unaffected.
+
 Sets A and B run on the ten core companies; Set A's return file has still not reached this workspace, so the
 frozen-against-full comparison remains open.
 
