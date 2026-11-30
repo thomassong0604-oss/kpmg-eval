@@ -232,3 +232,17 @@ Hi Xiangxinrui, Set A is scored, and thank you for your patience: the delay was 
 - Apple: 7/15 and 8/15 with gold filters (4 declines and 4 sign errors on the frozen index). Seven of the ten companies are at 14 or 15 of 15.
 
 That completes A, B and C2 from our side. Thank you for running everything so carefully.
+
+## Slack reply to RAG (Xiangxinrui), sets D and E, 11/30 (draft)
+
+Hi Xiangxinrui, thank you, and recording the pre-check fallback as future work is the right call: there is no independent set left to test it on. Thank you also for adding A, B and C2 to the run log.
+
+On D and E, the short answer is that the official scores for the 11/17 runs are still open, because we never received those answer files.
+
+1. Set D (messy wording). What we scored officially on 11/24 are the six arms you sent on 11/23, which are the exploratory 11/22 runs on the fixed index. For the pre-registered 11/17 run we have no AnswerBlocks, so there is no official score for it yet.
+- If you send the 11/17 file (no filters, your primary; and pre-check if you ran it), we score it within a day with the same scorer.
+- If you would rather report D from the 11/22 arms, our numbers are final: no filters 205/264 = 0.777, pre-check 217/264 = 0.822. The report should then say they come from the exploratory re-run on the fixed index, not from the pre-registered run.
+
+2. Set E (abstention). 51/51 is from your own grader. We have not received E's AnswerBlocks, so it is not an official score yet. The suite has 56 items: the 51 that must be declined, and 5 answerable twins that must be answered. Please send the file keyed by sid, and we will report declines, invented answers, false premises and the twins.
+
+So for the report: A, B, C2 and both holdout batches are final. D and E from 11/17 are final as soon as we have the two files.
