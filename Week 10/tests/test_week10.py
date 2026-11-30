@@ -136,3 +136,15 @@ def test_frozen_vs_full():
         assert x["full"]["k"] == b["configs"][cfg]["numeric_accuracy_strict"]["k"] == x["both_right"] + x["only_full_right"]
         assert sum(v["frozen"] for v in x["by_company"].values()) == x["frozen"]["k"]
         assert not a["configs"][cfg]["differs_from_rags_own_grader"]
+
+
+def test_suites_DE():
+    d = json.load(open(RES / "suites_DE_1117.json"))
+    for run, x in d["D_messy_wording"]["runs"].items():
+        n = x["numeric_accuracy"]
+        assert x["rewrites"] == 427 and x["missing"] == 0 and n["n"] == 264 == sum(v["n"] for v in x["by_perturbation"].values())
+        assert n["k"] == 264 - sum(x["numeric_labels_of_misses"].values())
+        s = d["D_messy_wording"]["same_label_as_the_1122_rerun"][run]
+        assert n["k"] - s["right_only_1117"] + s["right_only_1122"] == x["same_arm_on_fixed_index_1122"]["k"]
+    for x in d["E_abstention"]["runs"].values():
+        assert x["items"] == 56 and x["must_decline"]["n"] == 51 and x["false_premise_answered"]["n"] == 5

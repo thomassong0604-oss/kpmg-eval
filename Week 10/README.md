@@ -412,7 +412,42 @@ What it says:
 7. Against the hand-written holdout A numeric questions (28/30 = 0.933, same system, frozen index, gold filters), Set A is lower
    (0.867). The objective set draws line items evenly, including the cash-flow lines where the sign problem sits.
 
-## 12. Files
+## 12. Sets D and E, RAG's pre-registered runs of 11/17 (official score)
+
+`python scripts/score_suites_DE.py` → `results/suites_DE_1117.json`, `results/suites_DE_1117_per_item.csv`
+
+RAG ran the messy-wording suite (D, 427 rewrites) and the abstention suite (E, 56 items) once on 11/17 with `final_v1` on the frozen
+index, and sent the five answer files on 11/30 (zip SHA-256 76cd0abb…c7d4, verified). What section 2 scored on 11/24 was the
+exploratory re-run of 11/22; these are the pre-registered runs.
+
+RAG's disclosure, which belongs with every number below: these runs predate the Chroma persistence fix. About 736 of the 3,736
+vectors were re-inserted each time the index opened, so some unfiltered searches saw slightly different contexts.
+
+| Set D, 264 in-corpus number questions | 11/17 (pre-registered) | 95% interval | 11/22 re-run, fixed index | Same result on both runs |
+|---|---|---|---|---|
+| No filters (**primary**) | 208/264 = 0.788 | 0.735–0.833 | 205/264 | 259 of 264 |
+| Rule pre-check | 216/264 = 0.818 | 0.767–0.860 | 217/264 | 259 of 264 |
+| Gold filters | 231/264 = 0.875 | 0.830–0.910 | 231/264 | 264 of 264 |
+
+- Paired on 11/17: no filters against pre-check 5 and 13 (p = 0.096); pre-check against gold filters 2 and 17 (p = 0.0007).
+- All 29 unanswerable rewrites and all 9 out-of-corpus rewrites are declined in every run. With no filters 50 of the 56 number misses are declines.
+- Our counts are 2 or 3 above RAG's own grader (206, 213, 229) for the reason given in section 2: an answer that states the figure
+  in its text with an empty value field.
+- **The persistence issue moved very little.** With gold filters every one of the 264 results is identical on the two runs; in the
+  unfiltered and pre-check runs 5 of 264 differ, in both directions. The conclusions of section 2 hold on the pre-registered runs.
+
+| Set E, abstention (both runs identical) | No filters | Pre-check |
+|---|---|---|
+| Declines what it must decline | 51/51 (0.930–1.000) | 51/51 |
+| – future period / outside the corpus / not disclosed | 26/26 / 16/16 / 9/9 | same |
+| Invented answers | 0 | 0 |
+| False-premise questions answered, with the premise corrected | 5/5 | 5/5 |
+
+The five false-premise answers were read by our judge (Claude), not by a human: each one states that the premise is wrong and gives
+the correct figures. Set E is small and built by Eval from Microsoft's 10-Q and five outside companies, so 51/51 says the system
+declines these patterns, not that it never invents an answer.
+
+## 13. Files
 
 | File | What |
 |---|---|
@@ -428,6 +463,7 @@ What it says:
 | `scripts/validate_holdout_labels.py`, `results/holdout_narrative_hand_labels.json` | section 9 |
 | `results/xbrl_C2_final_v1.json`, `_per_question.csv` | section 10 |
 | `results/xbrl_A_final_v1.json`, `_per_question.csv` | section 11 |
+| `scripts/score_suites_DE.py`, `results/suites_DE_1117.json`, `_per_item.csv` | section 12 |
 | `scripts/compare_frozen_vs_full.py`, `results/xbrl_A_vs_B.json` | section 11: the same questions on the frozen and the full index |
 | `scripts/review_wrong_values.py`, `results/xbrl_wrong_value_review.json` | section 10: what the wrong values on B and C2 have in common |
 | `results/holdout_A_final_v1.json`, `_per_question.csv` | section 1 |

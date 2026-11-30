@@ -246,3 +246,21 @@ On D and E, the short answer is that the official scores for the 11/17 runs are 
 2. Set E (abstention). 51/51 is from your own grader. We have not received E's AnswerBlocks, so it is not an official score yet. The suite has 56 items: the 51 that must be declined, and 5 answerable twins that must be answered. Please send the file keyed by sid, and we will report declines, invented answers, false premises and the twins.
 
 So for the report: A, B, C2 and both holdout batches are final. D and E from 11/17 are final as soon as we have the two files.
+
+## Slack reply to RAG (Xiangxinrui), sets D and E scored, 11/30 (draft)
+
+Hi Xiangxinrui, thank you, no problem at all. The zip matches your hash and all five runs are scored. Details are in Week 10/README.md, section 12. We agree with your framing: 11/17 as the pre-registered result with the persistence note, 11/22 as the exploratory re-run.
+
+1. Set D, 11/17, 264 in-corpus number questions (official)
+- No filters (primary): 208/264 = 0.788 (95% interval 0.735 to 0.833).
+- Pre-check: 216/264 = 0.818 (0.767 to 0.860). Gold filters: 231/264 = 0.875 (0.830 to 0.910).
+- All 29 unanswerable rewrites declined in every run.
+- Our counts are 2 or 3 above your grader (206, 213, 229), for the same reason as before: answers that state the figure in the text with an empty value field.
+
+2. How much the persistence issue mattered: very little. Against the 11/22 re-run on the fixed index, the gold-filter run is identical on all 264 questions, and the no-filter and pre-check runs each differ on 5 of 264, in both directions (205 and 217 on 11/22). The conclusions do not change.
+
+3. Set E, 11/17 (official), identical for no filters and pre-check
+- Declines what it must: 51/51 (26 future period, 16 outside the corpus, 9 not disclosed). Invented answers: 0.
+- The 5 false-premise questions: all answered, and all 5 correct the premise with the right figures. That last part was read by our judge, not by a human.
+
+So everything is final for your report: holdout A and B, sets A, B, C2, D and E. Thank you for a very clean process from start to finish.
