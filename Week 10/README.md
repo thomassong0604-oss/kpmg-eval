@@ -287,8 +287,7 @@ What it says:
    one; 34 of those are prior-period questions and 34 are right, which is consistent with the same figure being printed in the
    filing whose own period it is. This differs from narrative answers (section 6), where wrong-filing answers carried the contradictions.
 
-Not yet done: Set A (the same questions on the frozen index) is run but its return file has not reached this workspace, so the
-frozen-against-full comparison, which is the point of Set B, is still open.
+The comparison with Set A (the same questions on the frozen index) is in section 11.
 
 
 ## 9. Human rating of the 23 holdout narrative answers
@@ -367,10 +366,53 @@ cases above. The rows it leaves as generic are the plain totals ("Total stockhol
 with no heading, which have no linked cell and so cannot enter a set. One small residue: 10 rows from 4 companies whose heading says
 "common" shareholders' equity will be asked as equity "attributable to" the company, which is not the same line if preferred stock exists.
 
-Sets A and B run on the ten core companies; Set A's return file has still not reached this workspace, so the
-frozen-against-full comparison remains open.
+## 11. XBRL Set A, and the frozen index against the full index (official score)
 
-## 11. Files
+`python scripts/score_objective_set.py --set A --returns private/xbrl/returns/xbrl_A_return` → `results/xbrl_A_final_v1.json`, `_per_question.csv`
+`python scripts/compare_frozen_vs_full.py` → `results/xbrl_A_vs_B.json`
+
+Set A is the 150 questions on the frozen round-1 index (20 filings, 3,736 chunks). RAG ran it on 11/25 and the files reached us
+on 11/30; the four returned files match their checksums and our grader agrees with RAG's own on all 300 answers.
+
+| Set A, frozen index | Gold filters | Pre-check filters |
+|---|---|---|
+| Numeric accuracy, strict (primary) | 130/150 = 0.867 (0.803–0.912) | 113/150 = 0.753 (0.679–0.815) |
+| Ignoring the sign on the 22 cash-outflow questions | 136/150 = 0.907 | 115/150 = 0.767 |
+| Declined an answerable question | 9 | 30 (22 of them by the pre-check, with no retrieval) |
+| Wrong answers given | 11 (9 sign, 2 value) | 7 (6 sign, 1 value) |
+| Accuracy when it answers | 130/141 = 0.922 | 113/120 = 0.942 |
+| Cost | $0.946 | $0.805 |
+
+**The same questions on both indexes.** Only the index differs: 20 filings against 645.
+
+| | Frozen (A) | Full (B) | Only frozen right | Only full right | Exact McNemar p |
+|---|---|---|---|---|---|
+| Gold filters | 130/150 | 131/150 | 3 | 4 | 1.0 |
+| Pre-check filters | 113/150 | 115/150 | 16 | 18 | 0.86 |
+
+What it says:
+
+1. **A 28-times larger index does not lower accuracy.** With gold filters 143 of 150 questions get the same label on both indexes.
+   That part is expected, since gold filters narrow the search to the right filing whatever the index size. The informative row is the
+   pre-check, where the system has to find the filing itself, and there too the totals are the same.
+2. **With the pre-check the totals match but the failures are different.**
+   - On the frozen index it loses the prior-period questions: 36/62 against 77/88 for current-period ones. The pre-check looks for the
+     filing whose own period that is, does not find it among the 20, and declines 22 questions without retrieving. 21 of its 23 losses
+     against gold filters are of this kind. Yet those figures are printed as comparatives in the filing that is indexed (gold filters get 56/62).
+   - On the full index the earlier filings exist, so prior-period questions recover (45/62), but current-period ones fall (70/88):
+     with about 23 filings per company the pre-check finds a filing every time and the reader then declines more often.
+3. **A concrete fix worth testing:** when the pre-check finds no filing for a prior period, fall back to the later filing that prints
+   that period as a comparative. On the frozen index that is up to 21 questions (14 points).
+4. **Sign errors are the largest reader problem on these sets**: 9 on the frozen index with gold filters (capital expenditures 4,
+   dividends 2, cost of revenue 2, current debt 1). Ignoring the sign on cash outflows, accuracy is 0.907 on both indexes.
+5. **Wrong values: 2, both the consolidated-against-attributable case** of section 10 (McKesson). Across Sets A, B and C2 the reader gave
+   no figure that is not in the filing.
+6. **Apple is the weak company on both indexes** (7/15 and 8/15 with gold filters: 4 declines and 4 sign errors on the frozen index);
+   Medtronic 11/15 on both; six of the ten companies are at 14 or 15 of 15.
+7. Against the hand-written holdout A numeric questions (28/30 = 0.933, same system, frozen index, gold filters), Set A is lower
+   (0.867). The objective set draws line items evenly, including the cash-flow lines where the sign problem sits.
+
+## 12. Files
 
 | File | What |
 |---|---|
@@ -385,6 +427,8 @@ frozen-against-full comparison remains open.
 | `results/xbrl_B_final_v1.json`, `_per_question.csv` | section 8 |
 | `scripts/validate_holdout_labels.py`, `results/holdout_narrative_hand_labels.json` | section 9 |
 | `results/xbrl_C2_final_v1.json`, `_per_question.csv` | section 10 |
+| `results/xbrl_A_final_v1.json`, `_per_question.csv` | section 11 |
+| `scripts/compare_frozen_vs_full.py`, `results/xbrl_A_vs_B.json` | section 11: the same questions on the frozen and the full index |
 | `scripts/review_wrong_values.py`, `results/xbrl_wrong_value_review.json` | section 10: what the wrong values on B and C2 have in common |
 | `results/holdout_A_final_v1.json`, `_per_question.csv` | section 1 |
 | `results/holdout_B_final_v2.json`, `_per_question.csv` | section 3 |

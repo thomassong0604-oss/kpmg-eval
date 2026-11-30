@@ -2,7 +2,7 @@
 
     python scripts/review_wrong_values.py -> results/xbrl_wrong_value_review.json
 
-For every answer the grader labelled wrong_value or too_imprecise on Sets B and C2 it records whether the gold cell is a
+For every answer the grader labelled wrong_value or too_imprecise on Sets A, B and C2 it records whether the gold cell is a
 "attributable to the company" line (parent only) while the question says only "net income" or "total shareholders' equity",
 and how far the answer is from the gold value. No question or answer text is written.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 X = ROOT / "private" / "xbrl"
-SETS = {"B": ("set_A.jsonl", "xbrl_B_return", "B"), "C2": ("set_C2.jsonl", "xbrl_C2_return", "C2")}
+SETS = {"A": ("set_A.jsonl", "xbrl_A_return", "A"), "B": ("set_A.jsonl", "xbrl_B_return", "B"), "C2": ("set_C2.jsonl", "xbrl_C2_return", "C2")}
 PARENT = re.compile(r"attributable|\b(inc|corp|corporation|company|co)\b\.?.*(stockholders|shareholders)", re.I)
 
 

@@ -124,3 +124,15 @@ def test_xbrl_C2_score():
             assert x["strict_right"] == sc["configs"][cfg]["numeric_accuracy_strict"]["k"]
             assert x["wrong_value_or_imprecise"] == sum(x["by_kind"].values()) == sc["configs"][cfg]["labels"].get("wrong_value", 0) + sc["configs"][cfg]["labels"].get("too_imprecise", 0)
             assert "other" not in x["by_kind"]
+
+
+def test_frozen_vs_full():
+    d = json.load(open(RES / "xbrl_A_vs_B.json"))
+    a, b = (json.load(open(RES / f"xbrl_{S}_final_v1.json")) for S in "AB")
+    assert a["question_file_sha256"] == b["question_file_sha256"]
+    for cfg, x in d["configs"].items():
+        assert x["both_right"] + x["only_frozen_right"] + x["only_full_right"] + x["neither"] == 150
+        assert x["frozen"]["k"] == a["configs"][cfg]["numeric_accuracy_strict"]["k"] == x["both_right"] + x["only_frozen_right"]
+        assert x["full"]["k"] == b["configs"][cfg]["numeric_accuracy_strict"]["k"] == x["both_right"] + x["only_full_right"]
+        assert sum(v["frozen"] for v in x["by_company"].values()) == x["frozen"]["k"]
+        assert not a["configs"][cfg]["differs_from_rags_own_grader"]

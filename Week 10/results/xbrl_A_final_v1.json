@@ -1,0 +1,870 @@
+{
+ "_doc": "Week 10: official score of an XBRL objective set run (RAG final_v1; one run per pre-registered filter configuration).",
+ "set": "A",
+ "questions": 150,
+ "question_file_sha256": "18794c0f4bb39da6977d39fe13d1171615c9b17937fcc64f5d9c284bc49020a5",
+ "system": "RAG final_v1",
+ "index": "frozen round-1 index 7a7ad9801f86 (20 filings, 3,736 chunks)",
+ "scoring_rules": {
+  "grader": "Eval's Week 8 grader, unchanged (grade_answer_blocks.grade), same precision floor and tolerance as the development set",
+  "trailing_zeros": "an answer equal to the gold value is correct even if it drops zeros printed after the decimal point; 4 questions have such a cell",
+  "sign": "strict is the primary score: the gold value carries the XBRL sign (cash paid is positive, a loss is negative). A second, labelled score ignores the sign on the cash-outflow questions only, because their cells are printed in parentheses"
+ },
+ "returned_files_sha256": {
+  "xbrl_A_gold_answer_blocks.jsonl": "bd6b585ff15cb908ae18859af4cae34b8d4139ade4a0b12926b22bb798431eed",
+  "xbrl_A_gold_per_question.csv": "c5e7ea923f6414368f681ffc2f30df09981c3d7a08ad49e2ef72956763a82fd2",
+  "xbrl_A_precheck_answer_blocks.jsonl": "adfa381663c14ac17d1b0d1196380f6c89329399c86580cf94e5c473ad35a783",
+  "xbrl_A_precheck_per_question.csv": "c6c76e26994e59c17f2a0465b3eed542162d973d72cb9c80bf315815b943da15"
+ },
+ "configs": {
+  "gold": {
+   "numeric_accuracy_strict": {
+    "k": 130,
+    "n": 150,
+    "value": 0.867,
+    "ci95": [
+     0.803,
+     0.912
+    ]
+   },
+   "labels": {
+    "correct": 130,
+    "wrong_sign": 9,
+    "false_refusal": 9,
+    "wrong_value": 2
+   },
+   "numeric_accuracy_sign_insensitive_on_cash_outflow": {
+    "k": 136,
+    "n": 150,
+    "value": 0.907,
+    "ci95": [
+     0.849,
+     0.944
+    ]
+   },
+   "cash_outflow_questions": {
+    "n": 22,
+    "right": 15,
+    "wrong_sign": 6,
+    "other_misses": 1
+   },
+   "wrong_sign_on_other_questions": 3,
+   "trailing_zero_rule_applied": 0,
+   "answered": {
+    "k": 141,
+    "n": 150,
+    "value": 0.94,
+    "ci95": [
+     0.89,
+     0.968
+    ]
+   },
+   "accuracy_when_answered": {
+    "k": 130,
+    "n": 141,
+    "value": 0.922,
+    "ci95": [
+     0.866,
+     0.956
+    ]
+   },
+   "wrong_answers_given": 11,
+   "declined": 9,
+   "by_company": {
+    "AAPL": {
+     "k": 7,
+     "n": 15,
+     "value": 0.467,
+     "ci95": [
+      0.248,
+      0.699
+     ]
+    },
+    "CASY": {
+     "k": 15,
+     "n": 15,
+     "value": 1.0,
+     "ci95": [
+      0.796,
+      1.0
+     ]
+    },
+    "MCK": {
+     "k": 11,
+     "n": 15,
+     "value": 0.733,
+     "ci95": [
+      0.48,
+      0.891
+     ]
+    },
+    "MDT": {
+     "k": 11,
+     "n": 15,
+     "value": 0.733,
+     "ci95": [
+      0.48,
+      0.891
+     ]
+    },
+    "MSFT": {
+     "k": 15,
+     "n": 15,
+     "value": 1.0,
+     "ci95": [
+      0.796,
+      1.0
+     ]
+    },
+    "MU": {
+     "k": 14,
+     "n": 15,
+     "value": 0.933,
+     "ci95": [
+      0.702,
+      0.988
+     ]
+    },
+    "NKE": {
+     "k": 14,
+     "n": 15,
+     "value": 0.933,
+     "ci95": [
+      0.702,
+      0.988
+     ]
+    },
+    "NTAP": {
+     "k": 15,
+     "n": 15,
+     "value": 1.0,
+     "ci95": [
+      0.796,
+      1.0
+     ]
+    },
+    "PH": {
+     "k": 14,
+     "n": 15,
+     "value": 0.933,
+     "ci95": [
+      0.702,
+      0.988
+     ]
+    },
+    "TTWO": {
+     "k": 14,
+     "n": 15,
+     "value": 0.933,
+     "ci95": [
+      0.702,
+      0.988
+     ]
+    }
+   },
+   "by_statement": {
+    "balance_sheet": {
+     "k": 45,
+     "n": 51,
+     "value": 0.882,
+     "ci95": [
+      0.766,
+      0.945
+     ]
+    },
+    "cash_flow_statement": {
+     "k": 33,
+     "n": 40,
+     "value": 0.825,
+     "ci95": [
+      0.68,
+      0.913
+     ]
+    },
+    "income_statement": {
+     "k": 52,
+     "n": 59,
+     "value": 0.881,
+     "ci95": [
+      0.775,
+      0.941
+     ]
+    }
+   },
+   "by_relation": {
+    "current": {
+     "k": 74,
+     "n": 88,
+     "value": 0.841,
+     "ci95": [
+      0.75,
+      0.903
+     ]
+    },
+    "prior": {
+     "k": 56,
+     "n": 62,
+     "value": 0.903,
+     "ci95": [
+      0.805,
+      0.955
+     ]
+    }
+   },
+   "by_form": {
+    "10-K": {
+     "k": 90,
+     "n": 102,
+     "value": 0.882,
+     "ci95": [
+      0.806,
+      0.931
+     ]
+    },
+    "10-Q": {
+     "k": 40,
+     "n": 48,
+     "value": 0.833,
+     "ci95": [
+      0.704,
+      0.913
+     ]
+    }
+   },
+   "by_unit": {
+    "USD millions": {
+     "k": 105,
+     "n": 125,
+     "value": 0.84,
+     "ci95": [
+      0.766,
+      0.894
+     ]
+    },
+    "USD per share": {
+     "k": 13,
+     "n": 13,
+     "value": 1.0,
+     "ci95": [
+      0.772,
+      1.0
+     ]
+    },
+    "USD thousands": {
+     "k": 12,
+     "n": 12,
+     "value": 1.0,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    }
+   },
+   "by_metric": {
+    "capital_expenditures": {
+     "k": 13,
+     "n": 18,
+     "value": 0.722,
+     "ci95": [
+      0.491,
+      0.875
+     ]
+    },
+    "cash_and_equivalents": {
+     "k": 13,
+     "n": 13,
+     "value": 1.0,
+     "ci95": [
+      0.772,
+      1.0
+     ]
+    },
+    "cost_of_revenue": {
+     "k": 16,
+     "n": 21,
+     "value": 0.762,
+     "ci95": [
+      0.549,
+      0.894
+     ]
+    },
+    "dividends_paid": {
+     "k": 2,
+     "n": 4,
+     "value": 0.5,
+     "ci95": [
+      0.15,
+      0.85
+     ]
+    },
+    "eps_diluted": {
+     "k": 13,
+     "n": 13,
+     "value": 1.0,
+     "ci95": [
+      0.772,
+      1.0
+     ]
+    },
+    "long_term_debt_current": {
+     "k": 4,
+     "n": 5,
+     "value": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    },
+    "long_term_debt_noncurrent": {
+     "k": 3,
+     "n": 3,
+     "value": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "net_income": {
+     "k": 5,
+     "n": 6,
+     "value": 0.833,
+     "ci95": [
+      0.436,
+      0.97
+     ]
+    },
+    "operating_cash_flow": {
+     "k": 18,
+     "n": 18,
+     "value": 1.0,
+     "ci95": [
+      0.824,
+      1.0
+     ]
+    },
+    "operating_income": {
+     "k": 13,
+     "n": 14,
+     "value": 0.929,
+     "ci95": [
+      0.685,
+      0.987
+     ]
+    },
+    "revenue": {
+     "k": 5,
+     "n": 5,
+     "value": 1.0,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "shareholders_equity": {
+     "k": 3,
+     "n": 5,
+     "value": 0.6,
+     "ci95": [
+      0.231,
+      0.882
+     ]
+    },
+    "short_term_borrowings": {
+     "k": 1,
+     "n": 1,
+     "value": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    },
+    "total_assets": {
+     "k": 10,
+     "n": 12,
+     "value": 0.833,
+     "ci95": [
+      0.552,
+      0.953
+     ]
+    },
+    "total_liabilities": {
+     "k": 11,
+     "n": 12,
+     "value": 0.917,
+     "ci95": [
+      0.646,
+      0.985
+     ]
+    }
+   },
+   "citations": {
+    "answers_citing_the_gold_filing": {
+     "k": 141,
+     "n": 141,
+     "value": 1.0,
+     "ci95": [
+      0.973,
+      1.0
+     ]
+    },
+    "answers_citing_only_other_filings": {
+     "n": 0,
+     "right": 0
+    }
+   },
+   "misses_by_rags_error_source": {
+    "reading": 11,
+    "retrieval": 9
+   },
+   "differs_from_rags_own_grader": [],
+   "cost_and_latency": {
+    "api_calls": 150,
+    "prompt_tokens": 883495,
+    "completion_tokens": 12520,
+    "cost_usd_total": 0.946,
+    "cost_usd_per_question": 0.00631,
+    "retrieval_ms": {
+     "median": 27.6,
+     "p95": 29.7
+    },
+    "reader_ms": {
+     "median": 3540.5,
+     "p95": 5292.0
+    },
+    "method": "RAG's log; percentiles over questions that made an API call, nearest rank"
+   }
+  },
+  "precheck": {
+   "numeric_accuracy_strict": {
+    "k": 113,
+    "n": 150,
+    "value": 0.753,
+    "ci95": [
+     0.679,
+     0.815
+    ]
+   },
+   "labels": {
+    "correct": 113,
+    "wrong_sign": 6,
+    "false_refusal": 30,
+    "wrong_value": 1
+   },
+   "numeric_accuracy_sign_insensitive_on_cash_outflow": {
+    "k": 115,
+    "n": 150,
+    "value": 0.767,
+    "ci95": [
+     0.693,
+     0.827
+    ]
+   },
+   "cash_outflow_questions": {
+    "n": 22,
+    "right": 15,
+    "wrong_sign": 2,
+    "other_misses": 5
+   },
+   "wrong_sign_on_other_questions": 4,
+   "trailing_zero_rule_applied": 0,
+   "answered": {
+    "k": 120,
+    "n": 150,
+    "value": 0.8,
+    "ci95": [
+     0.729,
+     0.856
+    ]
+   },
+   "accuracy_when_answered": {
+    "k": 113,
+    "n": 120,
+    "value": 0.942,
+    "ci95": [
+     0.884,
+     0.971
+    ]
+   },
+   "wrong_answers_given": 7,
+   "declined": 30,
+   "by_company": {
+    "AAPL": {
+     "k": 7,
+     "n": 15,
+     "value": 0.467,
+     "ci95": [
+      0.248,
+      0.699
+     ]
+    },
+    "CASY": {
+     "k": 12,
+     "n": 15,
+     "value": 0.8,
+     "ci95": [
+      0.548,
+      0.93
+     ]
+    },
+    "MCK": {
+     "k": 10,
+     "n": 15,
+     "value": 0.667,
+     "ci95": [
+      0.417,
+      0.848
+     ]
+    },
+    "MDT": {
+     "k": 9,
+     "n": 15,
+     "value": 0.6,
+     "ci95": [
+      0.357,
+      0.802
+     ]
+    },
+    "MSFT": {
+     "k": 13,
+     "n": 15,
+     "value": 0.867,
+     "ci95": [
+      0.621,
+      0.963
+     ]
+    },
+    "MU": {
+     "k": 13,
+     "n": 15,
+     "value": 0.867,
+     "ci95": [
+      0.621,
+      0.963
+     ]
+    },
+    "NKE": {
+     "k": 12,
+     "n": 15,
+     "value": 0.8,
+     "ci95": [
+      0.548,
+      0.93
+     ]
+    },
+    "NTAP": {
+     "k": 12,
+     "n": 15,
+     "value": 0.8,
+     "ci95": [
+      0.548,
+      0.93
+     ]
+    },
+    "PH": {
+     "k": 12,
+     "n": 15,
+     "value": 0.8,
+     "ci95": [
+      0.548,
+      0.93
+     ]
+    },
+    "TTWO": {
+     "k": 13,
+     "n": 15,
+     "value": 0.867,
+     "ci95": [
+      0.621,
+      0.963
+     ]
+    }
+   },
+   "by_statement": {
+    "balance_sheet": {
+     "k": 47,
+     "n": 51,
+     "value": 0.922,
+     "ci95": [
+      0.815,
+      0.969
+     ]
+    },
+    "cash_flow_statement": {
+     "k": 30,
+     "n": 40,
+     "value": 0.75,
+     "ci95": [
+      0.598,
+      0.858
+     ]
+    },
+    "income_statement": {
+     "k": 36,
+     "n": 59,
+     "value": 0.61,
+     "ci95": [
+      0.483,
+      0.724
+     ]
+    }
+   },
+   "by_relation": {
+    "current": {
+     "k": 77,
+     "n": 88,
+     "value": 0.875,
+     "ci95": [
+      0.79,
+      0.929
+     ]
+    },
+    "prior": {
+     "k": 36,
+     "n": 62,
+     "value": 0.581,
+     "ci95": [
+      0.457,
+      0.695
+     ]
+    }
+   },
+   "by_form": {
+    "10-K": {
+     "k": 73,
+     "n": 102,
+     "value": 0.716,
+     "ci95": [
+      0.622,
+      0.794
+     ]
+    },
+    "10-Q": {
+     "k": 40,
+     "n": 48,
+     "value": 0.833,
+     "ci95": [
+      0.704,
+      0.913
+     ]
+    }
+   },
+   "by_unit": {
+    "USD millions": {
+     "k": 94,
+     "n": 125,
+     "value": 0.752,
+     "ci95": [
+      0.67,
+      0.819
+     ]
+    },
+    "USD per share": {
+     "k": 10,
+     "n": 13,
+     "value": 0.769,
+     "ci95": [
+      0.497,
+      0.918
+     ]
+    },
+    "USD thousands": {
+     "k": 9,
+     "n": 12,
+     "value": 0.75,
+     "ci95": [
+      0.468,
+      0.911
+     ]
+    }
+   },
+   "by_metric": {
+    "capital_expenditures": {
+     "k": 13,
+     "n": 18,
+     "value": 0.722,
+     "ci95": [
+      0.491,
+      0.875
+     ]
+    },
+    "cash_and_equivalents": {
+     "k": 13,
+     "n": 13,
+     "value": 1.0,
+     "ci95": [
+      0.772,
+      1.0
+     ]
+    },
+    "cost_of_revenue": {
+     "k": 11,
+     "n": 21,
+     "value": 0.524,
+     "ci95": [
+      0.324,
+      0.717
+     ]
+    },
+    "dividends_paid": {
+     "k": 2,
+     "n": 4,
+     "value": 0.5,
+     "ci95": [
+      0.15,
+      0.85
+     ]
+    },
+    "eps_diluted": {
+     "k": 10,
+     "n": 13,
+     "value": 0.769,
+     "ci95": [
+      0.497,
+      0.918
+     ]
+    },
+    "long_term_debt_current": {
+     "k": 4,
+     "n": 5,
+     "value": 0.8,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    },
+    "long_term_debt_noncurrent": {
+     "k": 3,
+     "n": 3,
+     "value": 1.0,
+     "ci95": [
+      0.438,
+      1.0
+     ]
+    },
+    "net_income": {
+     "k": 3,
+     "n": 6,
+     "value": 0.5,
+     "ci95": [
+      0.188,
+      0.812
+     ]
+    },
+    "operating_cash_flow": {
+     "k": 15,
+     "n": 18,
+     "value": 0.833,
+     "ci95": [
+      0.608,
+      0.942
+     ]
+    },
+    "operating_income": {
+     "k": 10,
+     "n": 14,
+     "value": 0.714,
+     "ci95": [
+      0.454,
+      0.883
+     ]
+    },
+    "revenue": {
+     "k": 2,
+     "n": 5,
+     "value": 0.4,
+     "ci95": [
+      0.118,
+      0.769
+     ]
+    },
+    "shareholders_equity": {
+     "k": 5,
+     "n": 5,
+     "value": 1.0,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "short_term_borrowings": {
+     "k": 1,
+     "n": 1,
+     "value": 1.0,
+     "ci95": [
+      0.207,
+      1.0
+     ]
+    },
+    "total_assets": {
+     "k": 10,
+     "n": 12,
+     "value": 0.833,
+     "ci95": [
+      0.552,
+      0.953
+     ]
+    },
+    "total_liabilities": {
+     "k": 11,
+     "n": 12,
+     "value": 0.917,
+     "ci95": [
+      0.646,
+      0.985
+     ]
+    }
+   },
+   "citations": {
+    "answers_citing_the_gold_filing": {
+     "k": 117,
+     "n": 120,
+     "value": 0.975,
+     "ci95": [
+      0.929,
+      0.991
+     ]
+    },
+    "answers_citing_only_other_filings": {
+     "n": 3,
+     "right": 3
+    }
+   },
+   "misses_by_rags_error_source": {
+    "reading": 7,
+    "retrieval": 30
+   },
+   "differs_from_rags_own_grader": [],
+   "cost_and_latency": {
+    "api_calls": 128,
+    "prompt_tokens": 752052,
+    "completion_tokens": 10652,
+    "cost_usd_total": 0.805,
+    "cost_usd_per_question": 0.00537,
+    "retrieval_ms": {
+     "median": 24.4,
+     "p95": 26.8
+    },
+    "reader_ms": {
+     "median": 2588.5,
+     "p95": 4396.0
+    },
+    "method": "RAG's log; percentiles over questions that made an API call, nearest rank"
+   }
+  }
+ },
+ "gold_vs_precheck_filters": {
+  "both_right": 107,
+  "only_gold_filters_right": 23,
+  "only_precheck_right": 6,
+  "neither": 14,
+  "mcnemar_exact_p": 0.0023,
+  "lost_with_precheck_by_label": {
+   "false_refusal": 21,
+   "wrong_sign": 2
+  },
+  "lost_with_precheck_by_precheck_status": {
+   "none": 21,
+   "all_hit": 2
+  }
+ }
+}

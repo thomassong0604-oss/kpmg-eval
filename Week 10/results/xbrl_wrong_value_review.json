@@ -2,6 +2,60 @@
  "_doc": "Week 10: what the wrong-value answers on the objective sets have in common (post-hoc, after the runs; not a pre-registered score).",
  "status": "post-hoc description; the official scores are the strict ones",
  "sets": {
+  "A": {
+   "questions": 150,
+   "net_income_or_equity_questions_whose_gold_cell_is_parent_only": 3,
+   "configs": {
+    "gold": {
+     "strict_right": 130,
+     "wrong_value_or_imprecise": 2,
+     "by_kind": {
+      "consolidated figure given where the gold cell is the parent-only line": 2
+     },
+     "parent_only_questions_answered_with_the_consolidated_figure": "2/3",
+     "right_if_the_consolidated_figure_were_accepted": 132,
+     "right_if_also_ignoring_sign_on_cash_outflow": 138,
+     "detail": [
+      {
+       "qid": "OBJ-A-035",
+       "metric": "net_income",
+       "label": "wrong_value",
+       "gold_cell_is_parent_only_line": true,
+       "relative_difference": 0.0564,
+       "kind": "consolidated figure given where the gold cell is the parent-only line"
+      },
+      {
+       "qid": "OBJ-A-037",
+       "metric": "shareholders_equity",
+       "label": "wrong_value",
+       "gold_cell_is_parent_only_line": true,
+       "relative_difference": 1.0,
+       "kind": "consolidated figure given where the gold cell is the parent-only line"
+      }
+     ]
+    },
+    "precheck": {
+     "strict_right": 113,
+     "wrong_value_or_imprecise": 1,
+     "by_kind": {
+      "consolidated figure given where the gold cell is the parent-only line": 1
+     },
+     "parent_only_questions_answered_with_the_consolidated_figure": "1/3",
+     "right_if_the_consolidated_figure_were_accepted": 114,
+     "right_if_also_ignoring_sign_on_cash_outflow": 116,
+     "detail": [
+      {
+       "qid": "OBJ-A-035",
+       "metric": "net_income",
+       "label": "wrong_value",
+       "gold_cell_is_parent_only_line": true,
+       "relative_difference": 0.0564,
+       "kind": "consolidated figure given where the gold cell is the parent-only line"
+      }
+     ]
+    }
+   }
+  },
   "B": {
    "questions": 150,
    "net_income_or_equity_questions_whose_gold_cell_is_parent_only": 3,

@@ -207,3 +207,28 @@ Hi Xiangxinrui, that was fast, thank you! We ran the new rule on the 11/16 metri
 - 10 rows from 4 companies have a heading that says "common" shareholders' equity (PepsiCo, UHS, EQT, Bloom Energy). They will be asked as equity "attributable to" the company, which is a slightly different line where preferred stock exists.
 
 Inverting the rule to "anything that is not a generic total" is a better design than our name matching. Set A is next from us.
+
+## Slack reply to RAG (Xiangxinrui), Set A and frozen against full, 11/30 (draft)
+
+Hi Xiangxinrui, Set A is scored, and thank you for your patience: the delay was entirely on our side. All four files match your checksums and our grader agrees with yours on all 300 answers. Details are in Week 10/README.md, section 11.
+
+1. Set A, final_v1 on the frozen index (official)
+- Gold filters: 130/150 = 0.867 (95% interval 0.803 to 0.912). Pre-check filters: 113/150 = 0.753 (0.679 to 0.815).
+- Ignoring the sign on the 22 cash-outflow questions: 136 and 115.
+- Wrong values: 2 and 1, all the consolidated-against-attributable case you have now fixed in the template.
+
+2. Frozen against full, same 150 questions
+- Gold filters: 130 against 131. Only frozen right 3, only full right 4, p = 1.0. 143 of 150 questions get the same label.
+- Pre-check filters: 113 against 115. Only frozen right 16, only full right 18, p = 0.86.
+- So an index 28 times larger does not lower accuracy. That is a strong result for the full index.
+
+3. One thing in the pre-check you may want to look at
+- The totals match, but the failures differ. On the frozen index the pre-check declines 22 prior-period questions without retrieving, because the filing for that period is not among the 20. Those figures are printed as comparatives in the filing that is indexed: with gold filters 56 of 62 prior-period questions are right, with the pre-check 36 of 62.
+- On the full index the earlier filings exist, so prior-period questions recover (45 of 62), but current-period ones drop (77 to 70 of 88).
+- A possible fix to test on development data: when the pre-check finds no filing for a prior period, fall back to the later filing that prints it as a comparative. On the frozen index that is up to 21 questions.
+
+4. Where the remaining misses are
+- Sign: 9 answers on the frozen index with gold filters (capital expenditures 4, dividends 2, cost of revenue 2, current debt 1).
+- Apple: 7/15 and 8/15 with gold filters (4 declines and 4 sign errors on the frozen index). Six of the ten companies are at 14 or 15 of 15.
+
+That completes A, B and C2 from our side. Thank you for running everything so carefully.

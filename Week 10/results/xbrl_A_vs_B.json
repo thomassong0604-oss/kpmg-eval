@@ -1,0 +1,404 @@
+{
+ "_doc": "Week 10: the same 150 questions on the frozen index (Set A, 20 filings) and on the full index (Set B, 645 filings), question by question.",
+ "system": "RAG final_v1",
+ "questions": 150,
+ "frozen_index": "7a7ad9801f86: 20 filings, 3,736 chunks",
+ "full_index": "37c4eb2f1628: 645 filings from 261 companies, 102,760 chunks",
+ "configs": {
+  "gold": {
+   "frozen": {
+    "k": 130,
+    "n": 150,
+    "value": 0.867,
+    "ci95": [
+     0.803,
+     0.912
+    ]
+   },
+   "full": {
+    "k": 131,
+    "n": 150,
+    "value": 0.873,
+    "ci95": [
+     0.811,
+     0.917
+    ]
+   },
+   "both_right": 127,
+   "only_frozen_right": 3,
+   "only_full_right": 4,
+   "neither": 16,
+   "mcnemar_exact_p": 1.0,
+   "same_label_on_both": 143,
+   "labels_frozen": {
+    "correct": 130,
+    "wrong_sign": 9,
+    "false_refusal": 9,
+    "wrong_value": 2
+   },
+   "labels_full": {
+    "correct": 131,
+    "wrong_sign": 7,
+    "false_refusal": 10,
+    "wrong_value": 2
+   },
+   "lost_on_full_by_label": {
+    "false_refusal": 1,
+    "wrong_sign": 2
+   },
+   "gained_on_full_was": {
+    "wrong_sign": 4
+   },
+   "by_relation": {
+    "current": {
+     "frozen": {
+      "k": 74,
+      "n": 88,
+      "value": 0.841,
+      "ci95": [
+       0.75,
+       0.903
+      ]
+     },
+     "full": {
+      "k": 76,
+      "n": 88,
+      "value": 0.864,
+      "ci95": [
+       0.777,
+       0.92
+      ]
+     }
+    },
+    "prior": {
+     "frozen": {
+      "k": 56,
+      "n": 62,
+      "value": 0.903,
+      "ci95": [
+       0.805,
+       0.955
+      ]
+     },
+     "full": {
+      "k": 55,
+      "n": 62,
+      "value": 0.887,
+      "ci95": [
+       0.785,
+       0.944
+      ]
+     }
+    }
+   },
+   "declined": {
+    "frozen": 9,
+    "full": 10
+   },
+   "declined_without_an_api_call": {
+    "frozen": 0,
+    "full": 0
+   },
+   "declined_by_relation": {
+    "frozen": {
+     "current": 7,
+     "prior": 2
+    },
+    "full": {
+     "current": 7,
+     "prior": 3
+    }
+   },
+   "precheck_status": {
+    "frozen": {
+     "not used": 150
+    },
+    "full": {
+     "not used": 150
+    }
+   },
+   "answers_citing_only_other_filings": {
+    "frozen": 0,
+    "full": 0
+   },
+   "wrong_values": {
+    "frozen": 2,
+    "full": 2
+   },
+   "wrong_sign": {
+    "frozen": 9,
+    "full": 7
+   },
+   "by_company": {
+    "AAPL": {
+     "frozen": 7,
+     "full": 8,
+     "of": 15
+    },
+    "CASY": {
+     "frozen": 15,
+     "full": 15,
+     "of": 15
+    },
+    "MCK": {
+     "frozen": 11,
+     "full": 10,
+     "of": 15
+    },
+    "MDT": {
+     "frozen": 11,
+     "full": 11,
+     "of": 15
+    },
+    "MSFT": {
+     "frozen": 15,
+     "full": 14,
+     "of": 15
+    },
+    "MU": {
+     "frozen": 14,
+     "full": 15,
+     "of": 15
+    },
+    "NKE": {
+     "frozen": 14,
+     "full": 15,
+     "of": 15
+    },
+    "NTAP": {
+     "frozen": 15,
+     "full": 15,
+     "of": 15
+    },
+    "PH": {
+     "frozen": 14,
+     "full": 14,
+     "of": 15
+    },
+    "TTWO": {
+     "frozen": 14,
+     "full": 14,
+     "of": 15
+    }
+   },
+   "cost_usd": {
+    "frozen": 0.946,
+    "full": 0.942
+   },
+   "prompt_tokens": {
+    "frozen": 883495,
+    "full": 879303
+   }
+  },
+  "precheck": {
+   "frozen": {
+    "k": 113,
+    "n": 150,
+    "value": 0.753,
+    "ci95": [
+     0.679,
+     0.815
+    ]
+   },
+   "full": {
+    "k": 115,
+    "n": 150,
+    "value": 0.767,
+    "ci95": [
+     0.693,
+     0.827
+    ]
+   },
+   "both_right": 97,
+   "only_frozen_right": 16,
+   "only_full_right": 18,
+   "neither": 19,
+   "mcnemar_exact_p": 0.8642,
+   "same_label_on_both": 115,
+   "labels_frozen": {
+    "correct": 113,
+    "wrong_sign": 6,
+    "false_refusal": 30,
+    "wrong_value": 1
+   },
+   "labels_full": {
+    "correct": 115,
+    "false_refusal": 29,
+    "wrong_sign": 5,
+    "wrong_value": 1
+   },
+   "lost_on_full_by_label": {
+    "false_refusal": 13,
+    "wrong_sign": 3
+   },
+   "gained_on_full_was": {
+    "wrong_sign": 3,
+    "false_refusal": 15
+   },
+   "by_relation": {
+    "current": {
+     "frozen": {
+      "k": 77,
+      "n": 88,
+      "value": 0.875,
+      "ci95": [
+       0.79,
+       0.929
+      ]
+     },
+     "full": {
+      "k": 70,
+      "n": 88,
+      "value": 0.795,
+      "ci95": [
+       0.7,
+       0.867
+      ]
+     }
+    },
+    "prior": {
+     "frozen": {
+      "k": 36,
+      "n": 62,
+      "value": 0.581,
+      "ci95": [
+       0.457,
+       0.695
+      ]
+     },
+     "full": {
+      "k": 45,
+      "n": 62,
+      "value": 0.726,
+      "ci95": [
+       0.604,
+       0.821
+      ]
+     }
+    }
+   },
+   "declined": {
+    "frozen": 30,
+    "full": 29
+   },
+   "declined_without_an_api_call": {
+    "frozen": 22,
+    "full": 0
+   },
+   "declined_by_relation": {
+    "frozen": {
+     "prior": 24,
+     "current": 6
+    },
+    "full": {
+     "current": 14,
+     "prior": 15
+    }
+   },
+   "precheck_status": {
+    "frozen": {
+     "all_hit": 128,
+     "none": 22
+    },
+    "full": {
+     "all_hit": 150
+    }
+   },
+   "answers_citing_only_other_filings": {
+    "frozen": 3,
+    "full": 35
+   },
+   "wrong_values": {
+    "frozen": 1,
+    "full": 1
+   },
+   "wrong_sign": {
+    "frozen": 6,
+    "full": 5
+   },
+   "by_company": {
+    "AAPL": {
+     "frozen": 7,
+     "full": 9,
+     "of": 15
+    },
+    "CASY": {
+     "frozen": 12,
+     "full": 13,
+     "of": 15
+    },
+    "MCK": {
+     "frozen": 10,
+     "full": 11,
+     "of": 15
+    },
+    "MDT": {
+     "frozen": 9,
+     "full": 6,
+     "of": 15
+    },
+    "MSFT": {
+     "frozen": 13,
+     "full": 12,
+     "of": 15
+    },
+    "MU": {
+     "frozen": 13,
+     "full": 11,
+     "of": 15
+    },
+    "NKE": {
+     "frozen": 12,
+     "full": 13,
+     "of": 15
+    },
+    "NTAP": {
+     "frozen": 12,
+     "full": 15,
+     "of": 15
+    },
+    "PH": {
+     "frozen": 12,
+     "full": 14,
+     "of": 15
+    },
+    "TTWO": {
+     "frozen": 13,
+     "full": 11,
+     "of": 15
+    }
+   },
+   "cost_usd": {
+    "frozen": 0.805,
+    "full": 0.91
+   },
+   "prompt_tokens": {
+    "frozen": 752052,
+    "full": 839170
+   },
+   "lost_against_gold_filters": {
+    "frozen": {
+     "n": 23,
+     "by_relation": {
+      "prior": 21,
+      "current": 2
+     },
+     "by_precheck_status": {
+      "none": 21,
+      "all_hit": 2
+     }
+    },
+    "full": {
+     "n": 24,
+     "by_relation": {
+      "prior": 12,
+      "current": 12
+     },
+     "by_precheck_status": {
+      "all_hit": 24
+     }
+    }
+   }
+  }
+ }
+}
