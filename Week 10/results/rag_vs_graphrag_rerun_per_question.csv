@@ -1,0 +1,144 @@
+qid,company,group,kind,msft,rag_bm25@1,graphrag_structured_old@1,graphrag_structured_new@1,rag_bm25@5,graphrag_structured_old@5,graphrag_structured_new@5,rag_bm25@10,graphrag_structured_old@10,graphrag_structured_new@10,rag_bm25@20,graphrag_structured_old@20,graphrag_structured_new@20,rag_bm25@50,graphrag_structured_old@50,graphrag_structured_new@50,graphrag_structured_new_rank1_right,graphrag_structured_old_rank1_right,graphrag_graph_1111@10,either_new@10,either_old@10
+GSv0-MSFT-001,MSFT,Lookup,number,True,False,False,False,True,False,False,True,True,True,True,True,True,True,True,True,False,False,False,True,True
+GSv0-MSFT-002,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+GSv0-MSFT-003,MSFT,Lookup,number,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+GSv0-MSFT-004,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-005,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-006,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-007,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-008,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-009,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-010,MSFT,Narrative,prose,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-011,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-012,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-013,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,True,True,True,True,True,False,False,False,True,True
+GSv0-MSFT-014,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,True,False,True,True
+GSv0-MSFT-015,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,True,True,True,True,False,True,True
+GSv0-MSFT-016,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,True,True,False,False,False,True,True
+GSv0-MSFT-017,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-018,MSFT,Narrative,prose,True,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False,,,False,False,False
+GSv0-MSFT-019,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-020,MSFT,Narrative,prose,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-021,MSFT,Narrative,prose,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-022,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+GSv0-MSFT-023,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,True
+GSv0-MSFT-024,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+GSv0-MSFT-025,MSFT,Calculation,number,True,False,False,False,False,False,False,False,False,False,True,True,True,True,True,True,False,False,False,False,False
+GSv0-MSFT-026,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-027,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-028,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+GSv0-MSFT-029,MSFT,Narrative,prose,True,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False,,,False,False,False
+GSv0-MSFT-030,MSFT,Narrative,prose,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+EV1-001,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-002,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-003,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-004,MSFT,Lookup,number,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,False,True,True
+EV1-005,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-006,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-007,MSFT,Lookup,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,True,True,False,False,False,True,True
+EV1-008,MSFT,Lookup,number,True,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-009,MSFT,Lookup,number,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,False,True,True
+EV1-010,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-011,MSFT,Lookup,number,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,False,True,True
+EV1-012,MSFT,Lookup,number,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-013,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-014,MSFT,Lookup,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-015,MSFT,Lookup,number,True,False,False,True,True,False,True,True,False,True,True,True,True,True,True,True,True,False,False,True,True
+EV1-016,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+EV1-017,MSFT,Lookup,number,True,True,False,False,True,True,True,True,True,True,True,True,True,True,True,True,False,False,False,True,True
+EV1-018,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-019,MSFT,Lookup,number,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-020,MSFT,Lookup,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,True,True,False,False,False,True,True
+EV1-021,MSFT,Lookup,number,True,True,False,False,True,False,False,True,False,False,True,True,True,True,True,True,False,False,False,True,True
+EV1-022,MSFT,Lookup,number,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-023,MSFT,Lookup,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,True,True,False,False,False,True,True
+EV1-024,MSFT,Calculation,number,True,False,False,False,True,False,False,True,True,True,True,True,True,True,True,True,False,False,False,True,True
+EV1-025,MSFT,Calculation,number,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-026,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,True,False,True,True
+EV1-027,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-028,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,True,False,True,True
+EV1-029,MSFT,Calculation,number,True,True,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-030,MSFT,Calculation,number,True,False,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-031,MSFT,Calculation,number,True,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-032,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True
+EV1-033,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-034,MSFT,Calculation,number,True,True,False,False,True,False,True,True,True,True,True,True,True,True,True,True,True,False,False,True,True
+EV1-035,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,True,True
+EV1-036,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,True,True,False,False,False,True,True
+EV1-037,MSFT,Calculation,number,True,False,False,False,False,False,False,False,False,False,True,True,True,True,True,True,False,False,False,False,False
+EV1-038,MSFT,Calculation,number,True,False,False,False,False,True,True,False,True,True,True,True,True,True,True,True,False,False,False,True,True
+EV1-039,MSFT,Calculation,number,True,False,False,False,False,True,True,True,True,True,True,True,True,True,True,True,False,False,False,True,True
+EV1-040,MSFT,Calculation,number,True,False,False,False,True,False,False,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-041,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV1-042,MSFT,Calculation,number,True,True,False,False,True,False,False,True,False,True,True,True,True,True,True,True,False,False,False,True,True
+EV1-043,MSFT,Calculation,number,True,False,False,False,True,False,False,True,False,False,True,False,False,True,True,True,True,True,False,True,True
+EV1-044,MSFT,Narrative,prose,True,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,,,True,False,False
+EV1-045,MSFT,Narrative,prose,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV1-046,MSFT,Narrative,prose,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+EV1-047,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+EV1-048,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+EV1-049,MSFT,Narrative,prose,True,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+EV1-050,AAPL,Cross-company,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV1-068,MSFT,False premise,unanswerable_or_false_premise,True,,,,,,,,,,,,,,,,,,,,
+EV1-069,MSFT,False premise,unanswerable_or_false_premise,True,,,,,,,,,,,,,,,,,,,,
+EV1-070,MSFT,False premise,unanswerable_or_false_premise,True,,,,,,,,,,,,,,,,,,,,
+EV2-001,AAPL,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,True,True,True,True,True,False,True,True
+EV2-002,AAPL,Lookup,number,False,False,True,True,False,True,True,False,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-003,AAPL,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,True,True,True,True,True,False,True,True
+EV2-004,AAPL,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-005,CASY,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,False,True,True,True,True,False,True,True
+EV2-006,CASY,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,False,True,True,True,True,False,True,True
+EV2-007,CASY,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,False,True,True,True,True,False,True,True
+EV2-008,CASY,Lookup,number,False,False,True,True,False,True,True,False,True,True,False,True,True,False,True,True,True,True,False,True,True
+EV2-009,MCK,Lookup,number,False,False,True,True,False,True,True,False,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-010,MCK,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-011,MCK,Lookup,number,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+EV2-012,MCK,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-013,MDT,Lookup,number,False,False,False,False,False,False,False,False,True,True,False,True,True,True,True,True,False,False,False,True,True
+EV2-014,MDT,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-015,MDT,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-016,MDT,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-017,MU,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-018,MU,Lookup,number,False,False,True,True,False,True,True,False,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-019,MU,Lookup,number,False,False,True,True,False,True,True,False,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-020,MU,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-021,NKE,Lookup,number,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-022,NKE,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-023,NKE,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-024,NTAP,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-025,NTAP,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-026,NTAP,Lookup,number,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+EV2-027,PH,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-028,PH,Lookup,number,False,True,False,False,True,False,False,True,False,False,True,False,False,True,False,False,False,False,False,True,True
+EV2-029,PH,Lookup,number,False,False,False,False,True,True,True,True,True,True,True,True,True,True,True,True,False,False,False,True,True
+EV2-030,PH,Lookup,number,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-031,TTWO,Lookup,number,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+EV2-032,TTWO,Lookup,number,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+EV2-033,TTWO,Lookup,number,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+EV2-034,TTWO,Lookup,number,False,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-035,NKE,Narrative,prose,False,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,,True,True
+EV2-036,MDT,Narrative,prose,False,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,,True,True
+EV2-037,MU,Narrative,prose,False,False,False,False,False,False,False,True,False,False,True,False,False,True,False,False,,,,True,True
+EV2-038,MU,Calculation,number,False,False,False,False,False,True,True,False,True,True,True,True,True,True,True,True,True,True,False,True,True
+EV2-039,TTWO,Calculation,number,False,False,False,False,False,True,True,False,True,True,False,True,True,False,True,True,True,True,False,True,True
+EV2-040,AAPL|CASY|MCK|MDT|MSFT|MU|NKE|NTAP|PH|TTWO,Cross-company,number,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False,False
+EV2-041,AAPL|CASY|MCK|MDT|MSFT|MU|NKE|NTAP|PH|TTWO,Cross-company,prose,False,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,True,True,True
+EV2-042,AAPL|CASY|MCK|MDT|MSFT|MU|NKE|NTAP|PH|TTWO,Cross-company,number,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False,False
+EV2-043,AAPL|CASY|MCK|MDT|MSFT|MU|NKE|NTAP|PH|TTWO,Cross-company,number,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,True,False,False,False
+EV2-044,AAPL|CASY|MCK|MDT|MSFT|MU|NKE|NTAP|PH|TTWO,Cross-company,prose,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,,,,False,False
+EV2-045,MU,Calculation,number,False,False,False,False,False,False,False,False,True,True,False,True,True,True,True,True,False,False,False,True,True
+EV2-048,TTWO,False premise,unanswerable_or_false_premise,False,,,,,,,,,,,,,,,,,,,,
+EV2-049,NKE,False premise,unanswerable_or_false_premise,False,,,,,,,,,,,,,,,,,,,,
+EV1R-001,MSFT,Relationship (Exhibit 21),prose,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV1R-002,MSFT,Relationship (Exhibit 21),prose,True,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,,,False,False,False
+EV1R-003,MSFT,Narrative,prose,True,False,False,False,True,False,False,True,False,False,True,False,False,True,False,False,,,False,True,True
+EV1R-005,MSFT,False premise,unanswerable_or_false_premise,True,,,,,,,,,,,,,,,,,,,,
+EV1R-006,MSFT,Relationship (Exhibit 21),prose,True,False,False,False,False,False,False,False,False,False,True,False,False,True,False,False,,,False,False,False
+EV3-001,MU,Relationship (Exhibit 21),prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-002,AAPL|MU,Relationship (Exhibit 21),prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-003,AAPL|CASY|MU,Relationship (Exhibit 21),prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-004,CASY,Relationship (Exhibit 21),prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-005,NTAP,Relationship (Exhibit 21),prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-007,NTAP|MU,Relationship (Exhibit 21),unanswerable_or_false_premise,False,,,,,,,,,,,,,,,,,,,,
+EV3-008,NTAP,Narrative,prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False
+EV3-009,NTAP,Narrative,prose,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,,,False,False,False

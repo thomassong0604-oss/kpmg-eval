@@ -447,7 +447,43 @@ The five false-premise answers were read by our judge (Claude), not by a human: 
 the correct figures. Set E is small and built by Eval from Microsoft's 10-Q and five outside companies, so 51/51 says the system
 declines these patterns, not that it never invents an answer.
 
-## 13. Files
+## 13. After the freeze (12/02): RAG against GraphRAG again, with GraphRAG's updated structured search
+
+`python scripts/compare_rag_graphrag_rerun.py --new <runs> --old <runs> --commit 8ab5f573` → `results/rag_vs_graphrag_rerun.json`, `_per_question.csv`
+(on branch `post-freeze-rerun-1202`; `main` stays at the freeze commit)
+
+GraphRAG asked for a re-run after its ranking fixes. What could be re-run from Eval's workspace: the structured search at GraphRAG's
+main of 12/02 (8ab5f573) against the 11/13 code (a1e7cf7), **both on the same 20-filing fact store**, so the difference is the code alone.
+RAG is unchanged (frozen). The script reproduces Week 9's published figures at the top-10 cutoff for all 143 questions before comparing.
+
+| Evidence in the top 10 | RAG keyword | GraphRAG structured, 11/13 | GraphRAG structured, 12/02 |
+|---|---|---|---|
+| All answerable | 100/136 | 63/136 | 66/136 |
+| Lookup | 48/60 | 51/60 | 52/60 |
+| Calculation | 24/30 | 11/30 | 13/30 |
+| Narrative | 26/32 | 0/32 | 0/32 |
+| Microsoft / other nine | 73/83 / 27/53 | 27/83 / 36/53 | 30/83 / 36/53 |
+
+| Number questions (94), found within the top | 1 | 5 | 10 | 20 | 50 |
+|---|---|---|---|---|---|
+| RAG keyword | 36 | 63 | 73 | 81 | 85 |
+| GraphRAG structured, 11/13 | 46 | 57 | 63 | 70 | 77 |
+| GraphRAG structured, 12/02 | 50 | 59 | 66 | 70 | 77 |
+
+- **The fix works where it was aimed.** The needed fact is ranked first on 66 number questions (60 before), a known wrong-period fact is
+  ranked first on none (2 before), three questions enter the top 10 and none leave.
+- **GraphRAG's structured search is the better of the two at rank 1** (50 against 36), RAG is ahead from the top 5 on. The systems stay
+  complementary: both 51, only RAG 49, only GraphRAG 15, neither 21.
+- **Raising the cutoff would not close the gap**: at 50 results GraphRAG reaches 77 and RAG 85; 11 number questions sit between rank 11 and 50, 17 are not in the top 50.
+- Of the seven questions GraphRAG named as "in the top 50", we see every needed figure within 50 for three (GSv0-MSFT-015, EV1-007, EV1-023)
+  and not for four (EV1-012, EV1-026, EV1-031, EV1-041). Our rule needs every input figure of a calculation, on this 20-filing store.
+- **With the gold filters passed as written** (not translated) the new code finds 59/93, down from 63/93, and puts a wrong-period fact
+  first on 4. The arm now acts on fiscal-year filters it used to ignore, and the gold set's fiscal labels do not line up with how the arm stores years.
+
+Not re-run, and why: the graph search (Eval cannot reach GraphRAG's Neo4j, so the 11/11 figures stand), anything on GraphRAG's
+313-filing build (store not received), and `graph_neighbours` on the relationship questions.
+
+## 14. Files
 
 | File | What |
 |---|---|

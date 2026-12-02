@@ -1,0 +1,972 @@
+{
+ "_doc": "After the freeze (12/02): RAG and GraphRAG again on the same questions, with GraphRAG's updated structured search.",
+ "date": "2026-12-02",
+ "gold": "benchmark_v2_2.jsonl",
+ "answerable_questions": 143,
+ "rag_commit": "5bfafeb",
+ "graphrag_structured_old_commit": "a1e7cf7",
+ "graphrag_structured_new_commit": "8ab5f573",
+ "store": "the same 20-filing fact store for old and new (corpus_facts_postgres.duckdb, data-api:raw, 24,533 facts)",
+ "not_rerun": [
+  "GraphRAG graph search (no access to Neo4j from Eval's workspace; 11/11 figures kept)",
+  "anything on GraphRAG's 313-filing build (store not received)",
+  "graph_neighbours on the relationship questions"
+ ],
+ "matches_week9_at_k10": {
+  "rag_bm25": "143/143",
+  "graphrag_structured_old": "143/143"
+ },
+ "at_k10": {
+  "all": {
+   "questions": 143,
+   "rag_bm25": {
+    "k": 100,
+    "n": 136,
+    "rate": 0.735,
+    "ci95": [
+     0.655,
+     0.802
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 63,
+    "n": 136,
+    "rate": 0.463,
+    "ci95": [
+     0.382,
+     0.547
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 66,
+    "n": 136,
+    "rate": 0.485,
+    "ci95": [
+     0.403,
+     0.569
+    ]
+   },
+   "graphrag_graph_1111_not_rerun": {
+    "k": 15,
+    "n": 132,
+    "rate": 0.114,
+    "ci95": [
+     0.07,
+     0.179
+    ]
+   },
+   "either_old": {
+    "k": 115,
+    "n": 136,
+    "rate": 0.846,
+    "ci95": [
+     0.775,
+     0.897
+    ]
+   },
+   "either_new": {
+    "k": 115,
+    "n": 136,
+    "rate": 0.846,
+    "ci95": [
+     0.775,
+     0.897
+    ]
+   },
+   "rag_vs_graphrag_structured_new": {
+    "scored_by_both": 136,
+    "both": 51,
+    "only_rag": 49,
+    "only_graphrag": 15,
+    "neither": 21
+   }
+  },
+  "by_question_type": {
+   "Lookup": {
+    "questions": 60,
+    "rag_bm25": {
+     "k": 48,
+     "n": 60,
+     "rate": 0.8,
+     "ci95": [
+      0.682,
+      0.882
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 51,
+     "n": 60,
+     "rate": 0.85,
+     "ci95": [
+      0.739,
+      0.919
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 52,
+     "n": 60,
+     "rate": 0.867,
+     "ci95": [
+      0.758,
+      0.931
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 5,
+     "n": 60,
+     "rate": 0.083,
+     "ci95": [
+      0.036,
+      0.181
+     ]
+    },
+    "either_old": {
+     "k": 59,
+     "n": 60,
+     "rate": 0.983,
+     "ci95": [
+      0.911,
+      0.997
+     ]
+    },
+    "either_new": {
+     "k": 59,
+     "n": 60,
+     "rate": 0.983,
+     "ci95": [
+      0.911,
+      0.997
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 60,
+     "both": 41,
+     "only_rag": 7,
+     "only_graphrag": 11,
+     "neither": 1
+    }
+   },
+   "Narrative": {
+    "questions": 32,
+    "rag_bm25": {
+     "k": 26,
+     "n": 32,
+     "rate": 0.812,
+     "ci95": [
+      0.647,
+      0.911
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 9,
+     "n": 29,
+     "rate": 0.31,
+     "ci95": [
+      0.173,
+      0.492
+     ]
+    },
+    "either_old": {
+     "k": 26,
+     "n": 32,
+     "rate": 0.812,
+     "ci95": [
+      0.647,
+      0.911
+     ]
+    },
+    "either_new": {
+     "k": 26,
+     "n": 32,
+     "rate": 0.812,
+     "ci95": [
+      0.647,
+      0.911
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 32,
+     "both": 0,
+     "only_rag": 26,
+     "only_graphrag": 0,
+     "neither": 6
+    }
+   },
+   "Calculation": {
+    "questions": 30,
+    "rag_bm25": {
+     "k": 24,
+     "n": 30,
+     "rate": 0.8,
+     "ci95": [
+      0.627,
+      0.905
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 11,
+     "n": 30,
+     "rate": 0.367,
+     "ci95": [
+      0.219,
+      0.545
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 13,
+     "n": 30,
+     "rate": 0.433,
+     "ci95": [
+      0.274,
+      0.608
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "ci95": [
+      -0.0,
+      0.114
+     ]
+    },
+    "either_old": {
+     "k": 28,
+     "n": 30,
+     "rate": 0.933,
+     "ci95": [
+      0.787,
+      0.982
+     ]
+    },
+    "either_new": {
+     "k": 28,
+     "n": 30,
+     "rate": 0.933,
+     "ci95": [
+      0.787,
+      0.982
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 30,
+     "both": 9,
+     "only_rag": 15,
+     "only_graphrag": 4,
+     "neither": 2
+    }
+   },
+   "Relationship (Exhibit 21)": {
+    "questions": 9,
+    "rag_bm25": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "either_old": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "either_new": {
+     "k": 0,
+     "n": 8,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 8,
+     "both": 0,
+     "only_rag": 0,
+     "only_graphrag": 0,
+     "neither": 8
+    }
+   },
+   "Cross-company": {
+    "questions": 6,
+    "rag_bm25": {
+     "k": 2,
+     "n": 6,
+     "rate": 0.333,
+     "ci95": [
+      0.097,
+      0.7
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.167,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.167,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 1,
+     "n": 5,
+     "rate": 0.2,
+     "ci95": [
+      0.036,
+      0.624
+     ]
+    },
+    "either_old": {
+     "k": 2,
+     "n": 6,
+     "rate": 0.333,
+     "ci95": [
+      0.097,
+      0.7
+     ]
+    },
+    "either_new": {
+     "k": 2,
+     "n": 6,
+     "rate": 0.333,
+     "ci95": [
+      0.097,
+      0.7
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 6,
+     "both": 1,
+     "only_rag": 1,
+     "only_graphrag": 0,
+     "neither": 4
+    }
+   },
+   "False premise": {
+    "questions": 6,
+    "rag_bm25": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "graphrag_structured_old": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "graphrag_structured_new": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "either_old": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "either_new": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 0,
+     "both": 0,
+     "only_rag": 0,
+     "only_graphrag": 0,
+     "neither": 0
+    }
+   }
+  },
+  "by_evidence_kind": {
+   "number": {
+    "questions": 94,
+    "rag_bm25": {
+     "k": 73,
+     "n": 94,
+     "rate": 0.777,
+     "ci95": [
+      0.682,
+      0.849
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 63,
+     "n": 94,
+     "rate": 0.67,
+     "ci95": [
+      0.57,
+      0.757
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 66,
+     "n": 94,
+     "rate": 0.702,
+     "ci95": [
+      0.603,
+      0.785
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 5,
+     "n": 94,
+     "rate": 0.053,
+     "ci95": [
+      0.023,
+      0.119
+     ]
+    },
+    "either_old": {
+     "k": 88,
+     "n": 94,
+     "rate": 0.936,
+     "ci95": [
+      0.868,
+      0.97
+     ]
+    },
+    "either_new": {
+     "k": 88,
+     "n": 94,
+     "rate": 0.936,
+     "ci95": [
+      0.868,
+      0.97
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 94,
+     "both": 51,
+     "only_rag": 22,
+     "only_graphrag": 15,
+     "neither": 6
+    }
+   },
+   "prose": {
+    "questions": 42,
+    "rag_bm25": {
+     "k": 27,
+     "n": 42,
+     "rate": 0.643,
+     "ci95": [
+      0.492,
+      0.77
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 0,
+     "n": 42,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.084
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 0,
+     "n": 42,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.084
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 10,
+     "n": 38,
+     "rate": 0.263,
+     "ci95": [
+      0.15,
+      0.42
+     ]
+    },
+    "either_old": {
+     "k": 27,
+     "n": 42,
+     "rate": 0.643,
+     "ci95": [
+      0.492,
+      0.77
+     ]
+    },
+    "either_new": {
+     "k": 27,
+     "n": 42,
+     "rate": 0.643,
+     "ci95": [
+      0.492,
+      0.77
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 42,
+     "both": 0,
+     "only_rag": 27,
+     "only_graphrag": 0,
+     "neither": 15
+    }
+   }
+  },
+  "by_company": {
+   "Microsoft": {
+    "questions": 87,
+    "rag_bm25": {
+     "k": 73,
+     "n": 83,
+     "rate": 0.88,
+     "ci95": [
+      0.792,
+      0.933
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 27,
+     "n": 83,
+     "rate": 0.325,
+     "ci95": [
+      0.234,
+      0.432
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 30,
+     "n": 83,
+     "rate": 0.361,
+     "ci95": [
+      0.266,
+      0.469
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 10,
+     "n": 83,
+     "rate": 0.12,
+     "ci95": [
+      0.067,
+      0.208
+     ]
+    },
+    "either_old": {
+     "k": 74,
+     "n": 83,
+     "rate": 0.892,
+     "ci95": [
+      0.807,
+      0.942
+     ]
+    },
+    "either_new": {
+     "k": 74,
+     "n": 83,
+     "rate": 0.892,
+     "ci95": [
+      0.807,
+      0.942
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 83,
+     "both": 29,
+     "only_rag": 44,
+     "only_graphrag": 1,
+     "neither": 9
+    }
+   },
+   "other": {
+    "questions": 56,
+    "rag_bm25": {
+     "k": 27,
+     "n": 53,
+     "rate": 0.509,
+     "ci95": [
+      0.379,
+      0.639
+     ]
+    },
+    "graphrag_structured_old": {
+     "k": 36,
+     "n": 53,
+     "rate": 0.679,
+     "ci95": [
+      0.545,
+      0.789
+     ]
+    },
+    "graphrag_structured_new": {
+     "k": 36,
+     "n": 53,
+     "rate": 0.679,
+     "ci95": [
+      0.545,
+      0.789
+     ]
+    },
+    "graphrag_graph_1111_not_rerun": {
+     "k": 5,
+     "n": 49,
+     "rate": 0.102,
+     "ci95": [
+      0.044,
+      0.218
+     ]
+    },
+    "either_old": {
+     "k": 41,
+     "n": 53,
+     "rate": 0.774,
+     "ci95": [
+      0.645,
+      0.865
+     ]
+    },
+    "either_new": {
+     "k": 41,
+     "n": 53,
+     "rate": 0.774,
+     "ci95": [
+      0.645,
+      0.865
+     ]
+    },
+    "rag_vs_graphrag_structured_new": {
+     "scored_by_both": 53,
+     "both": 22,
+     "only_rag": 5,
+     "only_graphrag": 14,
+     "neither": 12
+    }
+   }
+  }
+ },
+ "number_questions_by_cutoff": {
+  "1": {
+   "rag_bm25": {
+    "k": 36,
+    "n": 94,
+    "rate": 0.383,
+    "ci95": [
+     0.291,
+     0.484
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 46,
+    "n": 94,
+    "rate": 0.489,
+    "ci95": [
+     0.391,
+     0.589
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 50,
+    "n": 94,
+    "rate": 0.532,
+    "ci95": [
+     0.432,
+     0.63
+    ]
+   }
+  },
+  "5": {
+   "rag_bm25": {
+    "k": 63,
+    "n": 94,
+    "rate": 0.67,
+    "ci95": [
+     0.57,
+     0.757
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 57,
+    "n": 94,
+    "rate": 0.606,
+    "ci95": [
+     0.505,
+     0.699
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 59,
+    "n": 94,
+    "rate": 0.628,
+    "ci95": [
+     0.527,
+     0.719
+    ]
+   }
+  },
+  "10": {
+   "rag_bm25": {
+    "k": 73,
+    "n": 94,
+    "rate": 0.777,
+    "ci95": [
+     0.682,
+     0.849
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 63,
+    "n": 94,
+    "rate": 0.67,
+    "ci95": [
+     0.57,
+     0.757
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 66,
+    "n": 94,
+    "rate": 0.702,
+    "ci95": [
+     0.603,
+     0.785
+    ]
+   }
+  },
+  "20": {
+   "rag_bm25": {
+    "k": 81,
+    "n": 94,
+    "rate": 0.862,
+    "ci95": [
+     0.778,
+     0.917
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 70,
+    "n": 94,
+    "rate": 0.745,
+    "ci95": [
+     0.648,
+     0.822
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 70,
+    "n": 94,
+    "rate": 0.745,
+    "ci95": [
+     0.648,
+     0.822
+    ]
+   }
+  },
+  "50": {
+   "rag_bm25": {
+    "k": 85,
+    "n": 94,
+    "rate": 0.904,
+    "ci95": [
+     0.828,
+     0.949
+    ]
+   },
+   "graphrag_structured_old": {
+    "k": 77,
+    "n": 94,
+    "rate": 0.819,
+    "ci95": [
+     0.729,
+     0.884
+    ]
+   },
+   "graphrag_structured_new": {
+    "k": 77,
+    "n": 94,
+    "rate": 0.819,
+    "ci95": [
+     0.729,
+     0.884
+    ]
+   }
+  }
+ },
+ "graphrag_structured_number_questions": {
+  "scored": 94,
+  "rank1_right": {
+   "old": 60,
+   "new": 66
+  },
+  "rank1_known_wrong_period": {
+   "old": 2,
+   "new": 0
+  },
+  "top10_gained": [
+   "EV1-015",
+   "EV1-032",
+   "EV1-042"
+  ],
+  "top10_lost": [],
+  "found_by_50_but_not_by_10_new": [
+   "EV1-007",
+   "EV1-020",
+   "EV1-021",
+   "EV1-023",
+   "EV1-036",
+   "EV1-037",
+   "EV1-043",
+   "GSv0-MSFT-013",
+   "GSv0-MSFT-015",
+   "GSv0-MSFT-016",
+   "GSv0-MSFT-025"
+  ],
+  "not_found_by_50_new": [
+   "EV1-012",
+   "EV1-014",
+   "EV1-026",
+   "EV1-027",
+   "EV1-028",
+   "EV1-031",
+   "EV1-033",
+   "EV1-035",
+   "EV1-041",
+   "EV2-026",
+   "EV2-028",
+   "EV2-040",
+   "EV2-042",
+   "EV2-043",
+   "GSv0-MSFT-014",
+   "GSv0-MSFT-023",
+   "GSv0-MSFT-024"
+  ],
+  "with_gold_filters_as_written_top10": {
+   "old_published": "63/93",
+   "new": {
+    "k": 59,
+    "n": 93,
+    "rate": 0.634,
+    "ci95": [
+     0.533,
+     0.725
+    ]
+   }
+  }
+ },
+ "questions_graphrag_named": {
+  "GSv0-MSFT-015": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": true
+  },
+  "EV1-007": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": true
+  },
+  "EV1-023": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": true
+  },
+  "EV1-026": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": false
+  },
+  "EV1-031": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": false
+  },
+  "EV1-041": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": false
+  },
+  "EV1-012": {
+   "new@1": false,
+   "new@5": false,
+   "new@10": false,
+   "new@20": false,
+   "new@50": false
+  }
+ }
+}
