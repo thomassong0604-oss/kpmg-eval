@@ -68,7 +68,7 @@ We see more declines and more of the ambiguous "net income" cases. The two sets 
 The amount is right and the sign is wrong, for example capital expenditures given as a negative number. It is 9 answers on set A. It matters if another program reads the value, less if a person reads the sentence. It looks fixable in the answer step.
 
 **Can we trust a judge that is itself an AI?**
-We checked it against 201 human point labels. It agreed on 97 of 100 on the development set and 75 of 75 on the holdout. Where it was wrong, it was too generous, never too strict. So narrative scores could be slightly high, not low.
+We checked it against human labels from RAG's raters. It agreed on 97 of 100 points on the development set and 75 of 75 on the holdout. Where it was wrong, it was too generous, never too strict. So narrative scores could be slightly high, not low.
 
 **So is RAG better than GraphRAG?**
 We cannot say that. We compared retrieval only. RAG finds more overall and is the only one that handles narrative. GraphRAG's structured search is better at putting the exact number first. They are complementary.
