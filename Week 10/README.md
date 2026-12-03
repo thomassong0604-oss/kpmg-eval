@@ -483,7 +483,65 @@ RAG is unchanged (frozen). The script reproduces Week 9's published figures at t
 Not re-run, and why: the graph search (Eval cannot reach GraphRAG's Neo4j, so the 11/11 figures stand), anything on GraphRAG's
 313-filing build (store not received), and `graph_neighbours` on the relationship questions.
 
-## 14. Files
+## 14. After the freeze (12/03): GraphRAG commit de00cf48, its scope gate, and where the near misses rank
+
+`python scripts/score_graphrag_scope_gate.py --graphrag <checkout> --commit de00cf48 --round1 <gate-off run>` → `results/graphrag_scope_gate_de00cf48.json`, `.csv`
+`python scripts/graphrag_rank_of_needed_facts.py --graphrag <checkout> --commit de00cf48` → `results/graphrag_rank_of_needed_facts_de00cf48.json`, `.csv`
+(branch `post-freeze-rerun-1202`; structured search only, on the 20-filing store; Gold Set v2.2)
+
+GraphRAG asked for a score of de00cf48 (12/02, "abstention gates"), for the near misses with their ranks, and whether our citation scoring joins on `section_id`.
+
+**Retrieval is unchanged from 8ab5f573.** All 310 calls give the same result at every cutoff (1, 5, 10, 20, 50): evidence in the top 10 for 66/136,
+number questions 50 / 59 / 66 / 70 / 77 of 94. The commit changes the gate, not the ranking, so section 13 stands as it is.
+
+**The scope gate** declines before searching when a question names a company the corpus does not hold (`out_of_scope`) or a date later than anything
+filed (`future_period`). In Eval's workspace it is off by default: the census it needs is read from Neo4j ("skipped: the census names no filers").
+We switched it on with the structured arm's own census of the store, as GraphRAG's 12/01 note asks callers to do.
+
+| Gate on, structured search | 12 questions with no answer in the filings | 143 answerable |
+|---|---|---|
+| With the filters the harness passes (they name the company) | declined by the gate 0; 2 return nothing, as before; 10 return rows | declined 0 |
+| Question alone | declined by the gate 2 (EV1-061, EV1-064); 10 return rows | declined 10, one of which had its evidence in the top 10 (EV1-032) |
+
+- **With a company filter the gate does nothing on this set.** It skips the company check by design, and the date check never fires (next point).
+- **Eight of the ten wrong declines are one pattern**: the name rule reads the verb that opens the sentence as part of the company
+  ("Calculate Microsoft's ..." becomes a company called "Calculate Microsoft"). The other two name a segment and an acquired company in the possessive
+  (GSv0-MSFT-026, EV1R-006). EV1-061 ("Azure's revenue") is declined for the same reason, which here happens to be the right outcome.
+- **The date check compares with the latest period end in the whole census**, which on this store is 2027-07-31 (one company's forward-dated facts),
+  so "the quarter ending June 30, 2027" passes. Compared per company, the four dated future-period questions would be declined
+  (EV1-063, EV1-065, EV2-046, EV2-047) and none of the 101 answerable questions that name a date.
+- Limits: the store's census (10 companies), not GraphRAG's 313-filing graph census; the graph search is not scored.
+
+**Ties.** GraphRAG's point is right: our `tied_at_top` flag only says that two results share the top score. The arm then orders them with its
+tie-breaks, and they work: on the 71 number questions where a needed fact has the top score, it is at rank 1 on 66 and in the top 10 on all 71.
+Two or more results share the top score on 93 of 94 questions (median 4), so the flag alone says little.
+
+**Near misses.** Every needed fact in the top 50 but not the top 10: 11 number questions. Three share the score of rank 10 (order inside a tie
+decides); eight score lower (the score decides).
+
+| Question | Rank of the last needed fact | Its score | Score at rank 10 |
+|---|---|---|---|
+| GSv0-MSFT-013 | 12 | 1.00 | 1.00 (tie) |
+| GSv0-MSFT-025 | 12 | 1.00 | 1.00 (tie) |
+| EV1-037 | 18 | 1.00 | 1.05 |
+| EV1-021 | 19 | 0.90 | 0.90 (tie; ranks 5 to 50 share it) |
+| EV1-023 | 22 | 0.90 | 1.00 |
+| EV1-020 | 23 | 1.05 | 1.10 |
+| EV1-036 | 25 | 1.00 | 1.05 |
+| EV1-043 | 27 | 0.33 | 0.90 |
+| EV1-007 | 29 | 0.13 | 0.21 |
+| GSv0-MSFT-015 | 31 | 0.28 | 1.00 |
+| GSv0-MSFT-016 | 36 | 0.44 | 0.90 |
+
+The other 17 number questions do not have every needed fact in the top 50 (5 have none). Of GraphRAG's seven from 12/01, three are in the table;
+EV1-026 and EV1-031 have one of their two figures (ranks 1 and 9), EV1-041 none of four, EV1-012 none.
+
+**Citation scoring and `section_id`.** Retrieval scoring does not join on it: it uses the row's `accession_number` with the fact value (structured)
+or the answer text (graph), so GraphRAG's minted `<accession>:ex-21` id changes nothing there. The check found a bug in our citation metric for
+answers: a section id cited without the `section:` prefix was read as a RAG chunk id and counted as not retrieved. Fixed in
+`Week 8/kpmg_eval/metrics/citation.py` with a test (bug fix after the freeze; RAG's chunk ids are read as before).
+
+## 15. Files
 
 | File | What |
 |---|---|
@@ -510,3 +568,6 @@ Not re-run, and why: the graph search (Eval cannot reach GraphRAG's Neo4j, so th
 | `tests/test_week10.py` | consistency checks on the result files, and that no question or answer text is published |
 | `COMMS_W10.md` | message drafts |
 | `private/` (not in git) | RAG's answer files and logs, narrative verdicts with quotes |
+| `scripts/compare_rag_graphrag_rerun.py`, `results/rag_vs_graphrag_rerun.json`, `_per_question.csv` | section 13 |
+| `scripts/score_graphrag_scope_gate.py`, `results/graphrag_scope_gate_de00cf48.json`, `.csv` | section 14: the scope gate, off and on |
+| `scripts/graphrag_rank_of_needed_facts.py`, `results/graphrag_rank_of_needed_facts_de00cf48.json`, `.csv` | section 14: rank and score of every needed fact |

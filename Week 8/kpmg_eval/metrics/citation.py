@@ -37,6 +37,16 @@ def number_supported(q, passage: str) -> bool:
     return False
 
 
+def _resolve(cite: str | None, retrieved: dict) -> str | None:
+    """12/03 fix: a bare id is read as a RAG chunk id. If no chunk with that id was retrieved in this trace but a section
+    or a fact with exactly that id was, the citation means that row. Found on GraphRAG's Exhibit 21 rows, whose
+    section_id is "<accession>:ex-21": cited bare, it was counted as a chunk that was never retrieved."""
+    if not cite or cite in retrieved or not cite.startswith("chunk:"):
+        return cite
+    bare = cite[len("chunk:"):]
+    return next((f"{p}:{bare}" for p in ("section", "fact") if f"{p}:{bare}" in retrieved), cite)
+
+
 def score_citations(claims: list[dict], retrieved: dict[str, str], gold_ids: set[str] | None = None) -> dict:
     """claims: [{"text": str, "cites": [id, ...]}]; retrieved: {provenance_key: text} for this trace.
 
@@ -44,7 +54,7 @@ def score_citations(claims: list[dict], retrieved: dict[str, str], gold_ids: set
     (section_id) and structured arm (fact_id) counts. Cite ids may be prefixed ("section:...") or bare RAG chunk ids;
     retrieved keys may be either form too. Both sides are normalised before matching."""
     retrieved = {as_provenance(k): v for k, v in retrieved.items()}
-    claims = [{**cl, "cites": [as_provenance(c) for c in cl.get("cites", [])]} for cl in claims]
+    claims = [{**cl, "cites": [_resolve(as_provenance(c), retrieved) for c in cl.get("cites", [])]} for cl in claims]
     if gold_ids:
         gold_ids = {as_provenance(g) for g in gold_ids}
     all_cites = [c for cl in claims for c in cl.get("cites", [])]

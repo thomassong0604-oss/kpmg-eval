@@ -1,0 +1,193 @@
+{
+ "_doc": "After the freeze: where each needed fact lands in GraphRAG's structured search, and whether a score tie decides it.",
+ "graphrag_commit": "de00cf48",
+ "store": "20-filing fact store (data-api:raw), translated filters, top 50",
+ "number_questions": 94,
+ "errors": [],
+ "by_bucket": {
+  "top 10": 66,
+  "rank 11 to 20": 4,
+  "some needed value not in the top 50": 12,
+  "rank 21 to 50": 7,
+  "no needed value in the top 50": 5
+ },
+ "rank1_all_needed": 50,
+ "near_misses": [
+  {
+   "qid": "GSv0-MSFT-013",
+   "rank": 12,
+   "ranks_of_needed_values": "10|12",
+   "score_rank_1": 1.05,
+   "score_rank_10": 1.0,
+   "score_of_needed": 1.0,
+   "ranks_sharing_its_score": "9-12",
+   "same_score_as_rank_10": true,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "GSv0-MSFT-025",
+   "rank": 12,
+   "ranks_of_needed_values": "9|10|11|12",
+   "score_rank_1": 1.05,
+   "score_rank_10": 1.0,
+   "score_of_needed": 1.0,
+   "ranks_sharing_its_score": "9-12",
+   "same_score_as_rank_10": true,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-037",
+   "rank": 18,
+   "ranks_of_needed_values": "17|18",
+   "score_rank_1": 1.05,
+   "score_rank_10": 1.05,
+   "score_of_needed": 1.0,
+   "ranks_sharing_its_score": "15-21",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-021",
+   "rank": 19,
+   "ranks_of_needed_values": "19",
+   "score_rank_1": 1.0,
+   "score_rank_10": 0.9,
+   "score_of_needed": 0.9,
+   "ranks_sharing_its_score": "5-50",
+   "same_score_as_rank_10": true,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-023",
+   "rank": 22,
+   "ranks_of_needed_values": "22",
+   "score_rank_1": 1.05,
+   "score_rank_10": 1.0,
+   "score_of_needed": 0.9,
+   "ranks_sharing_its_score": "13-50",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-020",
+   "rank": 23,
+   "ranks_of_needed_values": "23",
+   "score_rank_1": 1.15,
+   "score_rank_10": 1.1,
+   "score_of_needed": 1.05,
+   "ranks_sharing_its_score": "21-36",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-036",
+   "rank": 25,
+   "ranks_of_needed_values": "25",
+   "score_rank_1": 1.1,
+   "score_rank_10": 1.05,
+   "score_of_needed": 1.0,
+   "ranks_sharing_its_score": "25-28",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-043",
+   "rank": 27,
+   "ranks_of_needed_values": "17|20|1|4|25|27",
+   "score_rank_1": 1.15,
+   "score_rank_10": 0.9,
+   "score_of_needed": 0.331056,
+   "ranks_sharing_its_score": "25-28",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "EV1-007",
+   "rank": 29,
+   "ranks_of_needed_values": "29",
+   "score_rank_1": 0.296628,
+   "score_rank_10": 0.211425,
+   "score_of_needed": 0.12987,
+   "ranks_sharing_its_score": "29-32",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "GSv0-MSFT-015",
+   "rank": 31,
+   "ranks_of_needed_values": "1|25|5|31",
+   "score_rank_1": 1.15,
+   "score_rank_10": 1.0,
+   "score_of_needed": 0.275641,
+   "ranks_sharing_its_score": "29-40",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  },
+  {
+   "qid": "GSv0-MSFT-016",
+   "rank": 36,
+   "ranks_of_needed_values": "35|36",
+   "score_rank_1": 1.0,
+   "score_rank_10": 0.9,
+   "score_of_needed": 0.442398,
+   "ranks_sharing_its_score": "35-36",
+   "same_score_as_rank_10": false,
+   "same_score_as_rank_1": false
+  }
+ ],
+ "near_misses_with_the_same_score_as_rank_10": 3,
+ "near_misses_with_the_same_score_as_rank_1": 0,
+ "ties_at_rank_1": {
+  "questions_where_two_or_more_results_share_the_top_score": 93,
+  "of": 94,
+  "median_results_sharing_the_top_score": 4,
+  "more_than_10_share_the_top_score": 8,
+  "a_needed_value_has_the_top_score": 71,
+  "of_those_the_tie_breaks_put_a_needed_value_at_rank_1": 66,
+  "of_those_a_needed_value_is_in_the_top_10": 71
+ },
+ "questions_graphrag_named": {
+  "GSv0-MSFT-015": {
+   "rank": 31,
+   "ranks_of_needed_values": "1|25|5|31",
+   "needed_values": 4,
+   "same_score_as_rank_10": false
+  },
+  "EV1-007": {
+   "rank": 29,
+   "ranks_of_needed_values": "29",
+   "needed_values": 1,
+   "same_score_as_rank_10": false
+  },
+  "EV1-023": {
+   "rank": 22,
+   "ranks_of_needed_values": "22",
+   "needed_values": 1,
+   "same_score_as_rank_10": false
+  },
+  "EV1-026": {
+   "rank": null,
+   "ranks_of_needed_values": "1|-",
+   "needed_values": 2,
+   "same_score_as_rank_10": null
+  },
+  "EV1-031": {
+   "rank": null,
+   "ranks_of_needed_values": "-|9",
+   "needed_values": 2,
+   "same_score_as_rank_10": null
+  },
+  "EV1-041": {
+   "rank": null,
+   "ranks_of_needed_values": "-|-|-|-",
+   "needed_values": 4,
+   "same_score_as_rank_10": null
+  },
+  "EV1-012": {
+   "rank": null,
+   "ranks_of_needed_values": "-",
+   "needed_values": 1,
+   "same_score_as_rank_10": null
+  }
+ }
+}

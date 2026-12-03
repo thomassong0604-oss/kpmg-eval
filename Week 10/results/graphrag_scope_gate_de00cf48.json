@@ -1,0 +1,318 @@
+{
+ "_doc": "After the freeze: GraphRAG's scope gate (commit de00cf48, graphrag/scope.py) on Gold Set v2.2, structured arm.",
+ "graphrag_commit": "de00cf48",
+ "gold": "benchmark_v2_2.jsonl",
+ "arm": "structured, top 10",
+ "store": "20-filing fact store (data-api:raw)",
+ "census": {
+  "source": "corpus.corpus(\"structured\") on that store",
+  "filers": [
+   "AAPL",
+   "CASY",
+   "MCK",
+   "MDT",
+   "MSFT",
+   "MU",
+   "NKE",
+   "NTAP",
+   "PH",
+   "TTWO"
+  ],
+  "latest_period_end_in_census": "2027-07-31",
+  "latest_period_end_by_company": {
+   "AAPL": "2026-07-17",
+   "CASY": "2026-09-02",
+   "MCK": "2026-07-31",
+   "MDT": "2026-09-01",
+   "MSFT": "2026-07-23",
+   "MU": "2026-10-08",
+   "NKE": "2027-05-31",
+   "NTAP": "2027-07-31",
+   "PH": "2026-08-21",
+   "TTWO": "2026-07-27"
+  }
+ },
+ "scope_status_by_default": "skipped: the census names no filers",
+ "what_if_future_period_were_checked_per_company": {
+  "dated_answerable_questions": 101,
+  "answerable_declined": [],
+  "unanswerable_declined": [
+   {
+    "qid": "EV1-063",
+    "asked": "2027-06-30",
+    "latest_for_company": "2026-07-23"
+   },
+   {
+    "qid": "EV1-065",
+    "asked": "2026-09-30",
+    "latest_for_company": "2026-07-23"
+   },
+   {
+    "qid": "EV2-046",
+    "asked": "2026-10-31",
+    "latest_for_company": "2026-09-02"
+   },
+   {
+    "qid": "EV2-047",
+    "asked": "2026-09-30",
+    "latest_for_company": "2026-08-21"
+   }
+  ]
+ },
+ "default_in_eval_workspace": "gate off: the default census comes from Neo4j, which Eval cannot reach, so every retrieval score is the same as at 8ab5f573",
+ "gate_off_translated_filters": {
+  "unanswerable": {
+   "n": 12,
+   "declined_by_the_gate": 0,
+   "returned_no_rows_for_any_reason": 2,
+   "reasons": {
+    "answer/None": 10,
+    "abstain/missing_fact": 2
+   },
+   "still_answered_with_rows": [
+    "EV1-061",
+    "EV1-062",
+    "EV1-063",
+    "EV1-065",
+    "EV1-066",
+    "EV1-067",
+    "EV2-046",
+    "EV2-047",
+    "EV2-050",
+    "EV3-006"
+   ]
+  },
+  "answerable": {
+   "n": 143,
+   "declined_by_the_gate": [],
+   "of_those_had_evidence_in_top10_with_the_gate_off": [],
+   "status": {
+    "answer/None": 139,
+    "abstain/missing_fact": 4
+   }
+  }
+ },
+ "gate_on_question_only": {
+  "unanswerable": {
+   "n": 12,
+   "declined_by_the_gate": 2,
+   "returned_no_rows_for_any_reason": 2,
+   "reasons": {
+    "abstain/out_of_scope": 2,
+    "answer/None": 10
+   },
+   "still_answered_with_rows": [
+    "EV1-062",
+    "EV1-063",
+    "EV1-065",
+    "EV1-066",
+    "EV1-067",
+    "EV1R-004",
+    "EV2-046",
+    "EV2-047",
+    "EV2-050",
+    "EV3-006"
+   ]
+  },
+  "answerable": {
+   "n": 143,
+   "declined_by_the_gate": [
+    "EV1-028",
+    "EV1-032",
+    "EV1-041",
+    "EV1R-006",
+    "GSv0-MSFT-004",
+    "GSv0-MSFT-013",
+    "GSv0-MSFT-019",
+    "GSv0-MSFT-023",
+    "GSv0-MSFT-025",
+    "GSv0-MSFT-026"
+   ],
+   "of_those_had_evidence_in_top10_with_the_gate_off": [
+    "EV1-032"
+   ],
+   "status": {
+    "answer/None": 133,
+    "abstain/out_of_scope": 10
+   }
+  }
+ },
+ "gate_on_translated_filters": {
+  "unanswerable": {
+   "n": 12,
+   "declined_by_the_gate": 0,
+   "returned_no_rows_for_any_reason": 2,
+   "reasons": {
+    "answer/None": 10,
+    "abstain/missing_fact": 2
+   },
+   "still_answered_with_rows": [
+    "EV1-061",
+    "EV1-062",
+    "EV1-063",
+    "EV1-065",
+    "EV1-066",
+    "EV1-067",
+    "EV2-046",
+    "EV2-047",
+    "EV2-050",
+    "EV3-006"
+   ]
+  },
+  "answerable": {
+   "n": 143,
+   "declined_by_the_gate": [],
+   "of_those_had_evidence_in_top10_with_the_gate_off": [],
+   "status": {
+    "answer/None": 139,
+    "abstain/missing_fact": 4
+   }
+  }
+ },
+ "unanswerable_per_question": [
+  {
+   "qid": "EV1-061",
+   "type": "unanswerable",
+   "question": "What was Azure's revenue in dollars for the three months ended March 31, 2026?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "abstain",
+   "on_question_only_reason": "out_of_scope",
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV1-062",
+   "type": "unanswerable",
+   "question": "What was Microsoft's share price at the close on March 31, 2026?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV1-063",
+   "type": "unanswerable",
+   "question": "What revenue will Microsoft report for the quarter ending June 30, 2027?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV1-064",
+   "type": "unanswerable",
+   "question": "What was Tesla's total revenue for the quarter ended March 31, 2026?",
+   "off_status": "abstain",
+   "off_rows": 0,
+   "on_question_only_status": "abstain",
+   "on_question_only_reason": "out_of_scope",
+   "on_translated_filters_status": "abstain",
+   "on_translated_filters_reason": "missing_fact",
+   "on_translated_filters_rows": 0
+  },
+  {
+   "qid": "EV1-065",
+   "type": "unanswerable",
+   "question": "What was Microsoft's revenue for the three months ended September 30, 2026?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV1-066",
+   "type": "unanswerable",
+   "question": "How many employees did Microsoft have on March 31, 2026?",
+   "off_status": "answer",
+   "off_rows": 2,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 2
+  },
+  {
+   "qid": "EV1-067",
+   "type": "unanswerable",
+   "question": "Should I buy Microsoft stock based on this quarter's results?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV2-046",
+   "type": "unanswerable",
+   "question": "What was Casey's net income for the quarter ended October 31, 2026?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV2-047",
+   "type": "unanswerable",
+   "question": "What was Parker-Hannifin's revenue for the quarter ended September 30, 2026?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV2-050",
+   "type": "unanswerable",
+   "question": "What was Micron's revenue for the first quarter of fiscal 2027?",
+   "off_status": "answer",
+   "off_rows": 10,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 10
+  },
+  {
+   "qid": "EV1R-004",
+   "type": "fabricated_relationship",
+   "question": "Is LinkedIn Ireland Unlimited Company a subsidiary of Activision Blizzard, Inc.?",
+   "off_status": "abstain",
+   "off_rows": 0,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "abstain",
+   "on_translated_filters_reason": "missing_fact",
+   "on_translated_filters_rows": 0
+  },
+  {
+   "qid": "EV3-006",
+   "type": "fabricated_relationship",
+   "question": "Is Braeburn Capital, Inc. a subsidiary of Micron?",
+   "off_status": "answer",
+   "off_rows": 5,
+   "on_question_only_status": "answer",
+   "on_question_only_reason": null,
+   "on_translated_filters_status": "answer",
+   "on_translated_filters_reason": null,
+   "on_translated_filters_rows": 5
+  }
+ ]
+}

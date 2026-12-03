@@ -264,3 +264,40 @@ Hi Xiangxinrui, thank you, no problem at all. The zip matches your hash and all 
 - The 5 false-premise questions: all answered, and all 5 correct the premise with the right figures. That last part was read by our judge, not by a human.
 
 So everything is final for your report: holdout A and B, sets A, B, C2, D and E. Thank you for a very clean process from start to finish.
+
+## Slack reply to GraphRAG, de00cf48, the store, near misses and section_id, 12/03 (draft)
+
+Hi GraphRAG team, thank you, and no apology needed. The commit message on the gate made this easy to check. Your four points in order. Details are in Week 10/README.md, section 14 (branch post-freeze-rerun-1202).
+
+1. de00cf48 on Gold Set v2.2 (structured search, the 20-filing store, same rules as before)
+- Retrieval is identical to 8ab5f573 on every question at every cutoff: evidence in the top 10 for 66/136, number questions 50 / 59 / 66 / 70 / 77 of 94 at 1 / 5 / 10 / 20 / 50. That is what we would expect, since the commit changes the gate and not the ranking.
+- The gate is off by default in our workspace: the status line says "skipped: the census names no filers", because the census is read from the graph and we have no Neo4j. So we switched it on with corpus.corpus("structured") on the same store, as your 12/01 note suggests.
+- With the filters we normally pass (they name the company): no change. 0 of 143 answerable questions declined. Of the 12 unanswerable, 2 return nothing as before and 10 return rows.
+- With the question alone: 2 of 12 unanswerable declined (EV1-064 Tesla, EV1-061), and 10 of 143 answerable declined as out_of_scope.
+- Two things explain almost all of it, and both look like small fixes:
+  a. The name rule picks up the verb that opens the sentence: "Calculate Microsoft's ..." is read as a company called "Calculate Microsoft". That is 8 of the 10 (EV1-028, EV1-032, EV1-041, GSv0-MSFT-004, -013, -019, -023, -025). The other two name a segment and an acquired company in the possessive (GSv0-MSFT-026, EV1R-006).
+  b. future_period compares with the latest period end in the whole census. On this store that is 2027-07-31, from one company's forward-dated facts, so "the quarter ending June 30, 2027" passes. Compared per company, EV1-063, EV1-065, EV2-046 and EV2-047 would be declined, and none of the 101 answerable questions that name a date.
+- Limits: this uses the store's census (10 companies), so your 313-filing graph census may behave differently, and the graph search is not scored. The qids above should make it quick to check on your side.
+
+2. The store: please put it in the practicum's shared Drive folder and send Thomas the link, with the file's SHA-256 and the commit that built it. Please not GitHub: our repo is public and Data asks that exports stay off it. On our side it stays in a git-ignored folder.
+
+3. Ties and near misses
+- You are right about tied_at_top, thank you for pushing on it. Our flag only says that two results share the top score. Your tie-breaks then decide the order, and they do it well: on the 71 number questions where a needed fact has the top score, it is ranked first on 66 and is in the top 10 on all 71. We will stop describing it as an unresolved order.
+- Ranking still holds back the near misses, but through the score, not the tie order. 11 number questions have every needed fact in the top 50 but not the top 10. Rank of the last needed fact, its score, and the score at rank 10:
+  GSv0-MSFT-013: rank 12, 1.00 against 1.00 (tie)
+  GSv0-MSFT-025: rank 12, 1.00 against 1.00 (tie)
+  EV1-037: rank 18, 1.00 against 1.05
+  EV1-021: rank 19, 0.90 against 0.90 (tie; ranks 5 to 50 share that score)
+  EV1-023: rank 22, 0.90 against 1.00
+  EV1-020: rank 23, 1.05 against 1.10
+  EV1-036: rank 25, 1.00 against 1.05
+  EV1-043: rank 27, 0.33 against 0.90
+  EV1-007: rank 29, 0.13 against 0.21
+  GSv0-MSFT-015: rank 31, 0.28 against 1.00
+  GSv0-MSFT-016: rank 36, 0.44 against 0.90
+- So 3 of the 11 are decided by the order inside a tie and 8 by the score itself. Several are one step of 0.05 below the cutoff.
+- Your seven from 12/01: EV1-023, EV1-007 and GSv0-MSFT-015 are in the list above. The other four are not complete within 50 by our rule, which needs every input of a calculation: EV1-026 and EV1-031 have one of their two figures (at ranks 1 and 9), EV1-041 none of four, EV1-012 none. That rule is probably why our lists differ.
+
+4. section_id: retrieval scoring does not join on it. It uses the row's accession_number with the fact value (structured) or the answer text (graph), so the minted <accession>:ex-21 is fine as long as accession_number stays the plain accession, which it does in traversal.py. Your question did find a bug on our side, thank you: our citation check for answers read a bare <accession>:ex-21 as a RAG chunk id and would have counted it as not retrieved. Fixed today with a test. Both "section:<id>" and the bare id now count.
+
+Per-question files are in Week 10/results: graphrag_rank_of_needed_facts_de00cf48.csv and graphrag_scope_gate_de00cf48.csv.

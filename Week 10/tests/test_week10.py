@@ -148,3 +148,20 @@ def test_suites_DE():
         assert n["k"] - s["right_only_1117"] + s["right_only_1122"] == x["same_arm_on_fixed_index_1122"]["k"]
     for x in d["E_abstention"]["runs"].values():
         assert x["items"] == 56 and x["must_decline"]["n"] == 51 and x["false_premise_answered"]["n"] == 5
+
+
+def test_bare_section_id_citation_counts_when_that_section_was_retrieved():
+    """12/03: GraphRAG's Exhibit 21 rows carry a minted section_id "<accession>:ex-21". Cited without the "section:" prefix
+    it used to be read as a RAG chunk id and marked as not retrieved."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "Week 8"))
+    from kpmg_eval.keys import provenance_key
+    from kpmg_eval.metrics.citation import score_citations
+    row = {"chunk_id": None, "section_id": "0000000000-26-000001:ex-21", "metadata": {}}
+    retrieved = {provenance_key(row): "Example Ireland Unlimited Company is a subsidiary."}
+    for cite in ("0000000000-26-000001:ex-21", "section:0000000000-26-000001:ex-21"):
+        assert score_citations([{"text": "It is a subsidiary.", "cites": [cite]}], retrieved)["citation_validity"] == 1.0
+    assert score_citations([{"text": "It is a subsidiary.", "cites": ["0000000000-26-000009:ex-21"]}], retrieved)["citation_validity"] == 0.0
+    chunk = {"chunk:c1": "Revenue was 70,066."}                      # RAG's bare chunk ids are read as before
+    assert score_citations([{"text": "Revenue was 70,066.", "cites": ["c1"]}], chunk) == {"citation_validity": 1.0, "numeric_support": 1.0, "unsupported_claims": []}
