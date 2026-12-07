@@ -1,0 +1,306 @@
+{
+ "_doc": "Week 11: what the response records in the Agents' evaluation package (12/06) show, counted by Eval.",
+ "source": "the Agents' own records in KPMG_EVALUATION_FINAL_CANDIDATE.zip; recounted by Eval, not re-run",
+ "presets_retrieval_mode": {
+  "questions": 8,
+  "http_200": 8,
+  "by_route": {
+   "graph_usecases": 6,
+   "vector": 1,
+   "direct_reply": 1
+  },
+  "answered_with_sec_links": 7,
+  "declined_as_expected": [
+   "unsupported"
+  ],
+  "graph_aggregates_marked_complete": 6,
+  "has_generated_answer": 0,
+  "note": "LLM stages were off: graph questions return a rule-built summary, the vector question returns excerpts only"
+ },
+ "presets_full_mode_first_batch": {
+  "requests": 6,
+  "by_route": {
+   "vector": 1,
+   "graph_usecases": 4,
+   "direct_reply": 1
+  },
+  "llm_written_answers": 1,
+  "evidence_only_after_rejected_answer": 0,
+  "rule_built_graph_summaries": 4,
+  "declined": 1,
+  "errors": 0,
+  "median_browser_ms": 4191
+ },
+ "presets_full_mode_latest_batch": {
+  "requests": 8,
+  "by_route": {
+   "vector": 3,
+   "graph_usecases": 4,
+   "direct_reply": 1
+  },
+  "llm_written_answers": 1,
+  "evidence_only_after_rejected_answer": 2,
+  "rule_built_graph_summaries": 4,
+  "declined": 1,
+  "errors": 0,
+  "median_browser_ms": 5333,
+  "cloud_growth_repeats": {
+   "requests": 3,
+   "llm_answer_passed_validation": 1,
+   "evidence_only": 2
+  }
+ },
+ "cloud_growth_generated_answer": {
+  "figures_in_answer": [
+   "$34,681 million",
+   "$7.9 billion",
+   "30%",
+   "$7.8 billion",
+   "32%",
+   "40%",
+   "$141 million",
+   "7%"
+  ],
+  "figures_found_in_the_retrieved_evidence": 8,
+  "segment_revenue_matches_gold_EV1_017": true,
+  "note": "evidence text taken from the retrieval-mode record of the same question (same filing, 3 excerpts)"
+ },
+ "free_text_generalization": {
+  "questions": 12,
+  "agents_strict_pass_retrieval": 4,
+  "agents_strict_pass_full": 1,
+  "route_as_expected": 9,
+  "retrieval_status": {
+   "SUCCESS": 9,
+   "ERROR": 2,
+   "NO_EVIDENCE": 1
+  },
+  "dated_questions": 6,
+  "dated_questions_with_all_evidence_from_that_period": 4,
+  "full_mode": {
+   "successful_answers": 1,
+   "answers_written_by_the_llm": 0,
+   "errors": {
+    "Answer generation request failed": 5,
+    "Answer output failed validation": 3
+   },
+   "answer_generation_requests_logged": 3
+  },
+  "every_agents_pass_has_expected_route_and_success_status": true,
+  "agents_fails_with_expected_route_success_and_clean_period": [
+   "vector-1"
+  ],
+  "cannot_be_rechecked": "verdicts that rest on what the excerpts say (vector-1, and content of the passes): the shared records carry ids and periods but no text",
+  "per_question": [
+   {
+    "id": "vector-1",
+    "origin": "reference",
+    "expected_route": "vector",
+    "retrieval_route": "vector",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 15,
+    "period_asked": "2026-03-31",
+    "evidence_rows_from_period_asked": 15,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer generation request failed",
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "vector-2",
+    "origin": "reference",
+    "expected_route": "vector",
+    "retrieval_route": "vector",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 15,
+    "period_asked": "2026-03-31",
+    "evidence_rows_from_period_asked": 4,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer generation request failed",
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "vector-3",
+    "origin": "reference",
+    "expected_route": "vector",
+    "retrieval_route": "vector",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 15,
+    "period_asked": "2026-03-31",
+    "evidence_rows_from_period_asked": 1,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer generation request failed",
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "graph-1",
+    "origin": "reference",
+    "expected_route": "graph_usecases",
+    "retrieval_route": "graph_usecases",
+    "retrieval_status": "ERROR",
+    "route_as_expected": true,
+    "evidence_rows": 0,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "ERROR",
+    "full_has_answer": true,
+    "full_answer_written_by_llm": false,
+    "full_error": null,
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "graph-2",
+    "origin": "reference",
+    "expected_route": "graph_usecases",
+    "retrieval_route": "graph_usecases",
+    "retrieval_status": "ERROR",
+    "route_as_expected": true,
+    "evidence_rows": 0,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "ERROR",
+    "full_has_answer": true,
+    "full_answer_written_by_llm": false,
+    "full_error": null,
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "graph-3",
+    "origin": "reference",
+    "expected_route": "graph_usecases",
+    "retrieval_route": "vector",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": false,
+    "evidence_rows": 15,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer generation request failed",
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "graph-4",
+    "origin": "reference",
+    "expected_route": "graph_usecases",
+    "retrieval_route": "graph_usecases",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 16,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "SUCCESS",
+    "full_has_answer": true,
+    "full_answer_written_by_llm": false,
+    "full_error": null,
+    "agents_verdict_retrieval": true,
+    "agents_verdict_full": true
+   },
+   {
+    "id": "structured-1",
+    "origin": "untuned",
+    "expected_route": "structured",
+    "retrieval_route": "structured",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 1,
+    "period_asked": "2025-06-28",
+    "evidence_rows_from_period_asked": 1,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer output failed validation",
+    "agents_verdict_retrieval": true,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "structured-2",
+    "origin": "untuned",
+    "expected_route": "structured",
+    "retrieval_route": "structured",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 1,
+    "period_asked": "2026-03-31",
+    "evidence_rows_from_period_asked": 1,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer output failed validation",
+    "agents_verdict_retrieval": true,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "paraphrase-1",
+    "origin": "demo paraphrase",
+    "expected_route": "graph_usecases",
+    "retrieval_route": "graph",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": false,
+    "evidence_rows": 15,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer generation request failed",
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "paraphrase-2",
+    "origin": "demo paraphrase",
+    "expected_route": "vector",
+    "retrieval_route": "vector",
+    "retrieval_status": "SUCCESS",
+    "route_as_expected": true,
+    "evidence_rows": 3,
+    "period_asked": "2026-03-31",
+    "evidence_rows_from_period_asked": 3,
+    "full_status": "ERROR",
+    "full_has_answer": false,
+    "full_answer_written_by_llm": false,
+    "full_error": "Answer output failed validation",
+    "agents_verdict_retrieval": true,
+    "agents_verdict_full": false
+   },
+   {
+    "id": "out-of-scope",
+    "origin": "untuned",
+    "expected_route": "direct_reply",
+    "retrieval_route": "clarification",
+    "retrieval_status": "NO_EVIDENCE",
+    "route_as_expected": false,
+    "evidence_rows": 0,
+    "period_asked": null,
+    "evidence_rows_from_period_asked": null,
+    "full_status": "NO_EVIDENCE",
+    "full_has_answer": true,
+    "full_answer_written_by_llm": false,
+    "full_error": null,
+    "agents_verdict_retrieval": false,
+    "agents_verdict_full": false
+   }
+  ]
+ },
+ "llm_usage_usd_by_batch": {
+  "comparative-final-usage.jsonl": 0.0016,
+  "fallback-final-usage.jsonl": 0.00319,
+  "generalization-full-usage.jsonl": 0.00356
+ }
+}

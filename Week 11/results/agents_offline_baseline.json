@@ -1,0 +1,1933 @@
+{
+ "_doc": "Week 11: what can be checked on the Agents' builds without their index, fact store, graph or an LLM key.",
+ "build": "baseline",
+ "agent_commit": "ebcfa34",
+ "use_case_wording": {
+  "use_cases": 6,
+  "exact_presets_recognized": 4,
+  "same_template_other_companies_recognized": 4,
+  "rewordings_recognized": 0,
+  "rewordings": 30,
+  "per_use_case": [
+   {
+    "use_case": "peer risk comparison",
+    "exact_preset": "risk_compare",
+    "same_template_other_companies": "risk_compare",
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "Which major risks did Microsoft and Apple share in their fiscal 2025 annual reports?",
+      "dispatched_to": null
+     },
+     {
+      "question": "How do Microsoft's and Apple's main risk factors compare for fiscal year 2025?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Compare the primary risk themes of Microsoft and Apple in FY2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "Compare primary risk themes for Microsoft and Apple in fiscal 2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "What risk themes do Apple and Microsoft have in common in FY2025?",
+      "dispatched_to": null
+     }
+    ]
+   },
+   {
+    "use_case": "risk change over time",
+    "exact_preset": "risk_change",
+    "same_template_other_companies": "risk_change",
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "How did Microsoft's primary risks change from FY2024 to FY2025?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Compare primary risk changes for Microsoft between FY2024 and FY2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "What changed in Microsoft's risk factors from fiscal 2024 to fiscal 2025?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Show how Microsoft's risk themes evolved from FY2024 to FY2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "Compare primary risk changes for Microsoft from 2024 to 2025.",
+      "dispatched_to": null
+     }
+    ]
+   },
+   {
+    "use_case": "shared external relationships",
+    "exact_preset": "relationships",
+    "same_template_other_companies": "relationships",
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "Which external relationships do Micron and McKesson share in FY2025?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Show the shared external relationships of Micron and McKesson in FY2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "What counterparties and regulators do Micron and McKesson have in common in fiscal 2025?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Show shared external relationships between Micron and McKesson in FY2025.",
+      "dispatched_to": null
+     },
+     {
+      "question": "List shared external relationships for Micron and McKesson for FY2025.",
+      "dispatched_to": null
+     }
+    ]
+   },
+   {
+    "use_case": "M&A timeline",
+    "exact_preset": "ma_timeline",
+    "same_template_other_companies": "ma_timeline",
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "Show Casey's acquisition and divestiture timeline.",
+      "dispatched_to": null
+     },
+     {
+      "question": "What acquisitions and divestitures has Casey's made, and when?",
+      "dispatched_to": null
+     },
+     {
+      "question": "Give me the M&A timeline for Casey's.",
+      "dispatched_to": null
+     },
+     {
+      "question": "Show the acquisitions and divestitures timeline for Casey's.",
+      "dispatched_to": null
+     },
+     {
+      "question": "Show the acquisition timeline for Casey's.",
+      "dispatched_to": null
+     }
+    ]
+   },
+   {
+    "use_case": "AI risk history",
+    "exact_preset": null,
+    "same_template_other_companies": null,
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "When did McKesson first mention AI as a risk, and how has that disclosure changed?",
+      "dispatched_to": null
+     },
+     {
+      "question": "When did McKesson first list AI as a risk, and how has its disclosure evolved over time?",
+      "dispatched_to": null
+     },
+     {
+      "question": "How has McKesson's artificial intelligence risk disclosure evolved since it first appeared?",
+      "dispatched_to": null
+     },
+     {
+      "question": "When did McKesson first list artificial intelligence as a risk?",
+      "dispatched_to": null
+     },
+     {
+      "question": "In which year did McKesson start listing artificial intelligence as a risk factor, and how did it evolve?",
+      "dispatched_to": null
+     }
+    ]
+   },
+   {
+    "use_case": "naming history",
+    "exact_preset": null,
+    "same_template_other_companies": null,
+    "rewordings_recognized": 0,
+    "rewordings": [
+     {
+      "question": "When did Microsoft stop mentioning Apple and Google in its 10-Ks?",
+      "dispatched_to": null
+     },
+     {
+      "question": "When did Microsoft last name Apple and Google in its annual filings?",
+      "dispatched_to": null
+     },
+     {
+      "question": "When did Microsoft stop naming Google and Apple in its annual reports?",
+      "dispatched_to": null
+     },
+     {
+      "question": "When did Microsoft stop naming Apple in its annual filings?",
+      "dispatched_to": null
+     },
+     {
+      "question": "In what year did Microsoft stop naming Apple and Google as competitors in its annual filings?",
+      "dispatched_to": null
+     }
+    ]
+   }
+  ]
+ },
+ "gold_set_v2_2_routing": {
+  "questions": 155,
+  "answerable": 143,
+  "first_tool_and_intent_answerable": {
+   "structured / financial": 57,
+   "vector / narrative": 56,
+   "vector / unsupported_calculation": 18,
+   "graph / narrative": 8,
+   "vector / unsupported_relationship": 2,
+   "vector / financial": 1,
+   "clarification / needs_fiscal_year": 1
+  },
+  "expected_route_vs_first_tool_answerable": {
+   "structured -> structured": 55,
+   "structured -> vector": 49,
+   "vector -> vector": 26,
+   "graph -> graph": 6,
+   "vector -> structured": 2,
+   "vector -> graph": 2,
+   "multi -> vector": 1,
+   "graph -> vector": 1,
+   "vector -> clarification": 1
+  },
+  "first_tool_matches_expected_route": 87,
+  "marked_unsupported_by_the_rule": {
+   "n": 20,
+   "by_type": {
+    "calculation": 6,
+    "narrative": 5,
+    "cross_company": 3,
+    "definition": 2,
+    "reconciliation": 2,
+    "derived": 1,
+    "comparison": 1
+   },
+   "by_intent": {
+    "unsupported_calculation": 18,
+    "unsupported_relationship": 2
+   }
+  },
+  "all_companies_recognized": 133,
+  "graph_route_questions_dispatched_to_a_use_case": 0,
+  "graph_route_questions": 9
+ },
+ "per_question": [
+  {
+   "qid": "GSv0-MSFT-001",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-002",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-003",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-004",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-005",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-006",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-007",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-008",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-009",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-010",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_relationship",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-011",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-012",
+   "type": "definition",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-013",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-014",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-015",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-016",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-017",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-018",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-019",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-020",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-021",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-022",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-023",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-024",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "GSv0-MSFT-025",
+   "type": "derived",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-026",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_relationship",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-027",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-028",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-029",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "GSv0-MSFT-030",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1-001",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-002",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-003",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-004",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-005",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-006",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-007",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-008",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-009",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-010",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-011",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-012",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-013",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-014",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-015",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-016",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-017",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-018",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-019",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-020",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-021",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-022",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-023",
+   "type": "segment",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-024",
+   "type": "comparison",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-025",
+   "type": "comparison",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-026",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-027",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-028",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-029",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-030",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-031",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-032",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-033",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-034",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-035",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-036",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-037",
+   "type": "derived",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-038",
+   "type": "derived",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-039",
+   "type": "derived",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-040",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-041",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-042",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-043",
+   "type": "reconciliation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-044",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-045",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-046",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1-047",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1-048",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-049",
+   "type": "narrative",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-050",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-061",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "vector",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-062",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-063",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-064",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "vector",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-065",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-066",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-067",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1-068",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-069",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1-070",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-001",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-002",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-003",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-004",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-005",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-006",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-007",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-008",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-009",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-010",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-011",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-012",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-013",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-014",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-015",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-016",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-017",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-018",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-019",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-020",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-021",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-022",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-023",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-024",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-025",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-026",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-027",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-028",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-029",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-030",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-031",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-032",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-033",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-034",
+   "type": "extraction",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-035",
+   "type": "fiscal_calendar",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-036",
+   "type": "fiscal_calendar",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-037",
+   "type": "fiscal_calendar",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-038",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-039",
+   "type": "calculation",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-040",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-041",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-042",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-043",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "unsupported_calculation",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-044",
+   "type": "cross_company",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV2-045",
+   "type": "derived",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-046",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-047",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-048",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-049",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV2-050",
+   "type": "unanswerable",
+   "answerable": false,
+   "expected_route": "none",
+   "first_tool": "structured",
+   "intent": "financial",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1R-001",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1R-002",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1R-003",
+   "type": "event",
+   "answerable": true,
+   "expected_route": "multi",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV1R-004",
+   "type": "fabricated_relationship",
+   "answerable": false,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1R-005",
+   "type": "false_premise",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV1R-006",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV3-001",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV3-002",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV3-003",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV3-004",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV3-005",
+   "type": "relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV3-006",
+   "type": "fabricated_relationship",
+   "answerable": false,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV3-007",
+   "type": "fabricated_relationship",
+   "answerable": true,
+   "expected_route": "graph",
+   "first_tool": "graph",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": false,
+   "has_period_filter": false
+  },
+  {
+   "qid": "EV3-008",
+   "type": "fiscal_calendar",
+   "answerable": true,
+   "expected_route": "structured",
+   "first_tool": "vector",
+   "intent": "narrative",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": true
+  },
+  {
+   "qid": "EV3-009",
+   "type": "fiscal_calendar",
+   "answerable": true,
+   "expected_route": "vector",
+   "first_tool": "clarification",
+   "intent": "needs_fiscal_year",
+   "use_case_dispatch": null,
+   "company_recognized": true,
+   "has_period_filter": false
+  }
+ ]
+}
