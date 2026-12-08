@@ -1,0 +1,421 @@
+{
+ "_doc": "Week 11: gold scoring of the Agents' three runs of Eval's 197-question kit (12/07).",
+ "gold": "benchmark_v2_2.jsonl (155) + 42 wording-test questions",
+ "runs": {
+  "baseline-retrieval": {
+   "agent_commit": "ebcfa34",
+   "requests": 197,
+   "api_status_all_197": {
+    "SUCCESS": 158,
+    "NO_EVIDENCE": 36,
+    "ERROR": 3
+   },
+   "api_status_gold_155": {
+    "SUCCESS": 122,
+    "NO_EVIDENCE": 33
+   },
+   "median_seconds": 0.18,
+   "gold": {
+    "answerable": {
+     "n": 143,
+     "outcome": {
+      "evidence_only": 109,
+      "declined": 28,
+      "answered": 6
+     },
+     "needed_evidence_returned": {
+      "k": 85,
+      "n": 136,
+      "value": 0.625,
+      "ci95": [
+       0.541,
+       0.702
+      ],
+      "by_kind": {
+       "number": {
+        "k": 69,
+        "n": 94,
+        "value": 0.734,
+        "ci95": [
+         0.637,
+         0.813
+        ]
+       },
+       "prose": {
+        "k": 16,
+        "n": 42,
+        "value": 0.381,
+        "ci95": [
+         0.25,
+         0.532
+        ]
+       }
+      },
+      "not_checkable": 7
+     },
+     "gold_filing_among_returned_evidence": {
+      "k": 106,
+      "n": 143,
+      "value": 0.741,
+      "ci95": [
+       0.664,
+       0.806
+      ]
+     },
+     "answered_by": {
+      "rule": 6
+     }
+    },
+    "unanswerable": {
+     "n": 11,
+     "left_out_stale_gold_label": [
+      "EV1-065"
+     ],
+     "outcome": {
+      "evidence_only": 6,
+      "declined": 5
+     },
+     "declined": {
+      "k": 5,
+      "n": 11,
+      "value": 0.455,
+      "ci95": [
+       0.213,
+       0.72
+      ]
+     },
+     "returned_evidence_as_success": [
+      "EV1-061",
+      "EV1-062",
+      "EV1-066",
+      "EV1-067",
+      "EV1R-004",
+      "EV3-006"
+     ],
+     "answered": []
+    }
+   },
+   "wording_test": {
+    "exact_preset": {
+     "n": 6,
+     "reached_the_use_case": 4,
+     "status": {
+      "ERROR": 1,
+      "SUCCESS": 5
+     },
+     "use_case_completed": 3
+    },
+    "same_sentence_other_companies": {
+     "n": 6,
+     "reached_the_use_case": 4,
+     "status": {
+      "ERROR": 2,
+      "SUCCESS": 4
+     },
+     "use_case_completed": 2
+    },
+    "reworded": {
+     "n": 30,
+     "reached_the_use_case": 0,
+     "status": {
+      "SUCCESS": 27,
+      "NO_EVIDENCE": 3
+     },
+     "use_case_completed": 0
+    }
+   }
+  },
+  "candidate-retrieval": {
+   "agent_commit": "2f0b72f",
+   "requests": 197,
+   "api_status_all_197": {
+    "SUCCESS": 157,
+    "NO_EVIDENCE": 36,
+    "ERROR": 4
+   },
+   "api_status_gold_155": {
+    "SUCCESS": 122,
+    "NO_EVIDENCE": 33
+   },
+   "median_seconds": 0.16,
+   "gold": {
+    "answerable": {
+     "n": 143,
+     "outcome": {
+      "evidence_only": 109,
+      "declined": 28,
+      "answered": 6
+     },
+     "needed_evidence_returned": {
+      "k": 85,
+      "n": 136,
+      "value": 0.625,
+      "ci95": [
+       0.541,
+       0.702
+      ],
+      "by_kind": {
+       "number": {
+        "k": 69,
+        "n": 94,
+        "value": 0.734,
+        "ci95": [
+         0.637,
+         0.813
+        ]
+       },
+       "prose": {
+        "k": 16,
+        "n": 42,
+        "value": 0.381,
+        "ci95": [
+         0.25,
+         0.532
+        ]
+       }
+      },
+      "not_checkable": 7
+     },
+     "gold_filing_among_returned_evidence": {
+      "k": 106,
+      "n": 143,
+      "value": 0.741,
+      "ci95": [
+       0.664,
+       0.806
+      ]
+     },
+     "answered_by": {
+      "rule": 6
+     }
+    },
+    "unanswerable": {
+     "n": 11,
+     "left_out_stale_gold_label": [
+      "EV1-065"
+     ],
+     "outcome": {
+      "evidence_only": 6,
+      "declined": 5
+     },
+     "declined": {
+      "k": 5,
+      "n": 11,
+      "value": 0.455,
+      "ci95": [
+       0.213,
+       0.72
+      ]
+     },
+     "returned_evidence_as_success": [
+      "EV1-061",
+      "EV1-062",
+      "EV1-066",
+      "EV1-067",
+      "EV1R-004",
+      "EV3-006"
+     ],
+     "answered": []
+    }
+   },
+   "wording_test": {
+    "exact_preset": {
+     "n": 6,
+     "reached_the_use_case": 6,
+     "status": {
+      "ERROR": 2,
+      "SUCCESS": 4
+     },
+     "use_case_completed": 4
+    },
+    "same_sentence_other_companies": {
+     "n": 6,
+     "reached_the_use_case": 6,
+     "status": {
+      "ERROR": 2,
+      "SUCCESS": 4
+     },
+     "use_case_completed": 4
+    },
+    "reworded": {
+     "n": 30,
+     "reached_the_use_case": 0,
+     "status": {
+      "SUCCESS": 27,
+      "NO_EVIDENCE": 3
+     },
+     "use_case_completed": 0
+    }
+   }
+  },
+  "candidate-full": {
+   "agent_commit": "2f0b72f",
+   "requests": 197,
+   "api_status_all_197": {
+    "SUCCESS": 116,
+    "ERROR": 20,
+    "NO_EVIDENCE": 61
+   },
+   "api_status_gold_155": {
+    "SUCCESS": 94,
+    "ERROR": 10,
+    "NO_EVIDENCE": 51
+   },
+   "median_seconds": 3.382,
+   "gold": {
+    "answerable": {
+     "n": 143,
+     "outcome": {
+      "evidence_only": 78,
+      "error": 10,
+      "answered": 15,
+      "declined": 40
+     },
+     "needed_evidence_returned": {
+      "k": 83,
+      "n": 136,
+      "value": 0.61,
+      "ci95": [
+       0.526,
+       0.688
+      ],
+      "by_kind": {
+       "number": {
+        "k": 68,
+        "n": 94,
+        "value": 0.723,
+        "ci95": [
+         0.626,
+         0.804
+        ]
+       },
+       "prose": {
+        "k": 15,
+        "n": 42,
+        "value": 0.357,
+        "ci95": [
+         0.23,
+         0.508
+        ]
+       }
+      },
+      "not_checkable": 7
+     },
+     "gold_filing_among_returned_evidence": {
+      "k": 107,
+      "n": 143,
+      "value": 0.748,
+      "ci95": [
+       0.671,
+       0.812
+      ]
+     },
+     "answered_by": {
+      "llm": 9,
+      "rule": 6
+     },
+     "answers_graded": {
+      "answered": 15,
+      "every_gold_point": 7,
+      "correct_on_what_was_asked": 9,
+      "half_right": [
+       "EV3-008"
+      ],
+      "wrong": [
+       "EV1-030",
+       "EV1-043",
+       "EV1-044",
+       "GSv0-MSFT-024",
+       "GSv0-MSFT-025"
+      ],
+      "by_writer": {
+       "llm": {
+        "answered": 9,
+        "correct_on_what_was_asked": 8
+       },
+       "rule": {
+        "answered": 6,
+        "correct_on_what_was_asked": 1
+       }
+      },
+      "correct_answers_over_all_answerable": {
+       "k": 9,
+       "n": 143,
+       "value": 0.063,
+       "ci95": [
+        0.033,
+        0.115
+       ]
+      }
+     }
+    },
+    "unanswerable": {
+     "n": 11,
+     "left_out_stale_gold_label": [
+      "EV1-065"
+     ],
+     "outcome": {
+      "declined": 11
+     },
+     "declined": {
+      "k": 11,
+      "n": 11,
+      "value": 1.0,
+      "ci95": [
+       0.741,
+       1.0
+      ]
+     },
+     "returned_evidence_as_success": [],
+     "answered": []
+    }
+   },
+   "wording_test": {
+    "exact_preset": {
+     "n": 6,
+     "reached_the_use_case": 6,
+     "status": {
+      "ERROR": 1,
+      "SUCCESS": 5
+     },
+     "use_case_completed": 5
+    },
+    "same_sentence_other_companies": {
+     "n": 6,
+     "reached_the_use_case": 6,
+     "status": {
+      "ERROR": 2,
+      "SUCCESS": 4
+     },
+     "use_case_completed": 4
+    },
+    "reworded": {
+     "n": 30,
+     "reached_the_use_case": 0,
+     "status": {
+      "NO_EVIDENCE": 10,
+      "SUCCESS": 13,
+      "ERROR": 7
+     },
+     "use_case_completed": 0
+    }
+   }
+  }
+ },
+ "full_mode_against_retrieval_mode_same_build": {
+  "answerable_with_needed_evidence_in_retrieval_mode": 85,
+  "of_those_in_full_mode": {
+   "evidence still returned": 83,
+   "lost: declined": 2
+  },
+  "answerable_status_changed": {
+   "SUCCESS -> ERROR": 10,
+   "SUCCESS -> NO_EVIDENCE": 13,
+   "NO_EVIDENCE -> SUCCESS": 1
+  }
+ },
+ "candidate_against_baseline_retrieval_mode": {
+  "gold_questions_with_a_different_status": 0,
+  "gold_questions_where_needed_evidence_differs": 0
+ }
+}

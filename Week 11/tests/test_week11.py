@@ -37,3 +37,22 @@ def test_saved_results_are_consistent_and_hold_no_evidence_text():
     rec = json.load(open(ROOT / "results" / "agents_package_records.json"))
     assert rec["free_text_generalization"]["questions"] == 12 and "text" not in json.dumps(rec["free_text_generalization"]["per_question"])
     assert rec["presets_full_mode_latest_batch"]["cloud_growth_repeats"] == {"requests": 3, "llm_answer_passed_validation": 1, "evidence_only": 2}
+
+
+def test_gold_scoring_adds_up():
+    d = json.load(open(ROOT / "results" / "agents_runs_1207.json"))
+    for name, run in d["runs"].items():
+        a, u = run["gold"]["answerable"], run["gold"]["unanswerable"]
+        assert a["n"] == 143 and sum(a["outcome"].values()) == 143 and u["n"] + len(u["left_out_stale_gold_label"]) == 12
+        assert sum(run["api_status_all_197"].values()) == 197 and sum(run["api_status_gold_155"].values()) == 155
+        assert run["wording_test"]["reworded"]["n"] == 30
+    g = d["runs"]["candidate-full"]["gold"]["answerable"]["answers_graded"]
+    assert g["answered"] == g["correct_on_what_was_asked"] + len(g["wrong"]) + len(g["half_right"]) == 15
+    assert g["every_gold_point"] <= g["correct_on_what_was_asked"]
+
+
+def test_every_grade_has_a_reason_and_per_question_file_has_no_text():
+    grades = json.load(open(ROOT / "data" / "answer_grades_candidate_full.json"))["grades"]
+    assert all(len(v["note"]) > 10 and v["writer"] in ("llm", "rule") for v in grades.values())
+    header = open(ROOT / "results" / "agents_runs_1207_per_question.csv").readline()
+    assert "answer_text" not in header and "evidence_text" not in header and ",text" not in header

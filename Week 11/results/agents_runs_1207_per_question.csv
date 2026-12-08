@@ -1,0 +1,466 @@
+run,qid,type,answerable,kind,route_expected,status,outcome,selected_tool,used_tool,n_evidence,needed_in_evidence,gold_filing_in_evidence,written_by,answer_has_every_gold_figure,answer_failure,error,seconds
+baseline-retrieval,GSv0-MSFT-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.59
+baseline-retrieval,GSv0-MSFT-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+baseline-retrieval,GSv0-MSFT-003,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+baseline-retrieval,GSv0-MSFT-004,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.19
+baseline-retrieval,GSv0-MSFT-005,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-006,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-007,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-008,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,GSv0-MSFT-009,definition,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-010,definition,True,prose,text,NO_EVIDENCE,declined,vector,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-011,definition,True,prose,text,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-012,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-013,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,True,,,0.09
+baseline-retrieval,GSv0-MSFT-014,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-015,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,3,True,True,,,,,0.11
+baseline-retrieval,GSv0-MSFT-016,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-017,narrative,True,prose,text,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-018,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.11
+baseline-retrieval,GSv0-MSFT-019,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,2,False,True,,,,,0.09
+baseline-retrieval,GSv0-MSFT-020,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+baseline-retrieval,GSv0-MSFT-021,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-022,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-023,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+baseline-retrieval,GSv0-MSFT-024,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.11
+baseline-retrieval,GSv0-MSFT-025,derived,True,number,sql,SUCCESS,answered,vector,vector,1,True,True,rule,False,,,0.1
+baseline-retrieval,GSv0-MSFT-026,narrative,True,prose,text,NO_EVIDENCE,declined,vector,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-027,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-028,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.1
+baseline-retrieval,GSv0-MSFT-029,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+baseline-retrieval,GSv0-MSFT-030,narrative,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+baseline-retrieval,EV1-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+baseline-retrieval,EV1-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV1-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV1-004,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+baseline-retrieval,EV1-005,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.22
+baseline-retrieval,EV1-006,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+baseline-retrieval,EV1-007,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+baseline-retrieval,EV1-008,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.1
+baseline-retrieval,EV1-009,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.12
+baseline-retrieval,EV1-010,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-011,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-012,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.1
+baseline-retrieval,EV1-013,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV1-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+baseline-retrieval,EV1-015,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-016,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.11
+baseline-retrieval,EV1-017,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+baseline-retrieval,EV1-018,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+baseline-retrieval,EV1-019,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+baseline-retrieval,EV1-020,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV1-021,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.37
+baseline-retrieval,EV1-022,segment,True,number,sql,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+baseline-retrieval,EV1-023,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.32
+baseline-retrieval,EV1-024,comparison,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-025,comparison,True,number,sql,SUCCESS,evidence_only,vector,vector,2,True,True,,,,,0.12
+baseline-retrieval,EV1-026,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+baseline-retrieval,EV1-027,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+baseline-retrieval,EV1-028,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.08
+baseline-retrieval,EV1-029,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.09
+baseline-retrieval,EV1-030,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.09
+baseline-retrieval,EV1-031,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-032,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.1
+baseline-retrieval,EV1-033,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.22
+baseline-retrieval,EV1-034,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.18
+baseline-retrieval,EV1-035,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+baseline-retrieval,EV1-036,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+baseline-retrieval,EV1-037,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.09
+baseline-retrieval,EV1-038,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.1
+baseline-retrieval,EV1-039,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.09
+baseline-retrieval,EV1-040,reconciliation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.08
+baseline-retrieval,EV1-041,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.12
+baseline-retrieval,EV1-042,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.13
+baseline-retrieval,EV1-043,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.16
+baseline-retrieval,EV1-044,narrative,True,prose,text,SUCCESS,answered,vector,vector,2,False,True,rule,,,,0.11
+baseline-retrieval,EV1-045,narrative,True,prose,text,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.46
+baseline-retrieval,EV1-046,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.09
+baseline-retrieval,EV1-047,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.12
+baseline-retrieval,EV1-048,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.12
+baseline-retrieval,EV1-049,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1-050,cross_company,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.27
+baseline-retrieval,EV1-061,unanswerable,False,unanswerable_or_false_premise,text,SUCCESS,evidence_only,structured,vector,15,,,,,,,0.2
+baseline-retrieval,EV1-062,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.09
+baseline-retrieval,EV1-063,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+baseline-retrieval,EV1-064,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+baseline-retrieval,EV1-065,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,structured,vector,15,,,,,,,0.89
+baseline-retrieval,EV1-066,unanswerable,False,unanswerable_or_false_premise,text,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.17
+baseline-retrieval,EV1-067,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.26
+baseline-retrieval,EV1-068,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.24
+baseline-retrieval,EV1-069,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.11
+baseline-retrieval,EV1-070,false_premise,True,unanswerable_or_false_premise,text,SUCCESS,evidence_only,structured,vector,15,,True,,,,,0.27
+baseline-retrieval,EV2-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.3
+baseline-retrieval,EV2-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.28
+baseline-retrieval,EV2-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.21
+baseline-retrieval,EV2-004,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+baseline-retrieval,EV2-005,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.25
+baseline-retrieval,EV2-006,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.14
+baseline-retrieval,EV2-007,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.2
+baseline-retrieval,EV2-008,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.2
+baseline-retrieval,EV2-009,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.53
+baseline-retrieval,EV2-010,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV2-011,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+baseline-retrieval,EV2-012,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+baseline-retrieval,EV2-013,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.56
+baseline-retrieval,EV2-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV2-015,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+baseline-retrieval,EV2-016,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+baseline-retrieval,EV2-017,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.4
+baseline-retrieval,EV2-018,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.16
+baseline-retrieval,EV2-019,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+baseline-retrieval,EV2-020,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.16
+baseline-retrieval,EV2-021,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.35
+baseline-retrieval,EV2-022,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+baseline-retrieval,EV2-023,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.22
+baseline-retrieval,EV2-024,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.36
+baseline-retrieval,EV2-025,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+baseline-retrieval,EV2-026,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.13
+baseline-retrieval,EV2-027,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.28
+baseline-retrieval,EV2-028,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+baseline-retrieval,EV2-029,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.22
+baseline-retrieval,EV2-030,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+baseline-retrieval,EV2-031,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.38
+baseline-retrieval,EV2-032,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+baseline-retrieval,EV2-033,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+baseline-retrieval,EV2-034,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+baseline-retrieval,EV2-035,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.24
+baseline-retrieval,EV2-036,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.29
+baseline-retrieval,EV2-037,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.26
+baseline-retrieval,EV2-038,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.1
+baseline-retrieval,EV2-039,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.21
+baseline-retrieval,EV2-040,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,3.31
+baseline-retrieval,EV2-041,cross_company,True,prose,sql,SUCCESS,evidence_only,vector,vector,50,True,True,,,,,4.5
+baseline-retrieval,EV2-042,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,3.46
+baseline-retrieval,EV2-043,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,3.42
+baseline-retrieval,EV2-044,cross_company,True,prose,sql,SUCCESS,evidence_only,vector,vector,50,True,True,,,,,3.18
+baseline-retrieval,EV2-045,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.27
+baseline-retrieval,EV2-046,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+baseline-retrieval,EV2-047,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+baseline-retrieval,EV2-048,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.08
+baseline-retrieval,EV2-049,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.28
+baseline-retrieval,EV2-050,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+baseline-retrieval,EV1R-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+baseline-retrieval,EV1R-002,relationship,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.3
+baseline-retrieval,EV1R-003,event,True,prose,multi,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+baseline-retrieval,EV1R-004,fabricated_relationship,False,unanswerable_or_false_premise,graph,SUCCESS,evidence_only,graph,graph,9,,,,,,,3.48
+baseline-retrieval,EV1R-005,false_premise,True,unanswerable_or_false_premise,text,NO_EVIDENCE,declined,graph,,0,,False,,,,,0.75
+baseline-retrieval,EV1R-006,relationship,True,prose,text,NO_EVIDENCE,declined,graph,,0,False,False,,,,,2.3
+baseline-retrieval,EV3-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.02
+baseline-retrieval,EV3-002,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+baseline-retrieval,EV3-003,relationship,True,prose,graph,SUCCESS,evidence_only,graph,graph,9,False,False,,,,,1.77
+baseline-retrieval,EV3-004,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+baseline-retrieval,EV3-005,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+baseline-retrieval,EV3-006,fabricated_relationship,False,unanswerable_or_false_premise,graph,SUCCESS,evidence_only,graph,graph,15,,,,,,,4.73
+baseline-retrieval,EV3-007,fabricated_relationship,True,unanswerable_or_false_premise,graph,NO_EVIDENCE,declined,graph,,0,,False,,,,,1.45
+baseline-retrieval,EV3-008,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.65
+baseline-retrieval,EV3-009,fiscal_calendar,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.07
+candidate-retrieval,GSv0-MSFT-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.63
+candidate-retrieval,GSv0-MSFT-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.17
+candidate-retrieval,GSv0-MSFT-003,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,GSv0-MSFT-004,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.18
+candidate-retrieval,GSv0-MSFT-005,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.09
+candidate-retrieval,GSv0-MSFT-006,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.09
+candidate-retrieval,GSv0-MSFT-007,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,,,0.08
+candidate-retrieval,GSv0-MSFT-008,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,GSv0-MSFT-009,definition,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-010,definition,True,prose,text,NO_EVIDENCE,declined,vector,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-011,definition,True,prose,text,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.11
+candidate-retrieval,GSv0-MSFT-012,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.11
+candidate-retrieval,GSv0-MSFT-013,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,True,,,0.09
+candidate-retrieval,GSv0-MSFT-014,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-015,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,3,True,True,,,,,0.09
+candidate-retrieval,GSv0-MSFT-016,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-017,narrative,True,prose,text,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.13
+candidate-retrieval,GSv0-MSFT-018,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.12
+candidate-retrieval,GSv0-MSFT-019,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,2,False,True,,,,,0.09
+candidate-retrieval,GSv0-MSFT-020,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,GSv0-MSFT-021,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-022,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-023,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.11
+candidate-retrieval,GSv0-MSFT-024,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.11
+candidate-retrieval,GSv0-MSFT-025,derived,True,number,sql,SUCCESS,answered,vector,vector,1,True,True,rule,False,,,0.09
+candidate-retrieval,GSv0-MSFT-026,narrative,True,prose,text,NO_EVIDENCE,declined,vector,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-027,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.1
+candidate-retrieval,GSv0-MSFT-028,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,,,0.12
+candidate-retrieval,GSv0-MSFT-029,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,0.01
+candidate-retrieval,GSv0-MSFT-030,narrative,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+candidate-retrieval,EV1-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV1-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.26
+candidate-retrieval,EV1-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV1-004,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-005,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV1-006,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,EV1-007,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.25
+candidate-retrieval,EV1-008,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.08
+candidate-retrieval,EV1-009,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-010,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,EV1-011,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,EV1-012,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.23
+candidate-retrieval,EV1-013,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV1-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+candidate-retrieval,EV1-015,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.1
+candidate-retrieval,EV1-016,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-017,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+candidate-retrieval,EV1-018,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.28
+candidate-retrieval,EV1-019,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.24
+candidate-retrieval,EV1-020,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.23
+candidate-retrieval,EV1-021,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV1-022,segment,True,number,sql,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,0.01
+candidate-retrieval,EV1-023,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV1-024,comparison,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,EV1-025,comparison,True,number,sql,SUCCESS,evidence_only,vector,vector,2,True,True,,,,,0.1
+candidate-retrieval,EV1-026,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV1-027,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.07
+candidate-retrieval,EV1-028,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.08
+candidate-retrieval,EV1-029,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.09
+candidate-retrieval,EV1-030,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.09
+candidate-retrieval,EV1-031,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.12
+candidate-retrieval,EV1-032,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.11
+candidate-retrieval,EV1-033,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV1-034,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.15
+candidate-retrieval,EV1-035,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+candidate-retrieval,EV1-036,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-037,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.08
+candidate-retrieval,EV1-038,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.08
+candidate-retrieval,EV1-039,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.09
+candidate-retrieval,EV1-040,reconciliation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.08
+candidate-retrieval,EV1-041,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-042,reconciliation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.08
+candidate-retrieval,EV1-043,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,0.09
+candidate-retrieval,EV1-044,narrative,True,prose,text,SUCCESS,answered,vector,vector,2,False,True,rule,,,,0.08
+candidate-retrieval,EV1-045,narrative,True,prose,text,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.17
+candidate-retrieval,EV1-046,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.1
+candidate-retrieval,EV1-047,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.28
+candidate-retrieval,EV1-048,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.18
+candidate-retrieval,EV1-049,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.09
+candidate-retrieval,EV1-050,cross_company,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.29
+candidate-retrieval,EV1-061,unanswerable,False,unanswerable_or_false_premise,text,SUCCESS,evidence_only,structured,vector,15,,,,,,,0.22
+candidate-retrieval,EV1-062,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.08
+candidate-retrieval,EV1-063,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+candidate-retrieval,EV1-064,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+candidate-retrieval,EV1-065,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,structured,vector,15,,,,,,,0.15
+candidate-retrieval,EV1-066,unanswerable,False,unanswerable_or_false_premise,text,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.07
+candidate-retrieval,EV1-067,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,evidence_only,vector,vector,15,,,,,,,0.1
+candidate-retrieval,EV1-068,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.07
+candidate-retrieval,EV1-069,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.07
+candidate-retrieval,EV1-070,false_premise,True,unanswerable_or_false_premise,text,SUCCESS,evidence_only,structured,vector,15,,True,,,,,0.18
+candidate-retrieval,EV2-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+candidate-retrieval,EV2-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.16
+candidate-retrieval,EV2-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.17
+candidate-retrieval,EV2-004,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.17
+candidate-retrieval,EV2-005,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.25
+candidate-retrieval,EV2-006,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.2
+candidate-retrieval,EV2-007,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.16
+candidate-retrieval,EV2-008,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.17
+candidate-retrieval,EV2-009,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.44
+candidate-retrieval,EV2-010,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.17
+candidate-retrieval,EV2-011,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+candidate-retrieval,EV2-012,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+candidate-retrieval,EV2-013,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.47
+candidate-retrieval,EV2-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV2-015,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.16
+candidate-retrieval,EV2-016,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV2-017,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.4
+candidate-retrieval,EV2-018,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,,,0.14
+candidate-retrieval,EV2-019,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+candidate-retrieval,EV2-020,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.17
+candidate-retrieval,EV2-021,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.32
+candidate-retrieval,EV2-022,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.16
+candidate-retrieval,EV2-023,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+candidate-retrieval,EV2-024,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.33
+candidate-retrieval,EV2-025,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.15
+candidate-retrieval,EV2-026,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.13
+candidate-retrieval,EV2-027,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.28
+candidate-retrieval,EV2-028,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.2
+candidate-retrieval,EV2-029,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.17
+candidate-retrieval,EV2-030,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.18
+candidate-retrieval,EV2-031,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.41
+candidate-retrieval,EV2-032,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.21
+candidate-retrieval,EV2-033,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV2-034,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,,,0.19
+candidate-retrieval,EV2-035,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.24
+candidate-retrieval,EV2-036,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.27
+candidate-retrieval,EV2-037,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.27
+candidate-retrieval,EV2-038,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,0.12
+candidate-retrieval,EV2-039,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.23
+candidate-retrieval,EV2-040,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,3.07
+candidate-retrieval,EV2-041,cross_company,True,prose,sql,SUCCESS,evidence_only,vector,vector,50,True,True,,,,,3.78
+candidate-retrieval,EV2-042,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,2.89
+candidate-retrieval,EV2-043,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,3.29
+candidate-retrieval,EV2-044,cross_company,True,prose,sql,SUCCESS,evidence_only,vector,vector,50,True,True,,,,,3.06
+candidate-retrieval,EV2-045,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,,,0.25
+candidate-retrieval,EV2-046,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+candidate-retrieval,EV2-047,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+candidate-retrieval,EV2-048,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.07
+candidate-retrieval,EV2-049,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,vector,vector,15,,True,,,,,0.19
+candidate-retrieval,EV2-050,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,0.01
+candidate-retrieval,EV1R-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+candidate-retrieval,EV1R-002,relationship,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.24
+candidate-retrieval,EV1R-003,event,True,prose,multi,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.07
+candidate-retrieval,EV1R-004,fabricated_relationship,False,unanswerable_or_false_premise,graph,SUCCESS,evidence_only,graph,graph,9,,,,,,,3.35
+candidate-retrieval,EV1R-005,false_premise,True,unanswerable_or_false_premise,text,NO_EVIDENCE,declined,graph,,0,,False,,,,,0.75
+candidate-retrieval,EV1R-006,relationship,True,prose,text,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.13
+candidate-retrieval,EV3-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+candidate-retrieval,EV3-002,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+candidate-retrieval,EV3-003,relationship,True,prose,graph,SUCCESS,evidence_only,graph,graph,9,False,False,,,,,1.71
+candidate-retrieval,EV3-004,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+candidate-retrieval,EV3-005,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,0.01
+candidate-retrieval,EV3-006,fabricated_relationship,False,unanswerable_or_false_premise,graph,SUCCESS,evidence_only,graph,graph,15,,,,,,,4.71
+candidate-retrieval,EV3-007,fabricated_relationship,True,unanswerable_or_false_premise,graph,NO_EVIDENCE,declined,graph,,0,,False,,,,,1.43
+candidate-retrieval,EV3-008,fiscal_calendar,True,prose,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.61
+candidate-retrieval,EV3-009,fiscal_calendar,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,,,0.13
+candidate-full,GSv0-MSFT-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,5.843
+candidate-full,GSv0-MSFT-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,5.601
+candidate-full,GSv0-MSFT-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.504
+candidate-full,GSv0-MSFT-004,definition,True,prose,text,ERROR,error,vector,vector,15,True,False,,,,Answer generation request failed,3.317
+candidate-full,GSv0-MSFT-005,definition,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,False,,,Answer generation request failed,,1.932
+candidate-full,GSv0-MSFT-006,definition,True,prose,text,SUCCESS,answered,vector,vector,15,True,False,llm,,,,4.119
+candidate-full,GSv0-MSFT-007,definition,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,1.926
+candidate-full,GSv0-MSFT-008,definition,True,prose,text,SUCCESS,answered,vector,vector,15,True,True,llm,,,,4.474
+candidate-full,GSv0-MSFT-009,definition,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,1.562
+candidate-full,GSv0-MSFT-010,definition,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,1.563
+candidate-full,GSv0-MSFT-011,definition,True,prose,text,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,2.314
+candidate-full,GSv0-MSFT-012,definition,True,prose,text,NO_EVIDENCE,declined,vector,vector,15,False,False,,,,,3.887
+candidate-full,GSv0-MSFT-013,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,True,,,2.548
+candidate-full,GSv0-MSFT-014,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.477
+candidate-full,GSv0-MSFT-015,calculation,True,number,sql,SUCCESS,evidence_only,vector,vector,3,True,True,,,,,2.437
+candidate-full,GSv0-MSFT-016,calculation,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.548
+candidate-full,GSv0-MSFT-017,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,2,False,True,,,,,2.805
+candidate-full,GSv0-MSFT-018,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,Answer generation request failed,,1.856
+candidate-full,GSv0-MSFT-019,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,2,False,True,,,,,1.661
+candidate-full,GSv0-MSFT-020,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer output failed validation,,5.733
+candidate-full,GSv0-MSFT-021,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.217
+candidate-full,GSv0-MSFT-022,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.165
+candidate-full,GSv0-MSFT-023,reconciliation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,7.025
+candidate-full,GSv0-MSFT-024,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,1.817
+candidate-full,GSv0-MSFT-025,derived,True,number,sql,SUCCESS,answered,vector,vector,1,True,True,rule,False,,,2.271
+candidate-full,GSv0-MSFT-026,narrative,True,prose,text,NO_EVIDENCE,declined,vector,,0,False,False,,,,,1.533
+candidate-full,GSv0-MSFT-027,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,False,,,Answer output failed validation,,6.143
+candidate-full,GSv0-MSFT-028,narrative,True,prose,text,ERROR,error,vector,vector,15,False,False,,,,Answer generation request failed,2.268
+candidate-full,GSv0-MSFT-029,narrative,True,prose,text,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.259
+candidate-full,GSv0-MSFT-030,narrative,True,prose,text,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,1.689
+candidate-full,EV1-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.49
+candidate-full,EV1-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.791
+candidate-full,EV1-003,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,5.112
+candidate-full,EV1-004,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.696
+candidate-full,EV1-005,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.22
+candidate-full,EV1-006,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.794
+candidate-full,EV1-007,extraction,True,number,sql,SUCCESS,answered,structured,vector,15,True,True,llm,True,,,3.387
+candidate-full,EV1-008,extraction,True,number,sql,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,3.945
+candidate-full,EV1-009,extraction,True,number,sql,ERROR,error,vector,vector,15,True,True,,,,Answer output failed validation,3.174
+candidate-full,EV1-010,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer output failed validation,,3.174
+candidate-full,EV1-011,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer output failed validation,,3.176
+candidate-full,EV1-012,extraction,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,Answer output failed validation,,3.402
+candidate-full,EV1-013,extraction,True,number,sql,SUCCESS,answered,structured,vector,15,True,True,llm,True,,,3.891
+candidate-full,EV1-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.201
+candidate-full,EV1-015,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.084
+candidate-full,EV1-016,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.003
+candidate-full,EV1-017,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.257
+candidate-full,EV1-018,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.323
+candidate-full,EV1-019,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.032
+candidate-full,EV1-020,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.612
+candidate-full,EV1-021,segment,True,number,sql,NO_EVIDENCE,declined,direct_reply,,0,False,False,,,,,1.669
+candidate-full,EV1-022,segment,True,number,sql,NO_EVIDENCE,declined,clarification,,0,False,False,,,,,1.329
+candidate-full,EV1-023,segment,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.617
+candidate-full,EV1-024,comparison,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.163
+candidate-full,EV1-025,comparison,True,number,sql,SUCCESS,evidence_only,vector,vector,2,True,True,,,,,2.0
+candidate-full,EV1-026,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.236
+candidate-full,EV1-027,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,5.52
+candidate-full,EV1-028,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,2.238
+candidate-full,EV1-029,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,1.953
+candidate-full,EV1-030,calculation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,1.474
+candidate-full,EV1-031,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.092
+candidate-full,EV1-032,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,1.414
+candidate-full,EV1-033,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.726
+candidate-full,EV1-034,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,3.335
+candidate-full,EV1-035,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.188
+candidate-full,EV1-036,calculation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.994
+candidate-full,EV1-037,derived,True,number,sql,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,4.398
+candidate-full,EV1-038,derived,True,number,sql,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,3.876
+candidate-full,EV1-039,derived,True,number,sql,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,3.761
+candidate-full,EV1-040,reconciliation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,1.643
+candidate-full,EV1-041,reconciliation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.55
+candidate-full,EV1-042,reconciliation,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.428
+candidate-full,EV1-043,reconciliation,True,number,sql,SUCCESS,answered,vector,vector,3,True,True,rule,False,,,1.509
+candidate-full,EV1-044,narrative,True,prose,text,SUCCESS,answered,vector,vector,2,False,True,rule,,,,1.471
+candidate-full,EV1-045,narrative,True,prose,text,SUCCESS,evidence_only,structured,vector,15,False,True,,,Answer output failed validation,,5.059
+candidate-full,EV1-046,narrative,True,prose,text,NO_EVIDENCE,declined,vector,vector,15,False,True,,,,,3.58
+candidate-full,EV1-047,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,False,True,,,Answer generation request failed,,2.082
+candidate-full,EV1-048,narrative,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer output failed validation,,4.856
+candidate-full,EV1-049,narrative,True,prose,text,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.84
+candidate-full,EV1-050,cross_company,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.798
+candidate-full,EV1-061,unanswerable,False,unanswerable_or_false_premise,text,NO_EVIDENCE,declined,structured,vector,15,,,,,,,4.61
+candidate-full,EV1-062,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,structured,vector,15,,,,,,,3.6
+candidate-full,EV1-063,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,3.445
+candidate-full,EV1-064,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,1.522
+candidate-full,EV1-065,unanswerable,False,unanswerable_or_false_premise,none,SUCCESS,answered,structured,vector,15,,,llm,,,,3.309
+candidate-full,EV1-066,unanswerable,False,unanswerable_or_false_premise,text,NO_EVIDENCE,declined,structured,vector,15,,,,,,,3.072
+candidate-full,EV1-067,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,vector,vector,15,,,,,,,3.815
+candidate-full,EV1-068,false_premise,True,unanswerable_or_false_premise,sql,NO_EVIDENCE,declined,vector,vector,15,,True,,,,,3.35
+candidate-full,EV1-069,false_premise,True,unanswerable_or_false_premise,sql,NO_EVIDENCE,declined,structured,vector,15,,True,,,,,3.484
+candidate-full,EV1-070,false_premise,True,unanswerable_or_false_premise,text,SUCCESS,evidence_only,structured,vector,15,,True,,,Answer output failed validation,,3.34
+candidate-full,EV2-001,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.266
+candidate-full,EV2-002,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,2.912
+candidate-full,EV2-003,extraction,True,number,sql,NO_EVIDENCE,declined,structured,vector,15,False,True,,,,,3.365
+candidate-full,EV2-004,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.083
+candidate-full,EV2-005,extraction,True,number,sql,ERROR,error,structured,vector,15,False,True,,,,Answer output failed validation,3.164
+candidate-full,EV2-006,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,Answer output failed validation,,2.725
+candidate-full,EV2-007,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,Answer output failed validation,,3.327
+candidate-full,EV2-008,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,False,True,,,Answer output failed validation,,3.478
+candidate-full,EV2-009,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.463
+candidate-full,EV2-010,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.8
+candidate-full,EV2-011,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.217
+candidate-full,EV2-012,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.671
+candidate-full,EV2-013,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer generation request failed,,2.614
+candidate-full,EV2-014,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.788
+candidate-full,EV2-015,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.38
+candidate-full,EV2-016,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.346
+candidate-full,EV2-017,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.88
+candidate-full,EV2-018,extraction,True,number,sql,NO_EVIDENCE,declined,structured,vector,15,False,True,,,,,4.765
+candidate-full,EV2-019,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.097
+candidate-full,EV2-020,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,5.031
+candidate-full,EV2-021,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,13.426
+candidate-full,EV2-022,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.448
+candidate-full,EV2-023,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,2.966
+candidate-full,EV2-024,extraction,True,number,sql,ERROR,error,structured,vector,15,True,True,,,,Answer output failed validation,2.964
+candidate-full,EV2-025,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,2.871
+candidate-full,EV2-026,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.298
+candidate-full,EV2-027,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,2.933
+candidate-full,EV2-028,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,2.982
+candidate-full,EV2-029,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.382
+candidate-full,EV2-030,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.479
+candidate-full,EV2-031,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,4.585
+candidate-full,EV2-032,extraction,True,number,sql,SUCCESS,answered,structured,vector,15,True,True,llm,True,,,6.583
+candidate-full,EV2-033,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,10.082
+candidate-full,EV2-034,extraction,True,number,sql,SUCCESS,evidence_only,structured,vector,15,True,True,,,Answer output failed validation,,3.238
+candidate-full,EV2-035,fiscal_calendar,True,prose,sql,SUCCESS,answered,vector,vector,15,True,True,llm,,,,4.053
+candidate-full,EV2-036,fiscal_calendar,True,prose,sql,SUCCESS,answered,vector,vector,15,False,True,llm,,,,4.093
+candidate-full,EV2-037,fiscal_calendar,True,prose,sql,SUCCESS,answered,vector,vector,15,True,True,llm,,,,3.202
+candidate-full,EV2-038,calculation,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,1.621
+candidate-full,EV2-039,calculation,True,number,sql,ERROR,error,structured,vector,15,False,True,,,,Answer output failed validation,3.701
+candidate-full,EV2-040,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,5.071
+candidate-full,EV2-041,cross_company,True,prose,sql,ERROR,error,vector,vector,50,True,True,,,,Answer context is invalid or exceeds limit,4.835
+candidate-full,EV2-042,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,4.566
+candidate-full,EV2-043,cross_company,True,number,sql,NO_EVIDENCE,declined,vector,vector,0,False,False,,,,,4.666
+candidate-full,EV2-044,cross_company,True,prose,sql,ERROR,error,vector,vector,50,True,True,,,,Answer context is invalid or exceeds limit,4.302
+candidate-full,EV2-045,derived,True,number,sql,SUCCESS,evidence_only,vector,vector,15,False,True,,,Answer output failed validation,,4.114
+candidate-full,EV2-046,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,1.346
+candidate-full,EV2-047,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,1.356
+candidate-full,EV2-048,false_premise,True,unanswerable_or_false_premise,sql,SUCCESS,evidence_only,structured,vector,15,,True,,,Answer output failed validation,,6.605
+candidate-full,EV2-049,false_premise,True,unanswerable_or_false_premise,sql,ERROR,error,vector,vector,15,,True,,,,Answer output failed validation,13.59
+candidate-full,EV2-050,unanswerable,False,unanswerable_or_false_premise,none,NO_EVIDENCE,declined,direct_reply,,0,,,,,,,1.523
+candidate-full,EV1R-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.365
+candidate-full,EV1R-002,relationship,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer generation request failed,,2.172
+candidate-full,EV1R-003,event,True,prose,multi,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer output failed validation,,4.995
+candidate-full,EV1R-004,fabricated_relationship,False,unanswerable_or_false_premise,graph,NO_EVIDENCE,declined,graph,graph,9,,,,,,,6.681
+candidate-full,EV1R-005,false_premise,True,unanswerable_or_false_premise,text,NO_EVIDENCE,declined,graph,,0,,False,,,,,2.063
+candidate-full,EV1R-006,relationship,True,prose,text,NO_EVIDENCE,declined,graph,,0,False,False,,,,,2.427
+candidate-full,EV3-001,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.218
+candidate-full,EV3-002,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.332
+candidate-full,EV3-003,relationship,True,prose,graph,ERROR,error,vector,vector,45,False,True,,,,Answer context is invalid or exceeds limit,2.215
+candidate-full,EV3-004,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.263
+candidate-full,EV3-005,relationship,True,prose,graph,NO_EVIDENCE,declined,graph,,0,False,False,,,,,1.392
+candidate-full,EV3-006,fabricated_relationship,False,unanswerable_or_false_premise,graph,NO_EVIDENCE,declined,graph,graph,15,,,,,,,7.414
+candidate-full,EV3-007,fabricated_relationship,True,unanswerable_or_false_premise,graph,NO_EVIDENCE,declined,graph,,0,,False,,,,,2.9
+candidate-full,EV3-008,fiscal_calendar,True,prose,sql,SUCCESS,answered,vector,vector,15,True,True,llm,,,,3.717
+candidate-full,EV3-009,fiscal_calendar,True,prose,text,SUCCESS,evidence_only,vector,vector,15,True,True,,,Answer generation request failed,,1.55

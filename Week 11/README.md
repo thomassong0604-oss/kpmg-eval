@@ -52,7 +52,7 @@ These are runs by the Agents team; Eval recounted the raw lines and checked what
 - The validator is strict by design: per the Agents' notes it rejects an answer that restates USD 7.9 billion as
   USD 7,930 million. The cost is that most questions end without a written answer.
 
-## 3. What is still needed: Eval's own run
+## 3. The run kit (returned 12/07, scored in section 4)
 
 `run_kit/` (also `eval_run_kit_1207.zip`): a standard-library runner and 197 questions (Gold Set v2.2 plus the 42
 wording-test questions) for the Agents team to run on their machine against three servers: baseline retrieval, candidate
@@ -66,26 +66,127 @@ The pipeline was tested end to end on the Agent API in mock mode (197 requests, 
 Not done: the new gold set on the 213 shared filings with new GraphRAG questions (meeting notes 12/04). Eval has no list
 of those filings and no access to the graph to verify answers, so it cannot be built and checked before 12/10.
 
-## 4. Slide 9 draft (Accuracy). Every number is from a run named in this repo; `[X]` = not measured yet
+## 4. Gold scoring of the Agents' three runs (12/08)
 
-**Headline:** Retrieval is accurate and sourced. The system declines when it should. Written answers are the weak step,
-and prepared questions work better than free wording.
+The Agents team ran the kit unchanged (question file and runner are byte-identical to ours; their package's 51 checksums
+verify) and returned 3 x 197 responses. `python scripts/score_agents_runs.py --returns private/returns` →
+`results/agents_runs_1207.json`, `_per_question.csv`. One run per configuration, so no run-to-run spread is known.
 
-| Part | Result | Source |
+**Their counts all reproduce from the raw lines:** status 158 / 157 / 116 of 197; Full mode 17 validated answers, 80
+evidence only, 19 other, 61 no evidence, 20 errors; the failure table (69+5, 9+6, 2+6, 0+3); the 61 no-evidence split
+(24 / 11 / 9 / 8 / 4 / 5); 26 of 61 were SUCCESS in retrieval mode; tool choice differs on 23, tool used on 5.
+
+**What the API status hides.** SUCCESS means the request ran, not that it answered: in retrieval mode 109 of the 115
+"successful" answerable questions carry evidence and no answer. And on the questions that have no answer in the filings,
+SUCCESS is the wrong outcome. So the status rate over 197 mixed questions is not an accuracy figure.
+
+### 143 answerable gold questions
+
+| | Baseline retrieval `ebcfa34` | Candidate retrieval `2f0b72f` | Candidate Full `2f0b72f` |
+|---|---|---|---|
+| Needed evidence in what was returned (136 checkable) | 85 (62.5%) | 85 (62.5%) | 83 (78 with status SUCCESS) |
+| ... number questions (94) | 69 (73%) | 69 (73%) | 68 |
+| ... text questions (42) | 16 (38%) | 16 (38%) | 15 |
+| A returned excerpt is from the gold filing (143) | 106 (74%) | 106 (74%) | 107 (75%) |
+| Written answer | 6 | 6 | 15 |
+| ... correct on what was asked | 1 | 1 | **9 of 143 (6.3%, 95% CI 3.3 to 11.5%)** |
+| ... wrong | 5 | 5 | 5 (+1 half right) |
+| Evidence only, no answer | 109 | 109 | 78 (65 with the needed evidence) |
+| Declined | 28 | 28 | 40 |
+| Error | 0 | 0 | 10 |
+
+- **Baseline and candidate are identical on all 155 gold questions** (status and evidence). The candidate's changes show
+  only in the preset use cases.
+- **Answers written by the model and passed by the validator are reliable:** 9 on answerable questions, 8 correct and
+  1 half right (EV3-008 misses that the cover-page metadata disagrees), none wrong. The validator's strictness works.
+- **All 5 wrong answers come from one rule-built calculator** (`agent/calculator.py`). It answers six different Microsoft
+  questions with the same sentence, "MSFT revenue grew 18.3% year over year, from 70,066 to 82,886". That is right for
+  one (GSv0-MSFT-013). For nine-month growth (17.80%), six-month growth (17.55%), Azure growth (40%), Intelligent
+  Cloud's share (61.86%) and More Personal Computing it is a wrong answer returned with status SUCCESS, in all three runs.
+- **Full mode loses little evidence and many answers:** of the 85 questions with the needed evidence in retrieval mode,
+  83 still have it in Full mode. Of the 78 evidence-only responses, 68 were answers the validator rejected, 6 never got
+  a reply from the model and 4 were held back because they need a calculation.
+- Grades for every answered question, with reasons: `data/answer_grades_candidate_full.json`.
+
+### 11 questions with no answer in the filings
+
+| | Baseline retrieval | Candidate retrieval | Candidate Full |
+|---|---|---|---|
+| Declined | 5 of 11 | 5 of 11 | **11 of 11** |
+| Returned evidence as SUCCESS | 6 | 6 | 0 |
+| Wrote an answer | 0 | 0 | 0 |
+
+One gold label is left out as stale: EV1-065 asks for Microsoft's revenue for the quarter ended 2026-09-30, which our
+20-filing gold set marks as outside the corpus. The Agents' 233-filing corpus holds that 10-Q (filed 2026-10-28) and
+the answer, USD 92,279 million, is printed in the cited evidence. That is our set's limit, not their error.
+
+### Wording test, live
+
+| | Baseline | Candidate retrieval | Candidate Full |
+|---|---|---|---|
+| Exact preset reaches the use case / completes (6) | 4 / 3 | 6 / 4 | 6 / 5 |
+| Same sentence, other companies (6) | 4 / 2 | 6 / 4 | 6 / 4 |
+| Reworded (30) reaches the use case | 0 | 0 | 0 |
+
+The live runs confirm the offline result of section 1. The exact peer-risk preset ("Compare primary risk themes for
+Microsoft and Apple in FY2025.") returned an error in all three runs, as it did in the Agents' final demo gate.
+
+### Limits
+
+- One run each. The Agents' own repeats show the same question can pass or fall back between runs.
+- Gold Set v2.2 was written for 20 filings; the system searched 233. Dated number questions are safe (the figure is
+  matched). Undated text questions may have a newer valid answer, so the text-evidence rate may be understated.
+- Evidence is matched by the gold figure or gold phrases in the returned text, not judged for relevance.
+- Token and cost figures (851,938 input tokens, USD 0.268) are the Agents' report; the responses only carry part of them.
+- The experiments' test counts (296/296, 308/308) are on commits Eval did not run.
+
+## 4b. Review of the Agents' Evaluation slide (12/08)
+
+Every number on it is right: 591 requests, 261/261, 158 / 157 / 116 of 197 and the percentages, 17 / 80 / 19 / 61 / 20.
+The problems are what the numbers are taken to mean.
+
+| On the slide | Issue | Suggested change |
 |---|---|---|
-| RAG, sealed questions it never saw | numbers 28/30 and 5/6; every point of a text answer 17/18 (final version); 11/11 unanswerable declined | Week 10, holdout A and B |
-| RAG, 250 fresh number questions from XBRL | 131/150 on corpus companies; 76/100 on other companies | Week 10, sets B and C2 |
-| RAG, questions that must be declined | 51/51 declined, 0 invented | Week 10, set E |
-| Structured search (GraphRAG) | right fact in the top 10 for 66 of 94 number questions, top 50 for 77 | Week 10, 20-filing store |
-| GraphRAG use cases, through the Agent | 6 of 6 demo questions return complete aggregates with SEC links (Agents' run, recounted by Eval) | section 2 |
-| GraphRAG use cases, Eval's own score | [X]: no graph access; new questions not built | section 3 |
-| Full system, tests | 261/261 offline tests, re-run by Eval | section 1 |
-| Full system, written answers | Cloud growth: 1 of 3 passed the validator; free text: 4/12 in retrieval mode, 1/12 with answers (Agents' run) | section 2 |
-| Full system, reworded demo questions | 0 of 30 reach the intended use case | section 1 |
-| Full system on Eval's 155 questions | [X]: run kit sent 12/07 | section 3 |
+| Title "Accuracy" | Nothing on the slide measures accuracy; the slide says so itself in the banner | Use the gold scores below |
+| "API SUCCESS rates" bars | Mixes 143 answerable, 12 unanswerable and 42 stress questions. A higher bar is not better: Full mode's lower rate partly comes from declining all 11 unanswerable questions (retrieval mode 5) | Replace with outcomes on the 143 answerable questions |
+| Baseline 80.2% vs candidate 79.7% | The two are identical on every gold question; the one-request gap is in the presets | Drop the baseline bar |
+| "Retrieval works" | Needed evidence is returned for 62.5%: 73% on numbers, 38% on text | "Finds the needed evidence for about 6 in 10 questions" |
+| "17 internally validated generated answers" | 10 are on gold questions (8 correct, 1 half right, 1 on a stale gold label); 7 are on reworded demo questions and were not graded against a key | Report the graded 9 of 143 |
+| "Other SUCCESS 19" | Holds the 5 wrong answers: 6 fixed revenue sentences, 9 graph summaries, 4 with no answer | Show wrong answers as their own category |
+| "Gold-answer scoring is pending" | Done | Remove |
 
-Speaker note: the three retrieval methods were scored on different corpora (RAG on its own index, structured search on
-20 filings), so the rows are not a ranking.
+## 4c. Slide 9, proposed copy. Every number is from `results/agents_runs_1207.json`
+
+**Accuracy**
+**Finds the needed evidence for 6 in 10 questions and declines when it should. A correct written answer is still rare.**
+
+155 gold questions, candidate `2f0b72f`, one run per mode · 261/261 offline tests
+
+| Evidence, retrieval mode (143 answerable) | |
+|---|---|
+| Needed evidence returned | 85 of 136 (63%) |
+| ... number questions | 69 of 94 (73%) |
+| ... text questions | 16 of 42 (38%) |
+| Right filing among the excerpts | 106 of 143 (74%) |
+
+| Answers, Full mode (143 answerable) | |
+|---|---|
+| Correct written answer | 9 |
+| Half right | 1 |
+| Wrong answer | 5 |
+| Evidence shown, no answer | 78 |
+| Declined | 40 |
+| Error | 10 |
+
+- Model-written answers that pass validation: 8 of 9 correct, none wrong.
+- All 5 wrong answers are one fixed revenue sentence reused for other questions.
+- Questions with no answer in the filings: 11 of 11 declined in Full mode.
+- Reworded demo questions that reach their graph use case: 0 of 30.
+
+**Analysts still need to review answers before use.** Next: fix the revenue calculator, bind each claim to its period,
+route reworded questions to the graph use cases.
+
+Footnote: Gold Set v2.2 was written for 20 filings; the system searched 233. One question dropped as out of date.
 
 ## 5. Files
 
@@ -95,6 +196,7 @@ Speaker note: the three retrieval methods were scored on different corpora (RAG 
 | `data/usecase_paraphrases.json` | the 6 demo questions and 30 rewordings |
 | `scripts/rescore_agents_records.py`, `results/agents_package_records.json` | section 2 (counts only) |
 | `run_kit/`, `eval_run_kit_1207.zip`, `scripts/flatten_agent_run.py` | section 3 |
-| `COMMS_W11.md` | draft reply to the Agents team (not sent) |
-| `tests/test_week11.py` | 3 tests |
+| `scripts/score_agents_runs.py`, `results/agents_runs_1207.json`, `_per_question.csv`, `data/answer_grades_candidate_full.json` | sections 4 to 4c |
+| `COMMS_W11.md` | draft replies to the Agents team (not sent) |
+| `tests/test_week11.py` | 5 tests |
 | `private/` (git-ignored) | the Agents' package and, later, returned runs |

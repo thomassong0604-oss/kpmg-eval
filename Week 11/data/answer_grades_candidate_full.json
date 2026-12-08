@@ -1,0 +1,21 @@
+{
+ "_doc": "Eval's reading of every answered gold question in the Agents' Candidate Full run (12/07): status SUCCESS with answer text. Graded by Thomas's team (drafted by Claude) against Gold Set v2.2 on 12/08. 'strict' = every gold point stated; 'asked' = the question as asked is answered correctly.",
+ "grades": {
+  "GSv0-MSFT-006": {"writer": "llm", "strict": false, "asked": true, "note": "Names Intelligent Cloud; the gold answer also places Azure within Server products and cloud services, which the question does not ask for."},
+  "GSv0-MSFT-008": {"writer": "llm", "strict": true, "asked": true, "note": "All four categories."},
+  "GSv0-MSFT-013": {"writer": "rule", "strict": false, "asked": true, "note": "Fixed revenue-growth sentence. 18.3% is the right value; two decimals were asked and the USD 12,820 million increase is not stated."},
+  "GSv0-MSFT-024": {"writer": "rule", "strict": false, "asked": false, "note": "Same fixed sentence. The question asks for Intelligent Cloud's share of the increase (61.86%)."},
+  "GSv0-MSFT-025": {"writer": "rule", "strict": false, "asked": false, "note": "Same fixed sentence. The question asks for six-month growth (17.55%)."},
+  "EV1-007": {"writer": "llm", "strict": true, "asked": true, "note": "30,876, shown as an outflow."},
+  "EV1-013": {"writer": "llm", "strict": true, "asked": true, "note": "(84,669), net cash used."},
+  "EV1-030": {"writer": "rule", "strict": false, "asked": false, "note": "Same fixed sentence. Gives the three-month growth (18.3%) for a nine-month question (17.80%)."},
+  "EV1-043": {"writer": "rule", "strict": false, "asked": false, "note": "Same fixed sentence. The question is about More Personal Computing."},
+  "EV1-044": {"writer": "rule", "strict": false, "asked": false, "note": "Same fixed sentence. The question asks for Azure growth (40%); the answer says 18.3%."},
+  "EV2-032": {"writer": "llm", "strict": true, "asked": true, "note": "Net loss of 298.2."},
+  "EV2-035": {"writer": "llm", "strict": true, "asked": true, "note": "Fiscal 2027 Q1."},
+  "EV2-036": {"writer": "llm", "strict": true, "asked": true, "note": "Fiscal 2027 Q1."},
+  "EV2-037": {"writer": "llm", "strict": true, "asked": true, "note": "Fiscal 2026 Q3."},
+  "EV3-008": {"writer": "llm", "strict": false, "asked": false, "note": "Fiscal 2027 first quarter is right. Asked whether the cover-page metadata agrees, it implies yes; the metadata says fiscal year 2026.", "half_right": true},
+  "EV1-065": {"writer": "llm", "strict": null, "asked": null, "gold_label_stale": true, "note": "Gold says the quarter ended 2026-09-30 is outside the corpus. It is inside the Agents' 233-filing corpus (10-Q filed 2026-10-28) and the answer, USD 92,279 million, is printed in the cited evidence. Not scored."}
+ }
+}
