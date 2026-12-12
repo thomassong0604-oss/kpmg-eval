@@ -65,7 +65,7 @@ def stat(s, x, y, w, h, big, label, color=NAVY, size=40):
     text(s, x + 2.2, y, w - 2.4, h, label, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
 
 
-def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=True, labels=True):
+def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=True, labels=True, label_pos=XL_LABEL_POSITION.OUTSIDE_END, label_color=None):
     cd = CategoryChartData()
     cd.categories = cats
     for name, vals in series:
@@ -83,8 +83,9 @@ def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=
     ch.category_axis.tick_labels.font.size = Pt(16)
     plot = ch.plots[0]
     line = kind == XL_CHART_TYPE.LINE_MARKERS
+    stacked = kind in (XL_CHART_TYPE.COLUMN_STACKED, XL_CHART_TYPE.BAR_STACKED)
     if not line:
-        plot.gap_width, plot.overlap = 50, -5
+        plot.gap_width, plot.overlap = 50, (100 if stacked else -5)
     if kind == XL_CHART_TYPE.BAR_CLUSTERED:
         ch.category_axis.reverse_order = True   # first category on top
     if labels:
@@ -92,7 +93,9 @@ def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=
         dl = plot.data_labels
         dl.font.size, dl.font.bold, dl.number_format, dl.number_format_is_linked = Pt(18), True, fmt, False
         if not line:
-            dl.position = XL_LABEL_POSITION.OUTSIDE_END
+            dl.position = label_pos
+        if label_color:
+            dl.font.color.rgb = rgb(label_color)
     for ser, col in zip(plot.series, colors):
         if isinstance(col, list):
             for i, c in enumerate(col):
@@ -108,6 +111,31 @@ def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=
             ser.format.fill.solid()
             ser.format.fill.fore_color.rgb = rgb(col)
     return ch
+
+
+def error_bars(ch, plus, minus):
+    """95% intervals as custom error bars on the first series (python-pptx has no API for them)."""
+    from lxml import etree
+    C, A = "http://schemas.openxmlformats.org/drawingml/2006/chart", "http://schemas.openxmlformats.org/drawingml/2006/main"
+    lit = lambda vals: f'<c:numLit><c:ptCount val="{len(vals)}"/>' + "".join(f'<c:pt idx="{i}"><c:v>{v:.4f}</c:v></c:pt>' for i, v in enumerate(vals)) + "</c:numLit>"  # noqa: E731
+    xml = (f'<c:errBars xmlns:c="{C}" xmlns:a="{A}"><c:errDir val="y"/><c:errBarType val="both"/><c:errValType val="cust"/><c:noEndCap val="0"/>'
+           f'<c:plus>{lit(plus)}</c:plus><c:minus>{lit(minus)}</c:minus><c:spPr><a:ln w="28575"><a:solidFill><a:srgbClr val="{INK}"/></a:solidFill></a:ln></c:spPr></c:errBars>')
+    ser = ch.plots[0].series[0]._element
+    ser.insert(list(ser).index(ser.find(f"{{{C}}}cat")), etree.fromstring(xml))
+
+
+def funnel(s, x, y, w, rows, total, row_h=0.62, gap=0.28, label_w=2.9):
+    """Left-aligned funnel drawn with shapes, so every bar and note sits exactly where intended. rows: (label, value, colour)."""
+    for i, (lab, val, col) in enumerate(rows):
+        yy = y + i * (row_h + gap)
+        text(s, x, yy, label_w - 0.15, row_h, lab, 18, INK, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+        bw = max(0.12, (w - label_w - 0.7) * val / total)
+        b = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x + label_w), Inches(yy), Inches(bw), Inches(row_h))
+        b.fill.solid()
+        b.fill.fore_color.rgb = rgb(col)
+        b.line.fill.background()
+        b.shadow.inherit = False
+        text(s, x + label_w + bw + 0.1, yy, 0.7, row_h, str(val), 22, INK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
 
 
 def table(s, x, y, widths, rows, size=18, row_h=0.62):
@@ -178,10 +206,15 @@ ex_label = score_numeric(ex_q, "MSFT revenue grew 18.3% year over year").label  
 assert ex_label == "wrong_period", ex_label
 
 
-def wilson(d, z=1.96):
+def wilson_lohi(d, z=1.96):
     k, n = d["k"], d["n"]
     c, h = (k + z * z / 2) / (n + z * z), z * ((k * (n - k) / n + z * z / 4) ** 0.5) / (n + z * z)
-    return f"{round(100 * (c - h))}–{round(100 * (c + h))}%"
+    return c - h, c + h
+
+
+def wilson(d):
+    lo, hi = wilson_lohi(d)
+    return f"{round(100 * lo)}–{round(100 * hi)}%"
 
 
 jg = jh["gpt6sol"]["both_runs"]
@@ -273,9 +306,12 @@ s = slide("Performance · RAG across test sets", "RAG holds up on unseen questio
           f"It drops to {kn(xcg['numeric_accuracy_strict'])} on one hundred companies outside our gold set, mostly quarterly filings, and to {kn(d_none)} when questions have typos or casual wording. "
           f"Three things stayed strong everywhere. Text answers were complete on {kn(h_nar)}, and 17 of 18 with RAG's final version. It declined every question that has no answer, {kn(all_dec)}. "
           f"And every answer on the large index cited the right filing.")
-chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 7.9, 4.5, [f"{n}\n{kn(d)}" for n, d in sets], [("Numeric accuracy", [frac(d) for _, d in sets])],
-      [[GREEN, GREEN, AMBER, AMBER]], 1.12, fmt="0%")
-text(s, 0.7, 2.05, 7.9, 0.4, f"Numeric accuracy. Holdout is small: 95% interval {wilson(h_num)}", 18, GREY)
+ch = chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 7.9, 4.5, [f"{n}\n{kn(d)}" for n, d in sets], [("Numeric accuracy", [frac(d) for _, d in sets])],
+           [[GREEN, GREEN, AMBER, AMBER]], 1.05, fmt="0%", label_pos=XL_LABEL_POSITION.INSIDE_BASE, label_color=WHITE)
+ch.plots[0].data_labels.font.size = Pt(24)
+ivs = [wilson_lohi(d) for _, d in sets]
+error_bars(ch, [hi - frac(d) for (_, d), (lo, hi) in zip(sets, ivs)], [frac(d) - lo for (_, d), (lo, hi) in zip(sets, ivs)])
+text(s, 0.7, 2.05, 7.9, 0.4, "Numeric accuracy; black lines are 95% intervals", 18, GREY)
 stat(s, 8.7, 2.3, 4.0, 1.3, kn(h_nar), "text answers with every point", GREEN, 34)
 stat(s, 8.7, 3.8, 4.0, 1.3, kn(all_dec), "declined when no answer exists", GREEN, 34)
 stat(s, 8.7, 5.3, 4.0, 1.3, f"{scale['frozen']['k']}→{scale['full']['k']}", "right when 20 filings became 645", GREEN, 28)
@@ -306,15 +342,43 @@ s = slide("Performance · RAG and GraphRAG", f"GraphRAG is sharper on lookups, R
           f"and RAG {types['Lookup'][R]['k']}. On calculations and narrative questions RAG is ahead, and structured search has no text to return for narrative questions. "
           f"On the right, how many number questions each finds as we allow more results. With one result GraphRAG leads, {cut['1'][G]['k']} to {cut['1'][R]['k']}: it ranks the right fact first. "
           f"From five results on, RAG leads. They are complementary: {ov['only_rag']} questions only RAG finds, {ov['only_graphrag']} only GraphRAG. This is the case for an agent that routes between them.")
-chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.4, 2.35, 6.6, 4.3, [f"{t} ({types[t][R]['n']})" for t in tsel],
-      [("RAG", [types[t][R]["k"] for t in tsel]), ("GraphRAG", [types[t][G]["k"] for t in tsel]), ("Either", [types[t][E_]["k"] for t in tsel])], [NAVY, PINK, GREEN], 68)
-text(s, 0.7, 2.0, 6.2, 0.4, "Needed evidence in top 10, by question type", 18, GREY)
+who = [("both", "Both", "8E97C9"), ("only_rag", "Only RAG", NAVY), ("only_graphrag", "Only GraphRAG", PINK), ("neither", "Neither", "D5D8E0")]
+tov = {t: types[t]["rag_vs_graphrag_structured_new"] for t in tsel}
+# stacked columns drawn with shapes: thin segments stay unlabelled, which a native chart cannot do reliably across viewers
+base_y, unit, col_w = 6.15, 3.05 / 60, 1.45
+for j, (k, lab, c) in enumerate(who):
+    lx = (0.7, 1.75, 3.15, 5.35)[j]
+    sq = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(lx), Inches(2.52), Inches(0.2), Inches(0.2))
+    sq.fill.solid()
+    sq.fill.fore_color.rgb = rgb(c)
+    sq.line.fill.background()
+    sq.shadow.inherit = False
+    text(s, lx + 0.27, 2.45, 1.95, 0.35, lab, 16, INK)
+for i, t in enumerate(tsel):
+    cx, top = 0.9 + i * 2.05, base_y
+    for k, lab, c in who:
+        v = tov[t][k]
+        if not v:
+            continue
+        hgt = v * unit
+        top -= hgt
+        seg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(cx), Inches(top), Inches(col_w), Inches(hgt))
+        seg.fill.solid()
+        seg.fill.fore_color.rgb = rgb(c)
+        seg.line.color.rgb = rgb(WHITE)
+        seg.shadow.inherit = False
+        if v >= 6:
+            text(s, cx, top, col_w, hgt, str(v), 18, WHITE if c in (NAVY, PINK) else INK, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, cx - 0.3, base_y + 0.08, col_w + 0.6, 0.4, f"{t} ({tov[t]['scored_by_both']})", 16, INK, align=PP_ALIGN.CENTER)
+text(s, 0.7, 2.0, 6.2, 0.4, "Who finds the needed evidence, by question type", 18, GREY)
 ch = chart(s, XL_CHART_TYPE.LINE_MARKERS, 7.1, 2.35, 5.8, 4.3, ks, [("RAG", [cut[k][R]["k"] for k in ks]), ("GraphRAG", [cut[k][G]["k"] for k in ks])], [NAVY, PINK], 98)
 for si, key in enumerate((R, G)):   # higher point labelled above, lower below, so labels never collide
     for i, k in enumerate(ks):
         other = cut[k][G if key == R else R]["k"]
         ch.plots[0].series[si].points[i].data_label.position = XL_LABEL_POSITION.ABOVE if cut[k][key]["k"] >= other else XL_LABEL_POSITION.BELOW
 text(s, 7.3, 2.0, 5.5, 0.4, f"Number questions found (of {cut['1'][R]['n']}), by results allowed", 18, GREY)
+text(s, 9.0, 4.95, 3.8, 0.4, f"1 result: GraphRAG leads, {cut['1'][G]['k']} to {cut['1'][R]['k']}", 16, PINK, bold=True)
+text(s, 9.0, 5.4, 3.8, 0.4, "5 or more: RAG leads", 16, NAVY, bold=True)
 text(s, 0.7, 6.65, 11, 0.4, "GraphRAG = structured search, re-run 12/02; graph search not re-run.", 16, GREY)
 
 # 8 full system
@@ -326,7 +390,8 @@ s = slide("Performance · full system", f"Full system: the evidence is found, bu
           f"{gr['by_writer']['llm']['correct_on_what_was_asked']} were correct. All {len(gr['wrong'])} wrong answers came from one fixed-sentence calculator. Here is one, on the right. We asked for nine-month revenue growth. The agent answered 18.3 percent, which is the quarter. "
           f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, and I can run that live in one command. That label tells the Agents team exactly where to look. "
           f"Full mode also declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode.")
-chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.3, 2.2, 6.7, 4.6, [a for a, _ in steps], [("Questions", [b for _, b in steps])], [[GREY, NAVY, NAVY, AMBER, GREEN]], fa["n"] * 1.2)
+funnel(s, 0.3, 2.25, 6.7, [(a, b, c) for (a, b), c in zip(steps, ("C9CDD6", "B9C0E0", "B9C0E0", AMBER, GREEN))], fa["n"])
+text(s, 4.35, 4.95, 2.7, 0.9, f"{out['evidence_only']} show evidence but no written answer", 16, PINK, bold=True)
 box(s, 7.2, 2.2, 5.5, 3.0)
 text(s, 7.45, 2.3, 5.0, 0.4, "One graded answer", 20, NAVY, bold=True)
 for i, (lab, val, col) in enumerate([("Asked", "Nine-month revenue growth", INK), ("Agent", "“18.3%” (the quarter's growth)", PINK),
@@ -450,7 +515,7 @@ SCRIPT = [
     "One set is not enough, because a system can be tuned to it. So we built five. The gold set is for development. Sealed holdout is questions no team had seen: we published the file hash before the run, and each system ran once. "
     "The XBRL sets test scale on 645 filings. Messy wording adds typos. Abstention is questions that must be declined. On the right is how one question is scored: the answer goes through a Python grader and comes out as a score and a cause. "
     "We report four metrics, chosen from eighteen candidates.",
-    f"First result: RAG across those sets. On sealed questions, {h_num['k']} of {h_num['n']} numbers right. The set is small, so the honest range is {wilson(h_num)}. On the 645-filing index, {round(100 * frac(xbg['numeric_accuracy_strict']))} percent. "
+    f"First result: RAG across those sets. On sealed questions, {h_num['k']} of {h_num['n']} numbers right. The black lines are 95 percent intervals: the holdout is small, so its range is wide, {wilson(h_num)}. On the 645-filing index, {round(100 * frac(xbg['numeric_accuracy_strict']))} percent. "
     f"It drops to {round(100 * frac(xcg['numeric_accuracy_strict']))} on a hundred companies outside our gold set, and {round(100 * frac(d_none))} with messy wording. What stayed strong: complete text answers, declining every question with no answer, "
     f"{all_dec['k']} of {all_dec['n']}, and scale. The same {scale['frozen']['n']} questions scored {scale['frozen']['k']} on 20 filings and {scale['full']['k']} on 645.",
     "[Click to play; talk over it.] Here is the grader at work. One gold question: the right answer is 17.80 percent. A correct answer passes. The agent's actual answer, 18.3, is the quarter, so it is labelled wrong period. "
@@ -459,10 +524,10 @@ SCRIPT = [
     f"only {xbg['labels']['wrong_value']} are a wrong value. And every answer cites the right filing. "
     f"[Part 3] Same rules for all three systems. RAG finds the evidence for {k10[R]['k']} questions, GraphRAG for {k10[G]['k']}, together {k10[E_]['k']}. For the full agent, the right filing comes back {fil['k']} times and the evidence {ev['k']}, "
     f"but only {out['answered']} answers are written and {gr['correct_on_what_was_asked']} are correct.",
-    f"You just saw the headline; here is why. By question type, GraphRAG's structured search is ahead on lookups, {types['Lookup'][G]['k']} to {types['Lookup'][R]['k']}. RAG is ahead on calculations and narrative questions, "
-    f"where structured search has no text to return. On the right: allowed one result, GraphRAG leads {cut['1'][G]['k']} to {cut['1'][R]['k']}, because it ranks the right fact first. From five results on, RAG leads. "
+    f"You just saw the headline; here is why. The left chart splits each question type by who finds the evidence. On lookups both find it for {tov['Lookup']['both']}, and GraphRAG alone adds {tov['Lookup']['only_graphrag']}. "
+    f"On calculations RAG alone adds {tov['Calculation']['only_rag']}, and on narrative questions only RAG finds anything, because structured search has no text to return. On the right: allowed one result, GraphRAG leads {cut['1'][G]['k']} to {cut['1'][R]['k']}, because it ranks the right fact first. From five results on, RAG leads. "
     f"{ov['only_rag']} questions only RAG finds, {ov['only_graphrag']} only GraphRAG. That is the case for an agent that routes between them.",
-    f"And the full agent. Evidence is found for {ev['k']} questions, but only {out['answered']} answers are written and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, "
+    f"And the full agent, as a funnel. Evidence is found for {ev['k']} questions, but only {out['answered']} answers are written and {gr['correct_on_what_was_asked']} are correct: {out['evidence_only']} show evidence with no written answer. The system's own status said success on {ok_status} of {n_q}, "
     f"so status is not a score. The gap is deliberate: the validator shows evidence when it cannot verify an answer, and it works. {gr['by_writer']['llm']['correct_on_what_was_asked']} of {gr['by_writer']['llm']['answered']} model-written answers that passed were correct. "
     f"All {len(gr['wrong'])} wrong answers came from one calculator, the 18.3 percent sentence you saw. It declined all {und['n']} unanswerable questions. But {rew['reached_the_use_case']} of {rew['n']} reworded demo questions reached the graph tools.",
     f"Why trust our scores? Our judge for text answers matched two human raters on {judge} points. Our numeric grader and RAG's own grader, written separately, disagreed on zero questions. "
