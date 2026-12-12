@@ -171,6 +171,11 @@ cand_w = full["wording_test"]["exact_preset"]
 EX = "EV1-030"   # one of the five wrong answers; the sentence is quoted in Week 11/README.md
 ex_q = next(q for q in gold if q["qid"] == EX)
 assert EX in gr["wrong"]
+import sys
+sys.path.insert(0, str(HERE.parent / "Week 8"))
+from kpmg_eval.metrics.numeric import LABELS, score_numeric  # noqa: E402
+ex_label = score_numeric(ex_q, "MSFT revenue grew 18.3% year over year").label   # the sentence quoted in Week 11/README.md
+assert ex_label == "wrong_period", ex_label
 
 
 def wilson(d, z=1.96):
@@ -202,20 +207,18 @@ s = slide("Objectives and contribution", "Every other team builds the assistant.
           "We had three objectives: build an answer key from the SEC's own data, score every system with the same rules, and tell each team what to fix. "
           f"In total we wrote {n_q} gold questions, ran {n_extra} more questions in five holdout and stress sets, and scored three systems: RAG, GraphRAG and the full agent. "
           f"And the scores were used: each time a team shipped an update we scored it again. RAG's complete text answers went from {nar_dev[0]} to {nar_dev[1]}, and GraphRAG ranked the right fact first more often.")
-for i, (h, b) in enumerate([("Build the answer key", "Gold answers computed from SEC XBRL data"),
-                            ("Score every system", "RAG, GraphRAG and the full agent, same rules"),
-                            ("Say what to fix", "Named questions and causes, sent to each team")]):
+for i, (h, big, lab) in enumerate([("Build the answer key", str(n_q), "gold questions"), ("Score every system", str(n_extra), "more test questions, 3 systems"), ("Say what to fix", str(len(LABELS) - 1), "cause labels for a miss")]):
     x = 0.7 + i * 4.05
-    box(s, x, 2.2, 3.8, 2.5)
-    text(s, x + 0.3, 2.35, 3.2, 0.6, str(i + 1), 36, PINK, bold=True)
-    text(s, x + 0.3, 3.05, 3.2, 0.5, h, 24, NAVY, bold=True)
-    text(s, x + 0.3, 3.65, 3.2, 0.9, b, 18, INK)
-for i, (big, lab) in enumerate([(str(n_q), "gold questions"), (str(n_extra), "more in 5 holdout and stress sets"), ("3", "systems scored")]):
+    box(s, x, 2.1, 3.8, 2.1)
+    text(s, x + 0.3, 2.2, 3.3, 0.5, f"{i + 1}  {h}", 22, NAVY, bold=True)
+    text(s, x + 0.3, 2.9, 1.7, 1.1, big, 48, PINK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.5 + 0.42 * len(big), 2.9, 2.0, 1.1, lab, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
+text(s, 0.7, 4.55, 12, 0.4, "Re-scored after each team's update", 18, GREY)
+for i, (big, lab) in enumerate([(f"{nar_dev[0]} → {nar_dev[1]}", "RAG complete text answers"), (f"{cut['1']['graphrag_structured_old']['k']} → {cut['1'][G]['k']}", "GraphRAG right fact ranked first"),
+                                (f"{base_w['reached_the_use_case']}/{base_w['n']} → {cand_w['reached_the_use_case']}/{cand_w['n']}", "agent demo questions routed")]):
     x = 0.7 + i * 4.05
-    text(s, x + 0.3, 4.95, 1.6, 0.9, big, 44, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x + 0.55 + 0.4 * len(big), 4.95, 2.3, 0.9, lab, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 0.7, 6.05, 12, 0.8, f"Re-scored after each team's update: RAG text answers {nar_dev[0]} → {nar_dev[1]} · GraphRAG right fact first {cut['1']['graphrag_structured_old']['k']} → {cut['1'][G]['k']} "
-     f"· agent demo questions routed {base_w['reached_the_use_case']}/{base_w['n']} → {cand_w['reached_the_use_case']}/{cand_w['n']}", 18, GREEN, bold=True)
+    text(s, x, 5.0, 3.8, 0.8, big, 36, GREEN, bold=True)
+    text(s, x, 5.85, 3.8, 0.5, lab, 18, INK)
 
 # 3 gold set
 names = list(types) + ["Unanswerable"]
@@ -238,7 +241,7 @@ s = slide("Benchmark design · test sets and scoring", "Five test sets, each bui
           "One set is not enough, because a system can be tuned to it. So we built a ladder. The gold set is for development. Two sealed holdout batches are questions no team had seen. "
           "The XBRL sets are generated from SEC data and run on a 645-filing index to test scale. Messy wording adds typos and casual phrasing. Abstention is questions the system must decline. "
           "For sealed sets we published the file hash before the run, and each system ran once. On the right is how one question is scored: the system's answer goes through a Python grader, which is itself covered by automated tests, and comes out as a score and a cause that we send to the owning team. "
-          "We score four metrics, narrowed from eighteen candidates.")
+          "We score four metrics, narrowed from eighteen candidates: numeric accuracy, evidence found, correct refusals and citation support.")
 table(s, 0.7, 2.05, [3.1, 1.3, 3.5], [("Test set", "Size", "What it tests"), ("Gold set", n_q, "Development, diagnosis"), ("Sealed holdout", n_hold, "Unseen questions"),
                                       ("XBRL sets", n_xbrl, "Scale: 645 filings"), ("Messy wording", n_d, "Typos, casual phrasing"), ("Abstention", n_e, "Must decline")], row_h=0.68)
 text(s, 9.0, 2.05, 3.7, 0.4, "How one question is scored", 18, GREY)
@@ -247,8 +250,7 @@ for i, (h, b) in enumerate([("Question", "from a test set"), ("System answer", "
     box(s, 9.0, y, 3.7, 0.8, NAVY if i == 2 else PALE)
     text(s, 9.2, y, 1.9, 0.8, h, 18, WHITE if i == 2 else NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     text(s, 11.0, y, 1.65, 0.8, b, 16, WHITE if i == 2 else INK, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 0.7, 6.3, 12, 0.9, ["4 metrics, chosen from 18 candidates: numeric accuracy · evidence found · correct refusals · citation support",
-                            "Sealed sets: file hash published before the run · one run per system"], 18, GREY)
+text(s, 0.7, 6.3, 12, 0.5, "4 metrics, chosen from 18 candidates · sealed files hashed before each run · one run per system", 18, GREY)
 assert "645 filings" in idx
 
 # 5 RAG across sets
@@ -309,13 +311,13 @@ s = slide("Performance · full system", f"Full system: the evidence is found, bu
           f"But an answer is written for only {out['answered']}, and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, so status is not a score. "
           f"The gap is deliberate: the validator rejects answers it cannot verify and shows evidence instead. And it works: of {gr['by_writer']['llm']['answered']} model-written answers that passed, "
           f"{gr['by_writer']['llm']['correct_on_what_was_asked']} were correct. All {len(gr['wrong'])} wrong answers came from one fixed-sentence calculator. Here is one, on the right. We asked for nine-month revenue growth. The agent answered 18.3 percent, which is the quarter. "
-          f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, and that label tells the Agents team exactly where to look. "
+          f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, live, each time this deck is built, and that label tells the Agents team exactly where to look. "
           f"Full mode also declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode.")
 chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.3, 2.2, 6.7, 4.6, [a for a, _ in steps], [("Questions", [b for _, b in steps])], [[GREY, NAVY, NAVY, AMBER, GREEN]], fa["n"] * 1.2)
 box(s, 7.2, 2.2, 5.5, 3.0)
 text(s, 7.45, 2.3, 5.0, 0.4, "One graded answer", 20, NAVY, bold=True)
 for i, (lab, val, col) in enumerate([("Asked", "Nine-month revenue growth", INK), ("Agent", "“18.3%” (the quarter's growth)", PINK),
-                                     ("Gold", ex_q["answer"]["display"] + ", from SEC XBRL", GREEN), ("Grade", f"Wrong period · all {len(gr['wrong'])} wrong answers alike", INK)]):
+                                     ("Gold", ex_q["answer"]["display"] + ", from SEC XBRL", GREEN), ("Grader", f"{ex_label} · all {len(gr['wrong'])} wrong answers alike", INK)]):
     text(s, 7.45, 2.85 + i * 0.58, 1.0, 0.5, lab, 18, GREY, bold=True)
     text(s, 8.45, 2.85 + i * 0.58, 4.2, 0.5, val, 18, col, bold=col != INK)
 for i, (big, lab, col) in enumerate([(kn(und), "unanswerable declined", GREEN), (f"{rew['reached_the_use_case']}/{rew['n']}", "rewordings reach graph tools", PINK)]):
@@ -332,14 +334,16 @@ s = slide("Evaluation and limitations", "We tested our own scoring too, and we k
           "Now the limits. Each final run happened once, so we report intervals, not certainties. Our gold set was written for twenty-one filings and the final system searches two hundred thirty-three. "
           "And we could not score the graph search or the interface ourselves. "
           "Three lessons we would carry to the next project. Seal the test questions before anyone tunes on them. Score the answer itself, not the status code. And build the gold set on the final corpus from the start, because ours was built before the corpus grew.")
-cols = [("Our checks", GREEN, [f"Judge matched human raters on {judge} points (κ = {jg['kappa']:.2f})", "Zero disagreements with RAG's own grader", "Withdrew a finding when GraphRAG was right"]),
-        ("Limits", PINK, ["Each final system was run once", "Gold set covers 21 filings; the system searches 233", "Graph search and interface not scored by us"]),
-        ("Lessons", NAVY, ["Seal the test before anyone tunes", "Score the answer, not the status code", "Build the gold set on the final corpus"])]
-for i, (h1, col, items) in enumerate(cols):
+cols = [("Our checks", GREEN, f"{jg['agree']}/{jg['points']}", "judge matched human raters", [f"κ = {jg['kappa']:.2f}; zero disagreements with RAG's own grader", "Withdrew a finding when GraphRAG was right"]),
+        ("Limits", PINK, "21 → 233", "filings: gold set vs final system", ["Each final system was run once", "Graph search and interface not scored by us"]),
+        ("Lessons", NAVY, "3", "we would carry forward", ["Seal the test before anyone tunes", "Score the answer, not the status code", "Build the gold set on the final corpus"])]
+for i, (h1, col, big, lab, items) in enumerate(cols):
     x = 0.7 + i * 4.05
-    box(s, x, 2.2, 3.8, 3.9)
-    text(s, x + 0.3, 2.35, 3.3, 0.5, h1, 22, col, bold=True)
-    text(s, x + 0.3, 3.0, 3.3, 3.5, ["•  " + t for t in items], 18, INK)
+    box(s, x, 2.1, 3.8, 4.5)
+    text(s, x + 0.3, 2.2, 3.3, 0.5, h1, 22, col, bold=True)
+    text(s, x + 0.3, 2.75, 3.3, 0.8, big, 40, col, bold=True)
+    text(s, x + 0.3, 3.55, 3.3, 0.4, lab, 18, GREY)
+    text(s, x + 0.3, 4.2, 3.3, 2.3, ["•  " + t for t in items], 18, INK)
 
 # 10 takeaways
 s = slide("Takeaways and recommendations", "Retrieval is ready. Answer writing is the next thing to fix.",
