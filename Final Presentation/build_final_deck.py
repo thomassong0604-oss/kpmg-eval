@@ -1,4 +1,5 @@
-"""Final presentation, Evaluation & Testing (12/14): 10 slides + 4 backup. Charts carry the detail; no text under 16 pt.
+"""Final presentation, Evaluation & Testing (12/14): 10 slides (one is the 63-second demo video) + 6 backup; no text under 16 pt.
+The talk is timed in the notes: the build fails if the script plus the video would run past 9:30.
 
     python3 build_final_deck.py   -> KPMG_Eval_Final_Presentation.pptx
 
@@ -53,7 +54,6 @@ def slide(kicker, headline, notes):
     s = prs.slides.add_slide(BLANK)
     text(s, 0.7, 0.4, 12, 0.4, kicker.upper(), 16, PINK, bold=True)
     text(s, 0.7, 0.8, 12, 1.2, headline, 30, NAVY, bold=True)
-    text(s, 12.1, 6.95, 0.6, 0.3, str(len(prs.slides)), 16, GREY, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = notes
     return s
 
@@ -278,11 +278,11 @@ chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 7.9, 4.5, [f"{n}\n{kn(d)}" fo
 text(s, 0.7, 2.05, 7.9, 0.4, f"Numeric accuracy. Holdout is small: 95% interval {wilson(h_num)}", 18, GREY)
 stat(s, 8.7, 2.3, 4.0, 1.3, kn(h_nar), "text answers with every point", GREEN, 34)
 stat(s, 8.7, 3.8, 4.0, 1.3, kn(all_dec), "declined when no answer exists", GREEN, 34)
-stat(s, 8.7, 5.3, 4.0, 1.3, kn(cite), "answers citing the right filing", GREEN, 30)
+stat(s, 8.7, 5.3, 4.0, 1.3, f"{scale['frozen']['k']}→{scale['full']['k']}", "right when 20 filings became 645", GREEN, 28)
 
 # 6 error anatomy + scale
 labs = [("false_refusal", "Declined"), ("wrong_sign", "Wrong sign"), ("wrong_value", "Wrong value"), ("too_imprecise", "Too imprecise")]
-s = slide("Findings · why RAG misses", "When RAG misses, it mostly declines or flips a sign. It rarely states a wrong value.",
+s = slide("Backup · why RAG misses", "When RAG misses, it mostly declines or flips a sign. It rarely states a wrong value.",
           f"Accuracy alone does not tell a team what to fix, so every miss gets a cause. On the 645-filing set, of {xbg['numeric_accuracy_strict']['n'] - xbg['numeric_accuracy_strict']['k']} misses, "
           f"{xbg['labels']['false_refusal']} were refusals and {xbg['labels']['wrong_sign']} were sign errors, mostly cash paid shown as negative. Only {xbg['labels']['wrong_value']} were a wrong value. "
           "For an analyst that is the safer way to fail: a refusal costs time, a wrong number costs trust. "
@@ -425,9 +425,68 @@ table(s, 0.7, 2.2, [3.6, 8.4], [("Result", "Source"), ("Sealed holdout", "Week 1
                                 ("RAG and GraphRAG", "Week 10: re-run of 12/02, 20-filing store"), ("Full system", "Week 11: 197 questions, three runs, 12/07"),
                                 ("Repository", "github.com/thomassong0604-oss/kpmg-eval")], row_h=0.66)
 
+# ---- demo video slide, final order, timed script ----
+VIDEO_S = 63
+s = slide("Demonstration", "Demo: our grader on one question, one run, three systems", "")
+s.shapes.add_movie(str(HERE / "Eval_Grader_Demo.mp4"), Inches(2.05), Inches(1.75), Inches(9.24), Inches(5.2), poster_frame_image=str(HERE / "demo_poster.png"), mime_type="video/mp4")
+
+
+def move(i, j):
+    lst = prs.slides._sldIdLst
+    el = lst[i]
+    lst.remove(el)
+    lst.insert(j, el)
+
+
+move(len(prs.slides) - 1, 5)   # video after "RAG across test sets"
+move(6, 10)                    # "why RAG misses" becomes the first backup slide: the video shows the same tally
+SCRIPT = [
+    "Good afternoon. We are the Evaluation and Testing team. Our question all semester: can the assistant's answers be trusted? Here is how we measured it and what we found.",
+    f"Every other team builds a part of the assistant. We are the independent check. Three objectives: build an answer key from the SEC's own data, score every system with the same rules, and tell each team what to fix. "
+    f"The scale: {n_q + n_extra} test questions, {n_scored:,} responses scored across {len(builds)} builds, and findings sent back in {n_weeks} weekly rounds. "
+    f"And the scores were used. After each team's update we scored again: RAG's complete text answers went from {nar_dev[0]} to {nar_dev[1]}.",
+    f"The benchmark starts with the gold set: {n_q} questions on {n_co} companies. Lookups and calculations test whether a number is right. Narrative questions test whether every required point is stated. "
+    f"Relationship questions are for the graph. And {n_q - n_ans} have no answer, because a trustworthy system must know when to decline. Every numeric answer is computed from SEC XBRL data, not typed by hand.",
+    "One set is not enough, because a system can be tuned to it. So we built five. The gold set is for development. Sealed holdout is questions no team had seen: we published the file hash before the run, and each system ran once. "
+    "The XBRL sets test scale on 645 filings. Messy wording adds typos. Abstention is questions that must be declined. On the right is how one question is scored: the answer goes through a Python grader and comes out as a score and a cause. "
+    "We report four metrics, chosen from eighteen candidates.",
+    f"First result: RAG across those sets. On sealed questions, {h_num['k']} of {h_num['n']} numbers right. The set is small, so the honest range is {wilson(h_num)}. On the 645-filing index, {round(100 * frac(xbg['numeric_accuracy_strict']))} percent. "
+    f"It drops to {round(100 * frac(xcg['numeric_accuracy_strict']))} on a hundred companies outside our gold set, and {round(100 * frac(d_none))} with messy wording. What stayed strong: complete text answers, declining every question with no answer, "
+    f"{all_dec['k']} of {all_dec['n']}, and scale. The same {scale['frozen']['n']} questions scored {scale['frozen']['k']} on 20 filings and {scale['full']['k']} on 645.",
+    "[Click to play; talk over it.] Here is the grader at work. One gold question: the right answer is 17.80 percent. A correct answer passes. The agent's actual answer, 18.3, is the quarter, so it is labelled wrong period. "
+    "A flipped sign, a wrong number and a refusal each get their own label. Every miss gets a cause, not just a zero. "
+    f"[Part 2] Now a whole run: {xb['questions']} questions on the 645-filing index. {xbg['labels']['correct']} correct. Of the misses, {xbg['labels']['false_refusal']} are refusals and {xbg['labels']['wrong_sign']} are sign errors; "
+    f"only {xbg['labels']['wrong_value']} are a wrong value. And every answer cites the right filing. "
+    f"[Part 3] Same rules for all three systems. RAG finds the evidence for {k10[R]['k']} questions, GraphRAG for {k10[G]['k']}, together {k10[E_]['k']}. For the full agent, the right filing comes back {fil['k']} times and the evidence {ev['k']}, "
+    f"but only {out['answered']} answers are written and {gr['correct_on_what_was_asked']} are correct.",
+    f"You just saw the headline; here is why. By question type, GraphRAG's structured search is ahead on lookups, {types['Lookup'][G]['k']} to {types['Lookup'][R]['k']}. RAG is ahead on calculations and narrative questions, "
+    f"where structured search has no text to return. On the right: allowed one result, GraphRAG leads {cut['1'][G]['k']} to {cut['1'][R]['k']}, because it ranks the right fact first. From five results on, RAG leads. "
+    f"{ov['only_rag']} questions only RAG finds, {ov['only_graphrag']} only GraphRAG. That is the case for an agent that routes between them.",
+    f"And the full agent. Evidence is found for {ev['k']} questions, but only {out['answered']} answers are written and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, "
+    f"so status is not a score. The gap is deliberate: the validator shows evidence when it cannot verify an answer, and it works. {gr['by_writer']['llm']['correct_on_what_was_asked']} of {gr['by_writer']['llm']['answered']} model-written answers that passed were correct. "
+    f"All {len(gr['wrong'])} wrong answers came from one calculator, the 18.3 percent sentence you saw. It declined all {und['n']} unanswerable questions. But {rew['reached_the_use_case']} of {rew['n']} reworded demo questions reached the graph tools.",
+    f"Why trust our scores? Our judge for text answers matched two human raters on {judge} points. Our numeric grader and RAG's own grader, written separately, disagreed on zero questions. "
+    "And when GraphRAG challenged one of our findings, they were right, and we withdrew it. The limits: each final run happened once. The gold set covers 21 filings and the final system searches 233. "
+    "We could not score graph search or the interface. Three lessons: seal the test before anyone tunes, score the answer and not the status code, and build the gold set on the final corpus.",
+    "To close. Retrieval is ready, at scale, and the system declines when it should. Writing a correct answer is the weak step. Three recommendations, in order. Agents fix the revenue calculator, which caused every wrong answer we saw. "
+    "Agents handle reworded questions, so the graph tools are used. And we rebuild the gold set with Data on all 233 filings. The benchmark, the graders and three systems scored are complete; answer writing is in progress. "
+    "For KPMG: trust the evidence the assistant shows today, and keep an analyst reviewing written answers. Thank you.",
+]
+WPM, t, plan = 130, 0, []
+slides = list(prs.slides)
+for i, sl in enumerate(slides):
+    if i:
+        text(sl, 12.1, 6.95, 0.6, 0.3, str(i + 1), 16, GREY, align=PP_ALIGN.RIGHT)
+    if i < len(SCRIPT):
+        words = len(SCRIPT[i].split())
+        sec = VIDEO_S if i == 5 else round(words / WPM * 60) + 3   # 3 s to change slide; the video sets its own length
+        sl.notes_slide.notes_text_frame.text = f"[starts {t // 60}:{t % 60:02d} · about {sec} s]  {SCRIPT[i]}"
+        plan.append((i + 1, f"{t // 60}:{t % 60:02d}", sec, words))
+        t += sec
+assert t <= 570, f"talk runs {t} s; limit is 9:30"
+print("slide, start, seconds, words:", plan, f"| total {t // 60}:{t % 60:02d}")
+
 prs.save(HERE / "KPMG_Eval_Final_Presentation.pptx")
-main = list(prs.slides)[:10]
 print("words per slide:", [sum(len(sh.text_frame.text.split()) for sh in sl.shapes if sh.has_text_frame) for sl in prs.slides])
-print("script words (10 main slides):", sum(len(sl.notes_slide.notes_text_frame.text.split()) for sl in main))
 small = [(i + 1, r.text) for i, sl in enumerate(prs.slides) for sh in sl.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs for r in p.runs if r.font.size and r.font.size < Pt(16)]
 assert not small, small
