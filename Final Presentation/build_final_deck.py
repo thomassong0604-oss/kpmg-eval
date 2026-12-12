@@ -506,19 +506,17 @@ def move(i, j):
 move(len(prs.slides) - 1, 5)   # video after "RAG across test sets"
 move(6, 10)                    # "why RAG misses" becomes the first backup slide: the video shows the same tally
 SCRIPT = [
-    "Good afternoon. We are the Evaluation and Testing team. Our question all semester: can the assistant's answers be trusted? Here is how we measured it and what we found.",
-    f"Every other team builds a part of the assistant. We are the independent check. Three objectives: build an answer key from the SEC's own data, score every system with the same rules, and tell each team what to fix. "
-    f"The scale: {n_q + n_extra} test questions, {n_scored:,} responses scored across {len(builds)} builds, and findings sent back in {n_weeks} weekly rounds. "
-    f"And the scores were used. After each team's update we scored again: RAG's complete text answers went from {nar_dev[0]} to {nar_dev[1]}.",
-    f"The benchmark starts with the gold set: {n_q} questions on {n_co} companies. Lookups and calculations test whether a number is right. Narrative questions test whether every required point is stated. "
-    f"Relationship questions are for the graph. And {n_q - n_ans} have no answer, because a trustworthy system must know when to decline. Every numeric answer is computed from SEC XBRL data, not typed by hand.",
-    "One set is not enough, because a system can be tuned to it. So we built five. The gold set is for development. Sealed holdout is questions no team had seen: we published the file hash before the run, and each system ran once. "
-    "The XBRL sets test scale on 645 filings. Messy wording adds typos. Abstention is questions that must be declined. On the right is how one question is scored: the answer goes through a Python grader and comes out as a score and a cause. "
-    "We report four metrics, chosen from eighteen candidates.",
-    f"First result: RAG across those sets. On sealed questions, {h_num['k']} of {h_num['n']} numbers right. The black lines are 95 percent intervals: the holdout is small, so its range is wide, {wilson(h_num)}. On the 645-filing index, {round(100 * frac(xbg['numeric_accuracy_strict']))} percent. "
-    f"It drops to {round(100 * frac(xcg['numeric_accuracy_strict']))} on a hundred companies outside our gold set, and {round(100 * frac(d_none))} with messy wording. What stayed strong: complete text answers, declining every question with no answer, "
-    f"{all_dec['k']} of {all_dec['n']}, and scale. The same {scale['frozen']['n']} questions scored {scale['frozen']['k']} on 20 filings and {scale['full']['k']} on 645.",
-    "[Click to play; talk over it.] Here is the grader at work. One gold question: the right answer is 17.80 percent. A correct answer passes. The agent's actual answer, 18.3, is the quarter, so it is labelled wrong period. "
+    "Good afternoon. We are the Evaluation and Testing team. I am Binyu, and this is Thomas. Our question all semester was simple: can the assistant's answers be trusted?",
+    f"Every other team builds a part of the assistant. We check it. We had three goals. First, build an answer key from the SEC's own data. Second, score every system with the same rules. Third, tell each team what to fix. "
+    f"In total we built {n_q + n_extra} test questions and scored {n_scored:,} responses. And the teams used our scores: after RAG's update, its complete text answers went from {nar_dev[0].split('/')[0]} to {nar_dev[1].split('/')[0]} out of {nar_dev[1].split('/')[1]}.",
+    f"We start with the gold set. It has {n_q} questions about {n_co} companies. Some ask for one number. Some need a calculation. Some need a written explanation. "
+    f"And {n_q - n_ans} questions have no answer in the filings, because a good system must know when to say: I don't know. Every number in our answer key comes from SEC data, not typed by hand.",
+    "One test is not enough, because a system can be tuned to it. So we built five. The gold set is for development. The sealed holdout is questions no team saw before the test. The XBRL sets check a much larger library of 645 filings. "
+    "Messy wording adds typos. And the last set is questions the system must decline. On the right you can see how one question is scored: the answer goes into our grader, and comes out with a score and a reason.",
+    f"Here is our first result, for RAG. On sealed questions it got {h_num['k']} of {h_num['n']} numbers right. On the large library, {round(100 * frac(xbg['numeric_accuracy_strict']))} percent. "
+    f"It is weaker on companies it had not seen, {round(100 * frac(xcg['numeric_accuracy_strict']))} percent, and with messy wording, {round(100 * frac(d_none))}. The black lines show how sure we are: a small test gives a wide range. "
+    f"Three things stayed strong: complete text answers, declining all {all_dec['n']} questions with no answer, and scale. Now Thomas will show the grader at work.",
+    "[Click to play; talk over it.] Thank you, Binyu. Here is the grader at work. One gold question: the right answer is 17.80 percent. A correct answer passes. The agent's actual answer, 18.3, is the quarter, so it is labelled wrong period. "
     "A flipped sign, a wrong number and a refusal each get their own label. Every miss gets a cause, not just a zero. "
     f"[Part 2] Now a whole run: {xb['questions']} questions on the 645-filing index. {xbg['labels']['correct']} correct. Of the misses, {xbg['labels']['false_refusal']} are refusals and {xbg['labels']['wrong_sign']} are sign errors; "
     f"only {xbg['labels']['wrong_value']} are a wrong value. And every answer cites the right filing. "
@@ -537,21 +535,45 @@ SCRIPT = [
     "Agents handle reworded questions, so the graph tools are used. And we rebuild the gold set with Data on all 233 filings. The benchmark, the graders and three systems scored are complete; answer writing is in progress. "
     "For KPMG: trust the evidence the assistant shows today, and keep an analyst reviewing written answers. Thank you.",
 ]
-WPM, t, plan = 130, 0, []
+HER = 5   # Binyu presents slides 1-5 at an easier pace; Thomas presents the demo and the rest
+t, plan = 0, []
 slides = list(prs.slides)
 for i, sl in enumerate(slides):
     if i:
         text(sl, 12.1, 6.95, 0.6, 0.3, str(i + 1), 16, GREY, align=PP_ALIGN.RIGHT)
     if i < len(SCRIPT):
         words = len(SCRIPT[i].split())
-        sec = VIDEO_S if i == 5 else round(words / WPM * 60) + 3   # 3 s to change slide; the video sets its own length
-        sl.notes_slide.notes_text_frame.text = f"[starts {t // 60}:{t % 60:02d} · about {sec} s]  {SCRIPT[i]}"
+        who_ = "BINYU" if i < HER else "THOMAS"
+        sec = VIDEO_S if i == 5 else round(words / (110 if i < HER else 130) * 60) + 3   # 3 s to change slide; the video sets its own length
+        sl.notes_slide.notes_text_frame.text = f"[{who_} · starts {t // 60}:{t % 60:02d} · about {sec} s]  {SCRIPT[i]}"
         plan.append((i + 1, f"{t // 60}:{t % 60:02d}", sec, words))
         t += sec
 assert t <= 570, f"talk runs {t} s; limit is 9:30"
-print("slide, start, seconds, words:", plan, f"| total {t // 60}:{t % 60:02d}")
+her = sum(x[2] for x in plan[:HER])
+print("slide, start, seconds, words:", plan, f"| Binyu {her // 60}:{her % 60:02d}, Thomas {(t - her) // 60}:{(t - her) % 60:02d}, total {t // 60}:{t % 60:02d}")
 
 prs.save(HERE / "KPMG_Eval_Final_Presentation.pptx")
+from docx import Document  # noqa: E402
+from docx.shared import Inches as DIn, Pt as DPt, RGBColor as DRGB  # noqa: E402
+NAMES = ["Title", "Objectives", "Gold set", "Test sets and scoring", "RAG across test sets", "Demo video (click to play, talk over it)", "RAG and GraphRAG", "Full system", "Checks, limits, lessons", "Takeaways"]
+d = Document()
+for sec_ in d.sections:
+    sec_.left_margin = sec_.right_margin = DIn(1)
+    sec_.top_margin = sec_.bottom_margin = DIn(0.9)
+d.styles["Normal"].font.name, d.styles["Normal"].font.size = "Calibri", DPt(13)
+d.add_heading("Evaluation & Testing: final presentation script", 1)
+d.add_paragraph(f"December 14, 2026 · 10 slides, about {t // 60}:{t % 60:02d} including the {VIDEO_S}-second demo video.")
+for i, (n, start, sec, words) in enumerate(plan):
+    if i in (0, HER):
+        part = sum(x[2] for x in (plan[:HER] if i == 0 else plan[HER:]))
+        d.add_heading(f"Part {1 if i == 0 else 2} · {'Binyu' if i == 0 else 'Thomas'} · slides {plan[i][0]}–{plan[HER - 1][0] if i == 0 else plan[-1][0]} · about {part // 60}:{part % 60:02d}", 1)
+    d.add_heading(f"Slide {n} · {NAMES[i]}", 2)
+    r = d.add_paragraph().add_run(f"Starts {start} · about {sec} seconds")
+    r.italic, r.font.color.rgb = True, DRGB(0x6B, 0x72, 0x80)
+    for chunk in __import__("re").split(r"\s*\[Part \d\]\s*", SCRIPT[i].replace("[Click to play; talk over it.] ", "")):
+        para = d.add_paragraph(chunk)
+        para.paragraph_format.space_after, para.paragraph_format.line_spacing = DPt(8), 1.25
+d.save(HERE / "KPMG_Eval_Final_Presentation_Script.docx")
 print("words per slide:", [sum(len(sh.text_frame.text.split()) for sh in sl.shapes if sh.has_text_frame) for sl in prs.slides])
 small = [(i + 1, r.text) for i, sl in enumerate(prs.slides) for sh in sl.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs for r in p.runs if r.font.size and r.font.size < Pt(16)]
 assert not small, small
