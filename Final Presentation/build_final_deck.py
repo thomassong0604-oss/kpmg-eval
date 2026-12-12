@@ -311,13 +311,13 @@ s = slide("Performance · full system", f"Full system: the evidence is found, bu
           f"But an answer is written for only {out['answered']}, and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, so status is not a score. "
           f"The gap is deliberate: the validator rejects answers it cannot verify and shows evidence instead. And it works: of {gr['by_writer']['llm']['answered']} model-written answers that passed, "
           f"{gr['by_writer']['llm']['correct_on_what_was_asked']} were correct. All {len(gr['wrong'])} wrong answers came from one fixed-sentence calculator. Here is one, on the right. We asked for nine-month revenue growth. The agent answered 18.3 percent, which is the quarter. "
-          f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, live, each time this deck is built, and that label tells the Agents team exactly where to look. "
+          f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, and I can run that live in one command. That label tells the Agents team exactly where to look. "
           f"Full mode also declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode.")
 chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.3, 2.2, 6.7, 4.6, [a for a, _ in steps], [("Questions", [b for _, b in steps])], [[GREY, NAVY, NAVY, AMBER, GREEN]], fa["n"] * 1.2)
 box(s, 7.2, 2.2, 5.5, 3.0)
 text(s, 7.45, 2.3, 5.0, 0.4, "One graded answer", 20, NAVY, bold=True)
 for i, (lab, val, col) in enumerate([("Asked", "Nine-month revenue growth", INK), ("Agent", "“18.3%” (the quarter's growth)", PINK),
-                                     ("Gold", ex_q["answer"]["display"] + ", from SEC XBRL", GREEN), ("Grader", f"{ex_label} · all {len(gr['wrong'])} wrong answers alike", INK)]):
+                                     ("Gold", ex_q["answer"]["display"] + ", from SEC XBRL", GREEN), ("Grader", f"{ex_label} · all {len(gr['wrong'])} misses alike", INK)]):
     text(s, 7.45, 2.85 + i * 0.58, 1.0, 0.5, lab, 18, GREY, bold=True)
     text(s, 8.45, 2.85 + i * 0.58, 4.2, 0.5, val, 18, col, bold=col != INK)
 for i, (big, lab, col) in enumerate([(kn(und), "unanswerable declined", GREEN), (f"{rew['reached_the_use_case']}/{rew['n']}", "rewordings reach graph tools", PINK)]):
@@ -357,12 +357,30 @@ for i, (h, b) in enumerate([("Fix the calculator", f"Agents · caused all {len(g
     box(s, x, 2.1, 3.8, 2.2)
     text(s, x + 0.3, 2.2, 3.2, 0.6, str(i + 1), 36, PINK, bold=True)
     text(s, x + 0.3, 2.9, 3.2, 0.5, h, 24, NAVY, bold=True)
-    text(s, x + 0.3, 3.5, 3.2, 0.7, b, 18, INK)
-text(s, 0.7, 4.65, 12, 0.5, "Completed: benchmark and graders; RAG, GraphRAG and the full system scored", 20, GREEN, bold=True)
-text(s, 0.7, 5.2, 12, 0.5, "In progress: reliable written answers; reworded questions; gold set for 233 filings", 20, AMBER, bold=True)
-text(s, 0.7, 5.95, 12, 0.9, "For KPMG: trust the evidence the assistant shows today; keep an analyst reviewing written answers.", 22, NAVY, bold=True)
+    text(s, x + 0.3, 3.5, 3.3, 0.7, b, 18, INK)
+for x, h1, col, t in [(0.7, "Completed", GREEN, "Benchmark, graders, three systems scored"), (6.85, "In progress", AMBER, "Written answers, rewordings, new gold set")]:
+    box(s, x, 4.5, 5.8, 1.15)
+    text(s, x + 0.3, 4.5, 1.9, 1.15, h1, 20, col, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 2.15, 4.5, 3.5, 1.15, t, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
+box(s, 0.7, 5.85, 11.95, 0.9, NAVY)
+text(s, 0.7, 5.85, 11.95, 0.9, "For KPMG: trust the evidence shown today; keep an analyst reviewing written answers.", 22, WHITE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 # ---- backup ----
+from demo_grade_one import lines as demo_lines  # noqa: E402
+s = slide("Backup · live demo", "Demo: the grader scoring one question, a miss and a pass",
+          "This is the live demonstration. One command runs our real grader on one gold question: first the agent's answer, which gets the label wrong period, then a correct answer, which passes.")
+box(s, 0.7, 2.2, 11.95, 3.9, INK)
+dl = demo_lines()
+show = ['$ python3 "Final Presentation/demo_grade_one.py"', "Question  Microsoft nine-month revenue growth, YoY?", dl[1].replace("  (computed from SEC XBRL)", "   (from SEC XBRL)")] + [x.replace("MSFT revenue grew ", "…grew ").replace("Revenue grew ", "…grew ") for x in dl[2:]]
+tf = s.shapes.add_textbox(Inches(1.0), Inches(2.4), Inches(11.4), Inches(3.5)).text_frame
+tf.word_wrap = True
+for i, line in enumerate(show):
+    p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+    p.space_after = Pt(10)
+    r = p.add_run()
+    r.text = line
+    r.font.size, r.font.name, r.font.color.rgb = Pt(20), "Courier New", rgb("7CE0A3" if line.endswith(" correct") else ("FF9DBB" if line.endswith("wrong_period") else WHITE))
+
 co = rr["at_k10"]["by_company"]
 s = slide("Backup · RAG and GraphRAG", "Backup: the two systems overlap on fewer than half the questions",
           f"Of {ov['scored_by_both']} questions, both find the evidence for {ov['both']}, only RAG for {ov['only_rag']}, only GraphRAG for {ov['only_graphrag']}, neither for {ov['neither']}. "
