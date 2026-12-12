@@ -188,6 +188,18 @@ jg = jh["gpt6sol"]["both_runs"]
 judge = f'{jg["agree"]} of {jg["points"]}'
 no_diff = not (ha["eval_vs_rags_own_grader"]["disagreements"] or hb["eval_vs_rags_own_grader"]["disagreements"] or xbg["differs_from_rags_own_grader"])
 
+# work totals: every scored response, counted from the run files (questions x runs)
+xa = J(W10 + "xbrl_A_final_v1.json")
+scored = {"agent, three runs": sum(r["requests"] for r in ag["runs"].values()),
+          "messy wording, three filter settings": sum(r["rewrites"] for r in d_runs.values()),
+          "abstention": sum(r["items"] for r in de["E_abstention"]["runs"].values()),
+          "XBRL sets": sum(x["questions"] * len(x["configs"]) for x in (xa, xb, xc)),
+          "sealed holdout": n_hold,
+          "RAG and GraphRAG retrieval": rr["answerable_questions"] * 3}
+n_scored = sum(scored.values())
+builds = {ha["system"].split(" (")[0], hb["system"].split(" (")[0], rr["graphrag_structured_old_commit"], rr["graphrag_structured_new_commit"]} | {r["agent_commit"] for r in ag["runs"].values()}
+n_weeks = len([d for d in HERE.parent.iterdir() if d.is_dir() and d.name.startswith("Week ")])
+
 # 1 title
 s = prs.slides.add_slide(BLANK)
 bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height)
@@ -205,14 +217,15 @@ s.notes_slide.notes_text_frame.text = ("Good afternoon. We are the Evaluation an
 s = slide("Objectives and contribution", "Every other team builds the assistant. We measure whether it is right.",
           "An analyst acts on these answers, so a wrong number is worse than no answer. The other workstreams each build a part of the system. We are the independent check. "
           "We had three objectives: build an answer key from the SEC's own data, score every system with the same rules, and tell each team what to fix. "
-          f"In total we wrote {n_q} gold questions, ran {n_extra} more questions in five holdout and stress sets, and scored three systems: RAG, GraphRAG and the full agent. "
+          f"The scale: we built {n_q + n_extra} test questions, {n_q} gold and {n_extra} in five holdout and stress sets. Across {len(builds)} builds of three systems, RAG, GraphRAG and the full agent, we scored {n_scored:,} responses, "
+          f"and we sent findings back to the teams in {n_weeks} weekly rounds. "
           f"And the scores were used: each time a team shipped an update we scored it again. RAG's complete text answers went from {nar_dev[0]} to {nar_dev[1]}, and GraphRAG ranked the right fact first more often.")
-for i, (h, big, lab) in enumerate([("Build the answer key", str(n_q), "gold questions"), ("Score every system", str(n_extra), "more test questions, 3 systems"), ("Say what to fix", str(len(LABELS) - 1), "cause labels for a miss")]):
+for i, (h, big, lab) in enumerate([("Build the answer key", str(n_q + n_extra), "test questions built"), ("Score every system", f"{n_scored:,}", f"responses scored, {len(builds)} builds"), ("Say what to fix", str(n_weeks), "weekly rounds of findings")]):
     x = 0.7 + i * 4.05
     box(s, x, 2.1, 3.8, 2.1)
     text(s, x + 0.3, 2.2, 3.3, 0.5, f"{i + 1}  {h}", 22, NAVY, bold=True)
-    text(s, x + 0.3, 2.9, 1.7, 1.1, big, 48, PINK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x + 0.5 + 0.42 * len(big), 2.9, 2.0, 1.1, lab, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.3, 2.9, 1.9, 1.1, big, 44, PINK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.5 + 0.36 * len(big), 2.9, 3.2 - 0.36 * len(big), 1.1, lab, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
 text(s, 0.7, 4.55, 12, 0.4, "Re-scored after each team's update", 18, GREY)
 for i, (big, lab) in enumerate([(f"{nar_dev[0]} → {nar_dev[1]}", "RAG complete text answers"), (f"{cut['1']['graphrag_structured_old']['k']} → {cut['1'][G]['k']}", "GraphRAG right fact ranked first"),
                                 (f"{base_w['reached_the_use_case']}/{base_w['n']} → {cand_w['reached_the_use_case']}/{cand_w['n']}", "agent demo questions routed")]):
