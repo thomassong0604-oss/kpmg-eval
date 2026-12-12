@@ -1,4 +1,4 @@
-"""Final presentation, Evaluation & Testing (12/14): 10 slides + 1 backup. Large type, little text per slide.
+"""Final presentation, Evaluation & Testing (12/14): 10 slides + 4 backup. Charts carry the detail; no text under 16 pt.
 
     python3 build_final_deck.py   -> KPMG_Eval_Final_Presentation.pptx
 
@@ -17,7 +17,7 @@ from pptx.util import Inches, Pt
 
 HERE = Path(__file__).resolve().parent
 J = lambda p: json.load(open(HERE.parent / p))  # noqa: E731
-NAVY, PINK, INK, GREY, PALE, GREEN, AMBER = "2F3A8F", "C83C6E", "1F2430", "6B7280", "E9ECF7", "2E8B57", "C98A1B"
+NAVY, PINK, INK, GREY, PALE, GREEN, AMBER, WHITE = "2F3A8F", "C83C6E", "1F2430", "6B7280", "E9ECF7", "2E8B57", "C98A1B", "FFFFFF"
 FONT = "Calibri"
 rgb = RGBColor.from_string
 TEAM = "Thomas Song · Binyu Wang · Shenyi Feng · Fei Huang · Shuhan Bian · Yupin Wang · Ruofei Duan · Bo Yuan"
@@ -27,21 +27,17 @@ prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 BLANK = prs.slide_layouts[6]
 
 
-def text(s, x, y, w, h, t, size, color=INK, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, italic=False):
-    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
+def text(s, x, y, w, h, t, size, color=INK, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
+    tf = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)).text_frame
     tf.word_wrap, tf.vertical_anchor = True, anchor
-    for m in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
-        setattr(tf, m, 0)
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     for i, line in enumerate(t if isinstance(t, list) else [t]):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.alignment = align
-        p.space_after = Pt(size * 0.55)
+        p.alignment, p.space_after = align, Pt(size * 0.5)
         r = p.add_run()
         r.text = line
         f = r.font
-        f.size, f.bold, f.italic, f.name, f.color.rgb = Pt(size), bold, italic, FONT, rgb(color)
-    return tb
+        f.size, f.bold, f.name, f.color.rgb = Pt(size), bold, FONT, rgb(color)
 
 
 def box(s, x, y, w, h, fill=PALE):
@@ -51,74 +47,132 @@ def box(s, x, y, w, h, fill=PALE):
     b.fill.fore_color.rgb = rgb(fill)
     b.line.fill.background()
     b.shadow.inherit = False
-    return b
 
 
-def slide(kicker, headline, notes, n):
+def slide(kicker, headline, notes):
     s = prs.slides.add_slide(BLANK)
-    text(s, 0.7, 0.45, 12, 0.4, kicker.upper(), 16, PINK, bold=True)
-    text(s, 0.7, 0.85, 12, 1.3, headline, 32, NAVY, bold=True)
-    text(s, 12.1, 6.95, 0.6, 0.3, str(n), 14, GREY, align=PP_ALIGN.RIGHT)
+    text(s, 0.7, 0.4, 12, 0.4, kicker.upper(), 16, PINK, bold=True)
+    text(s, 0.7, 0.8, 12, 1.2, headline, 30, NAVY, bold=True)
+    text(s, 12.1, 6.95, 0.6, 0.3, str(len(prs.slides)), 16, GREY, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = notes
     return s
 
 
-def stat(s, x, y, w, big, label, color=NAVY, h=2.7):
+def stat(s, x, y, w, h, big, label, color=NAVY, size=40):
+    """Callout: big number on the left, label beside it."""
     box(s, x, y, w, h)
-    text(s, x, y + 0.3, w, 1.2, big, 60, color, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x + 0.3, y + 1.55, w - 0.6, 1.0, label, 22, INK, align=PP_ALIGN.CENTER)
+    text(s, x + 0.25, y, 1.9, h, big, size, color, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 2.2, y, w - 2.4, h, label, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
 
 
-def bars(s, x, y, w, h, cats, series, colors, maxv, legend=True):
+def chart(s, kind, x, y, w, h, cats, series, colors, maxv=None, fmt="0", legend=True, labels=True):
     cd = CategoryChartData()
     cd.categories = cats
     for name, vals in series:
         cd.add_series(name, vals)
-    ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
-    ch.font.size, ch.font.name = Pt(18), FONT
-    ch.has_title = False
+    ch = s.shapes.add_chart(kind, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
+    ch.font.size, ch.font.name, ch.has_title = Pt(16), FONT, False
     ch.has_legend = legend and len(series) > 1
     if ch.has_legend:
-        ch.legend.position, ch.legend.include_in_layout, ch.legend.font.size = XL_LEGEND_POSITION.TOP, False, Pt(18)
+        ch.legend.position, ch.legend.include_in_layout, ch.legend.font.size = XL_LEGEND_POSITION.TOP, False, Pt(16)
     va = ch.value_axis
-    va.visible, va.has_major_gridlines, va.maximum_scale, va.minimum_scale = False, False, maxv, 0
+    va.visible, va.has_major_gridlines, va.minimum_scale = False, False, 0
+    if maxv:
+        va.maximum_scale = maxv
     ch.category_axis.format.line.color.rgb = rgb("BBBBBB")
-    ch.category_axis.tick_labels.font.size = Pt(18)
+    ch.category_axis.tick_labels.font.size = Pt(16)
     plot = ch.plots[0]
-    plot.gap_width, plot.overlap = 60, -10
-    plot.has_data_labels = True
-    dl = plot.data_labels
-    dl.font.size, dl.font.bold, dl.position, dl.number_format, dl.number_format_is_linked = Pt(22), True, XL_LABEL_POSITION.OUTSIDE_END, "0", False
+    line = kind == XL_CHART_TYPE.LINE_MARKERS
+    if not line:
+        plot.gap_width, plot.overlap = 50, -5
+    if kind == XL_CHART_TYPE.BAR_CLUSTERED:
+        ch.category_axis.reverse_order = True   # first category on top
+    if labels:
+        plot.has_data_labels = True
+        dl = plot.data_labels
+        dl.font.size, dl.font.bold, dl.number_format, dl.number_format_is_linked = Pt(18), True, fmt, False
+        if not line:
+            dl.position = XL_LABEL_POSITION.OUTSIDE_END
     for ser, col in zip(plot.series, colors):
         if isinstance(col, list):
             for i, c in enumerate(col):
-                pt = ser.points[i]
-                pt.format.fill.solid()
-                pt.format.fill.fore_color.rgb = rgb(c)
+                ser.points[i].format.fill.solid()
+                ser.points[i].format.fill.fore_color.rgb = rgb(c)
+        elif line:
+            ser.smooth = False
+            ser.format.line.color.rgb, ser.format.line.width = rgb(col), Pt(3)
+            ser.marker.format.fill.solid()
+            ser.marker.format.fill.fore_color.rgb = rgb(col)
+            ser.marker.format.line.color.rgb = rgb(col)
         else:
             ser.format.fill.solid()
             ser.format.fill.fore_color.rgb = rgb(col)
     return ch
 
 
+def table(s, x, y, widths, rows, size=18, row_h=0.62):
+    t = s.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(row_h * len(rows))).table
+    for j, w in enumerate(widths):
+        t.columns[j].width = Inches(w)
+    for i, row in enumerate(rows):
+        t.rows[i].height = Inches(row_h)
+        for j, val in enumerate(row):
+            c = t.cell(i, j)
+            c.fill.solid()
+            c.fill.fore_color.rgb = rgb(NAVY if i == 0 else (PALE if i % 2 else WHITE))
+            c.vertical_anchor = MSO_ANCHOR.MIDDLE
+            c.margin_left = c.margin_right = Inches(0.15)
+            p = c.text_frame.paragraphs[0]
+            r = p.add_run()
+            r.text = str(val)
+            f = r.font
+            f.size, f.name, f.bold, f.color.rgb = Pt(size), FONT, i == 0 or j == 0, rgb(WHITE if i == 0 else INK)
+
+
+def two_boxes(s, left, right, y=2.3, h=3.7):
+    for x, (h1, col, items) in zip((0.7, 6.85), (left, right)):
+        box(s, x, y, 5.8, h)
+        text(s, x + 0.35, y + 0.2, 5.1, 0.6, h1, 24, col, bold=True)
+        text(s, x + 0.35, y + 0.9, 5.1, h - 1.0, ["•  " + i for i in items], 20, INK)
+
+
 # ---- numbers, all from result files ----
-ha, hb = J("Week 10/results/holdout_A_final_v1.json"), J("Week 10/results/holdout_B_final_v2.json")
-rr, jh = J("Week 10/results/rag_vs_graphrag_rerun.json"), J("Week 10/results/judge_vs_hand_labels.json")
-ag = J("Week 11/results/agents_runs_1207.json")
+W10, W11 = "Week 10/results/", "Week 11/results/"
+ha, hb = J(W10 + "holdout_A_final_v1.json"), J(W10 + "holdout_B_final_v2.json")
+xb, xc, xab = J(W10 + "xbrl_B_final_v1.json"), J(W10 + "xbrl_C2_final_v1.json"), J(W10 + "xbrl_A_vs_B.json")
+de, jh, rr = J(W10 + "suites_DE_1117.json"), J(W10 + "judge_vs_hand_labels.json"), J(W10 + "rag_vs_graphrag_rerun.json")
+ag = J(W11 + "agents_runs_1207.json")
 gold = [json.loads(line) for line in open(HERE.parent / "Week 8/data/benchmark_v2_2.jsonl")]
 n_q, n_ans = len(gold), sum(q["answerable"] for q in gold)
 n_co = len({t for q in gold for t in q["tickers"]})
-num, nar = ha["numeric"]["accuracy"], hb["narrative"]["every_point_stated"]
-dec = {"k": ha["unanswerable_declined"]["k"] + hb["unanswerable_declined"]["k"], "n": ha["unanswerable_declined"]["n"] + hb["unanswerable_declined"]["n"]}
-k10, c1 = rr["at_k10"]["all"], rr["number_questions_by_cutoff"]["1"]
+add = lambda a, b: {"k": a["k"] + b["k"], "n": a["n"] + b["n"]}  # noqa: E731
+kn = lambda d: f'{d["k"]}/{d["n"]}'  # noqa: E731
+frac = lambda d: d["k"] / d["n"]  # noqa: E731
+
+types = rr["at_k10"]["by_question_type"]
+h_num = add(ha["numeric"]["accuracy"], hb["numeric"]["accuracy"])
+h_nar = add(ha["narrative"]["every_point_stated"], hb["narrative"]["every_point_stated"])
+h_dec = add(ha["unanswerable_declined"], hb["unanswerable_declined"])
+xbg, xcg = xb["configs"]["gold"], xc["configs"]["gold"]
+d_runs, e_dec = de["D_messy_wording"]["runs"], de["E_abstention"]["runs"]["none"]["must_decline"]
+d_none = d_runs["none"]["numeric_accuracy"]
+n_d, n_e = d_runs["none"]["rewrites"], de["E_abstention"]["runs"]["none"]["items"]
+n_hold, n_xbrl = ha["questions"] + hb["questions"], xb["questions"] + xc["questions"]
+n_extra = n_hold + n_xbrl + n_d + n_e
+all_dec = add(h_dec, e_dec)
+cite = xbg["citations"]["answers_citing_the_gold_filing"]
+scale = xab["configs"]["gold"]
+k10, cut = rr["at_k10"]["all"], rr["number_questions_by_cutoff"]
+ov = k10["rag_vs_graphrag_structured_new"]
+R, G, E_ = "rag_bm25", "graphrag_structured_new", "either_new"
 full, retr = ag["runs"]["candidate-full"], ag["runs"]["candidate-retrieval"]
-ev = retr["gold"]["answerable"]["needed_evidence_returned"]
-out, gr = full["gold"]["answerable"]["outcome"], full["gold"]["answerable"]["answers_graded"]
-und = full["gold"]["unanswerable"]["declined"]
-rew = full["wording_test"]["reworded"]
+fa = full["gold"]["answerable"]
+out, gr, ev, fil = fa["outcome"], fa["answers_graded"], fa["needed_evidence_returned"], fa["gold_filing_among_returned_evidence"]
+und, und_r = full["gold"]["unanswerable"]["declined"], retr["gold"]["unanswerable"]["declined"]
+rew, ok_status = full["wording_test"]["reworded"], full["api_status_gold_155"]["SUCCESS"]
 jg = jh["gpt6sol"]["both_runs"]
 judge = f'{jg["agree"]} of {jg["points"]}'
-kn = lambda d: f'{d["k"]}/{d["n"]}'  # noqa: E731
+no_diff = not (ha["eval_vs_rags_own_grader"]["disagreements"] or hb["eval_vs_rags_own_grader"]["disagreements"] or xbg["differs_from_rags_own_grader"])
 
 # 1 title
 s = prs.slides.add_slide(BLANK)
@@ -126,135 +180,186 @@ bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_he
 bg.fill.solid()
 bg.fill.fore_color.rgb = rgb(NAVY)
 bg.line.fill.background()
-text(s, 0.9, 1.9, 11.5, 1.2, "Evaluation & Testing", 60, "FFFFFF", bold=True)
-text(s, 0.9, 3.2, 11.5, 0.9, "Can the assistant's answers be trusted?", 32, "DCE1F7")
-text(s, 0.9, 5.2, 11.5, 0.5, "KPMG × Columbia QMSS Practicum · Final Presentation · December 14, 2026", 20, "FFFFFF")
+text(s, 0.9, 1.9, 11.5, 1.2, "Evaluation & Testing", 60, WHITE, bold=True)
+text(s, 0.9, 3.2, 11.5, 0.9, "Benchmark design, performance comparisons and evaluation findings", 28, "DCE1F7")
+text(s, 0.9, 5.2, 11.5, 0.5, "KPMG × Columbia QMSS Practicum · Final Presentation · December 14, 2026", 20, WHITE)
 text(s, 0.9, 5.8, 11.5, 0.9, TEAM, 20, "DCE1F7")
-s.notes_slide.notes_text_frame.text = ("Good afternoon. We are the Evaluation and Testing team. Our job all semester was one question: can the assistant's answers be trusted? "
-                                       "In the next ten minutes we will show how we measured that, what we found, and what should be fixed next.")
+s.notes_slide.notes_text_frame.text = ("Good afternoon. We are the Evaluation and Testing team. Our job was one question: can the assistant's answers be trusted? "
+                                       "We will cover three things: how we designed the benchmark, how the systems compare, and what we found.")
 
-# 2 role and objectives
+# 2 objectives
 s = slide("Objectives and contribution", "Every other team builds the assistant. We measure whether it is right.",
-          "An analyst will act on these answers, so a wrong number is worse than no answer. Every other workstream builds a part of the system. "
-          "We are the independent check. We had three objectives. First, build an answer key from the SEC's own data. Second, score every team's system "
-          "with the same rules. Third, tell each team exactly what to fix.", 2)
-for i, (h, b) in enumerate([("Build the answer key", "Gold questions with answers checked against SEC data"),
+          "An analyst acts on these answers, so a wrong number is worse than no answer. The other workstreams each build a part of the system. We are the independent check. "
+          "We had three objectives: build an answer key from the SEC's own data, score every system with the same rules, and tell each team what to fix. "
+          f"In total we wrote {n_q} gold questions, ran {n_extra} more questions in five holdout and stress sets, and scored three systems: RAG, GraphRAG and the full agent.")
+for i, (h, b) in enumerate([("Build the answer key", "Gold answers computed from SEC XBRL data"),
                             ("Score every system", "RAG, GraphRAG and the full agent, same rules"),
                             ("Say what to fix", "Named questions and causes, sent to each team")]):
     x = 0.7 + i * 4.05
-    box(s, x, 2.7, 3.8, 3.3)
-    text(s, x + 0.3, 2.95, 3.2, 0.6, str(i + 1), 44, PINK, bold=True)
-    text(s, x + 0.3, 3.85, 3.2, 0.6, h, 26, NAVY, bold=True)
-    text(s, x + 0.3, 4.55, 3.2, 1.3, b, 20, INK)
+    box(s, x, 2.2, 3.8, 2.5)
+    text(s, x + 0.3, 2.35, 3.2, 0.6, str(i + 1), 36, PINK, bold=True)
+    text(s, x + 0.3, 3.05, 3.2, 0.5, h, 24, NAVY, bold=True)
+    text(s, x + 0.3, 3.65, 3.2, 0.9, b, 18, INK)
+for i, (big, lab) in enumerate([(str(n_q), "gold questions"), (str(n_extra), "more in 5 holdout and stress sets"), ("3", "systems scored")]):
+    x = 0.7 + i * 4.05
+    text(s, x + 0.3, 5.1, 1.6, 0.9, big, 44, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.55 + 0.4 * len(big), 5.1, 2.3, 0.9, lab, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
 
-# 3 approach
-s = slide("Approach", "Four steps, and one rule: the system never sees the test first",
-          "Our approach has four steps. We write gold questions and compute each answer from SEC XBRL data. We build automatic graders, so scoring does not depend on opinion. "
-          "We seal the test questions and publish a fingerprint before any team sees them. Then we score and report back. The key decision was sealing. "
-          "A system tuned on the test questions tells you very little.", 3)
-steps = [("Gold questions", "from SEC XBRL data"), ("Automatic graders", "numbers, evidence, refusals"), ("Sealed tests", "hash published first"), ("Scores to teams", "by question, with causes")]
-for i, (h, b) in enumerate(steps):
-    x = 0.7 + i * 3.1
-    box(s, x, 2.9, 2.7, 2.2, NAVY if i == 2 else PALE)
-    text(s, x + 0.2, 3.2, 2.3, 0.9, h, 24, "FFFFFF" if i == 2 else NAVY, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x + 0.2, 4.15, 2.3, 0.8, b, 18, "FFFFFF" if i == 2 else INK, align=PP_ALIGN.CENTER)
-    if i < 3:
-        text(s, x + 2.7, 3.6, 0.4, 0.6, "›", 40, PINK, bold=True, align=PP_ALIGN.CENTER)
-text(s, 0.7, 5.6, 12, 0.6, "Tools: Python, pytest, DuckDB, SEC XBRL. All code and results are on GitHub.", 20, GREY)
+# 3 gold set
+names = list(types) + ["Unanswerable"]
+counts = [types[t]["questions"] for t in types] + [n_q - n_ans]
+s = slide("Benchmark design · gold set", f"The gold set: {n_q} questions of seven kinds, with numeric answers computed from SEC data",
+          f"This is the gold set. {n_q} questions across {n_co} companies and 21 filings. The mix is deliberate. Lookups and calculations test whether a number is right. "
+          "Narrative questions test whether every required point is stated. Relationship and cross-company questions are there for the graph. "
+          f"And {n_q - n_ans} questions have no answer in the filings, plus six with a false premise, because a trustworthy system must know when to decline. "
+          "Every numeric answer is computed from the SEC's XBRL data, not typed by hand.")
+chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.5, 2.0, 7.6, 4.9, [n.replace(" (Exhibit 21)", "") for n in names], [("Questions", counts)],
+      [[NAVY, NAVY, NAVY, PINK, PINK, AMBER, AMBER]], max(counts) * 1.15)
+stat(s, 8.5, 2.2, 4.2, 1.3, str(n_co), "companies, 21 filings")
+stat(s, 8.5, 3.7, 4.2, 1.3, str(n_q - n_ans), "have no answer, to test refusal", AMBER)
+stat(s, 8.5, 5.2, 4.2, 1.3, "XBRL", "source of every numeric answer", GREEN)
 
-# 4 benchmark
-s = slide("Benchmark design", "The gold set: every numeric answer is checked against the SEC's own data",
-          f"This is the benchmark. {n_q} questions across {n_co} companies. {n_q - n_ans} of them have no answer in the filings on purpose, because a good system must know when to decline. "
-          "We narrowed eighteen candidate metrics to four that a user would actually feel: is the number right, was the evidence found, did it decline when it should, and does the citation support the claim.", 4)
-for i, (big, lab) in enumerate([(str(n_q), "gold questions"), (str(n_co), "companies"), (str(n_q - n_ans), "have no answer, to test refusal"), ("4", "scorecard metrics, from 18 candidates")]):
-    stat(s, 0.7 + i * 3.05, 2.7, 2.8, big, lab, NAVY if i != 2 else PINK)
-text(s, 0.7, 5.8, 12, 0.6, "Metrics: numeric accuracy · evidence found · correct refusals · citation support", 20, GREY)
+# 4 test sets and scoring
+idx = xb["index"]
+s = slide("Benchmark design · test sets and scoring", "Five test sets, each built to break the system in a different way",
+          "One set is not enough, because a system can be tuned to it. So we built a ladder. The gold set is for development. Two sealed holdout batches are questions no team had seen. "
+          "The XBRL sets are generated from SEC data and run on a 645-filing index to test scale. Messy wording adds typos and casual phrasing. Abstention is questions the system must decline. "
+          "For sealed sets we published the file hash before the run, and each system ran once. We score four metrics, narrowed from eighteen candidates, and every miss gets a cause label.")
+table(s, 0.7, 2.05, [3.1, 1.3, 3.5], [("Test set", "Size", "What it tests"), ("Gold set", n_q, "Development, diagnosis"), ("Sealed holdout", n_hold, "Unseen questions"),
+                                      ("XBRL sets", n_xbrl, "Scale: 645 filings"), ("Messy wording", n_d, "Typos, casual phrasing"), ("Abstention", n_e, "Must decline")], row_h=0.68)
+box(s, 9.0, 2.05, 3.7, 4.1)
+text(s, 9.25, 2.2, 3.2, 0.5, "Scored on", 22, NAVY, bold=True)
+text(s, 9.25, 2.8, 3.3, 2.4, ["Numeric accuracy", "Evidence found", "Correct refusals", "Citation support"], 20, INK)
+text(s, 9.25, 4.95, 3.3, 1.1, "4 metrics chosen from 18 candidates", 18, GREY)
+text(s, 0.7, 6.3, 12, 0.5, "Sealed sets: file hash published before the run · one run per system · every miss gets a cause label", 18, GREY)
+assert "645 filings" in idx
 
-# 5 RAG sealed
-s = slide("Result 1 · RAG", "On questions it had never seen, RAG was right almost every time",
-          f"First result. On sealed questions, RAG got {num['k']} of {num['n']} numbers right. On text answers, {nar['k']} of {nar['n']} had every required point. "
-          f"And it declined all {dec['n']} questions that have no answer. This matters because these questions were sealed, so the score was not tuned. Retrieval with a reader works.", 5)
-stat(s, 0.7, 2.7, 3.8, kn(num), "numbers right", GREEN)
-stat(s, 4.75, 2.7, 3.8, kn(nar), "text answers complete", GREEN)
-stat(s, 8.8, 2.7, 3.8, kn(dec), "unanswerable questions declined", GREEN)
-text(s, 0.7, 5.8, 12, 0.6, "Sealed holdout, each system run once. Why it matters: the score cannot have been tuned.", 20, GREY)
+# 5 RAG across sets
+sets = [("Sealed holdout", h_num), ("645-filing index", xbg["numeric_accuracy_strict"]), ("100 other companies", xcg["numeric_accuracy_strict"]), ("Messy wording", d_none)]
+s = slide("Performance · RAG across test sets", "RAG holds up on unseen questions; accuracy drops on unfamiliar companies and messy wording",
+          f"First comparison: the same RAG system across the ladder. On sealed questions it got {kn(h_num)} numbers right. On the 645-filing index, {kn(xbg['numeric_accuracy_strict'])}. "
+          f"It drops to {kn(xcg['numeric_accuracy_strict'])} on one hundred companies outside our gold set, mostly quarterly filings, and to {kn(d_none)} when questions have typos or casual wording. "
+          f"Three things stayed strong everywhere. Text answers were complete on {kn(h_nar)}, and 17 of 18 with RAG's final version. It declined every question that has no answer, {kn(all_dec)}. "
+          f"And every answer on the large index cited the right filing.")
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 7.9, 4.5, [f"{n}\n{kn(d)}" for n, d in sets], [("Numeric accuracy", [frac(d) for _, d in sets])],
+      [[GREEN, GREEN, AMBER, AMBER]], 1.12, fmt="0%")
+text(s, 0.7, 2.05, 7.5, 0.4, "Numeric accuracy (numbers right / asked)", 18, GREY)
+stat(s, 8.7, 2.3, 4.0, 1.3, kn(h_nar), "text answers with every point", GREEN, 34)
+stat(s, 8.7, 3.8, 4.0, 1.3, kn(all_dec), "declined when no answer exists", GREEN, 34)
+stat(s, 8.7, 5.3, 4.0, 1.3, kn(cite), "answers citing the right filing", GREEN, 30)
 
-# 6 RAG vs GraphRAG
-s = slide("Result 2 · RAG and GraphRAG", "Each finds what the other misses, so the agent should use both",
-          f"Second result. We ran RAG and GraphRAG on the same questions with the same rules. RAG found the needed evidence for {k10['rag_bm25']['k']} questions, "
-          f"GraphRAG's structured search for {k10['graphrag_structured_new']['k']}. Together they cover {k10['either_new']['k']} of {k10['either_new']['n']}. "
-          f"GraphRAG is more precise: it puts the right fact first on {c1['graphrag_structured_new']['k']} number questions against {c1['rag_bm25']['k']} for RAG. "
-          "So neither replaces the other. This is why the agent routes between them.", 6)
-bars(s, 0.7, 2.4, 7.2, 4.3, ["RAG", "GraphRAG", "Either one"], [("Questions with the needed evidence in the top 10", [k10["rag_bm25"]["k"], k10["graphrag_structured_new"]["k"], k10["either_new"]["k"]])],
-     [[NAVY, PINK, GREEN]], k10["either_new"]["n"] * 1.05)
-text(s, 0.7, 2.25, 7.2, 0.4, f"Needed evidence in the top 10, of {k10['either_new']['n']} questions", 18, GREY)
-box(s, 8.4, 2.7, 4.2, 3.6)
-text(s, 8.7, 2.95, 3.6, 0.5, "Right fact ranked first", 22, NAVY, bold=True)
-text(s, 8.7, 3.6, 3.6, 1.0, f"GraphRAG  {c1['graphrag_structured_new']['k']}", 40, PINK, bold=True)
-text(s, 8.7, 4.5, 3.6, 1.0, f"RAG  {c1['rag_bm25']['k']}", 40, NAVY, bold=True)
-text(s, 8.7, 5.45, 3.6, 0.6, f"of {c1['rag_bm25']['n']} number questions", 18, GREY)
+# 6 error anatomy + scale
+labs = [("false_refusal", "Declined"), ("wrong_sign", "Wrong sign"), ("wrong_value", "Wrong value"), ("too_imprecise", "Too imprecise")]
+s = slide("Findings · why RAG misses", "When RAG misses, it mostly declines or flips a sign. It rarely states a wrong value.",
+          f"Accuracy alone does not tell a team what to fix, so every miss gets a cause. On the 645-filing set, of {xbg['numeric_accuracy_strict']['n'] - xbg['numeric_accuracy_strict']['k']} misses, "
+          f"{xbg['labels']['false_refusal']} were refusals and {xbg['labels']['wrong_sign']} were sign errors, mostly cash paid shown as negative. Only {xbg['labels']['wrong_value']} were a wrong value. "
+          "For an analyst that is the safer way to fail: a refusal costs time, a wrong number costs trust. "
+          f"We also tested scale. The same {scale['frozen']['n']} questions went from a 20-filing index to 645 filings, and the score moved from {scale['frozen']['k']} to {scale['full']['k']}. "
+          "A corpus thirty times larger did not hurt accuracy.")
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 7.6, 4.5, [b for _, b in labs],
+      [(f"645-filing index ({xb['questions']} questions)", [xbg["labels"].get(a, 0) for a, _ in labs]), (f"Other companies ({xc['questions']} questions)", [xcg["labels"].get(a, 0) for a, _ in labs])],
+      [NAVY, PINK], 18)
+text(s, 0.7, 2.05, 7.5, 0.4, "Misses by cause", 18, GREY)
+box(s, 8.5, 2.3, 4.2, 4.2)
+text(s, 8.75, 2.45, 3.7, 0.5, "Scale test", 22, NAVY, bold=True)
+text(s, 8.75, 3.0, 3.7, 0.9, f"Same {scale['frozen']['n']} questions, 20 filings, then 645", 18, INK)
+text(s, 8.75, 4.0, 3.7, 0.9, f"{scale['frozen']['k']} → {scale['full']['k']}", 48, GREEN, bold=True)
+text(s, 8.75, 5.2, 3.7, 1.1, "right answers: a 30× larger corpus did not hurt", 18, INK)
 
-# 7 full system
-s = slide("Result 3 · Full system", "The agent finds evidence and declines well, but rarely writes a correct answer yet",
-          f"Third result, the full system, scored last week. On {gr['correct_answers_over_all_answerable']['n']} answerable questions the agent wrote a correct answer for {gr['correct_on_what_was_asked']}. "
-          f"For {out['evidence_only']} it showed evidence without an answer, because its validator is strict. That strictness works: answers written by the model that pass it were almost all correct. "
-          f"All {len(gr['wrong'])} wrong answers came from one calculator that reused the same sentence. And it declined all {und['n']} unanswerable questions. "
-          "The system's own status said most requests succeeded. Scoring the answers showed the real picture.", 7)
-cats = ["Correct", "Wrong", "Evidence, no answer", "Declined", "Error"]
-vals = [gr["correct_on_what_was_asked"], len(gr["wrong"]), out["evidence_only"], out["declined"], out["error"]]
-bars(s, 0.7, 2.4, 7.6, 4.3, cats, [("Questions", vals)], [[GREEN, PINK, NAVY, GREY, AMBER]], max(vals) * 1.2)
-text(s, 0.7, 2.25, 7.6, 0.4, f"Outcome on {gr['correct_answers_over_all_answerable']['n']} answerable questions (1 partly right not shown)", 18, GREY)
-box(s, 8.7, 2.7, 3.9, 1.6)
-text(s, 8.95, 2.85, 3.4, 0.6, kn(ev), 40, NAVY, bold=True)
-text(s, 8.95, 3.6, 3.4, 0.6, "needed evidence found", 20, INK)
-box(s, 8.7, 4.5, 3.9, 1.6)
-text(s, 8.95, 4.65, 3.4, 0.6, kn(und), 40, GREEN, bold=True)
-text(s, 8.95, 5.4, 3.4, 0.6, "unanswerable declined", 20, INK)
+# 7 RAG vs GraphRAG
+tsel = ["Lookup", "Calculation", "Narrative"]
+ks = ["1", "5", "10", "20", "50"]
+s = slide("Performance · RAG and GraphRAG", f"GraphRAG is sharper on lookups, RAG reaches further; together they cover {k10[E_]['k']} of {k10[E_]['n']}",
+          f"Second comparison: RAG and GraphRAG on the same questions, same rules. On the left, by question type. On lookups GraphRAG's structured search finds {types['Lookup'][G]['k']} of {types['Lookup'][G]['n']} "
+          f"and RAG {types['Lookup'][R]['k']}. On calculations and narrative questions RAG is ahead, and structured search has no text to return for narrative questions. "
+          f"On the right, how many number questions each finds as we allow more results. With one result GraphRAG leads, {cut['1'][G]['k']} to {cut['1'][R]['k']}: it ranks the right fact first. "
+          f"From five results on, RAG leads. They are complementary: {ov['only_rag']} questions only RAG finds, {ov['only_graphrag']} only GraphRAG. This is the case for an agent that routes between them.")
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.4, 2.35, 6.6, 4.3, [f"{t} ({types[t][R]['n']})" for t in tsel],
+      [("RAG", [types[t][R]["k"] for t in tsel]), ("GraphRAG", [types[t][G]["k"] for t in tsel]), ("Either", [types[t][E_]["k"] for t in tsel])], [NAVY, PINK, GREEN], 68)
+text(s, 0.7, 2.0, 6.2, 0.4, "Needed evidence in top 10, by question type", 18, GREY)
+ch = chart(s, XL_CHART_TYPE.LINE_MARKERS, 7.1, 2.35, 5.8, 4.3, ks, [("RAG", [cut[k][R]["k"] for k in ks]), ("GraphRAG", [cut[k][G]["k"] for k in ks])], [NAVY, PINK], 98)
+for si, key in enumerate((R, G)):   # higher point labelled above, lower below, so labels never collide
+    for i, k in enumerate(ks):
+        other = cut[k][G if key == R else R]["k"]
+        ch.plots[0].series[si].points[i].data_label.position = XL_LABEL_POSITION.ABOVE if cut[k][key]["k"] >= other else XL_LABEL_POSITION.BELOW
+text(s, 7.3, 2.0, 5.5, 0.4, f"Number questions found (of {cut['1'][R]['n']}), by results allowed", 18, GREY)
+text(s, 0.7, 6.65, 11, 0.4, "GraphRAG = structured search, re-run 12/02; graph search not re-run.", 16, GREY)
 
-# 8 how we checked ourselves, limits
+# 8 full system
+steps = [("Answerable questions", fa["n"]), ("Right filing retrieved", fil["k"]), ("Needed evidence returned", ev["k"]), ("Answer written", out["answered"]), ("Answer correct", gr["correct_on_what_was_asked"])]
+s = slide("Performance · full system", f"Full system: the evidence is found, but only {gr['correct_on_what_was_asked']} of {fa['n']} questions end in a correct written answer",
+          f"Third comparison: the full agent, scored last week. Read the chart as a funnel. Of {fa['n']} answerable questions, the right filing is retrieved for {fil['k']} and the needed evidence for {ev['k']}. "
+          f"But an answer is written for only {out['answered']}, and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, so status is not a score. "
+          f"The gap is deliberate: the validator rejects answers it cannot verify and shows evidence instead. And it works: of {gr['by_writer']['llm']['answered']} model-written answers that passed, "
+          f"{gr['by_writer']['llm']['correct_on_what_was_asked']} were correct. All {len(gr['wrong'])} wrong answers came from one fixed-sentence calculator. "
+          f"Full mode also declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode.")
+chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.4, 2.2, 7.9, 4.6, [a for a, _ in steps], [("Questions", [b for _, b in steps])], [[GREY, NAVY, NAVY, AMBER, GREEN]], fa["n"] * 1.15)
+stat(s, 8.7, 2.3, 4.0, 1.3, kn(und), "unanswerable questions declined", GREEN, 34)
+stat(s, 8.7, 3.8, 4.0, 1.3, f"{rew['reached_the_use_case']}/{rew['n']}", "rewordings reach the graph tools", PINK, 34)
+stat(s, 8.7, 5.3, 4.0, 1.3, f"{len(gr['wrong'])}/{len(gr['wrong'])}", "wrong answers from one calculator", PINK, 34)
+
+# 9 validity and limits
+assert no_diff
 s = slide("Evaluation and limitations", "We tested our own scoring too, and we know where it stops",
-          f"How do we know our own scoring is right? Our automatic judge agreed with human raters on {judge} points. We published fingerprints of the test files before the runs. "
-          "And when GraphRAG challenged one of our findings, we checked, they were right, and we withdrew it. Now the limits. Each final run happened once. "
-          "Our gold set was written for twenty filings and the final system searches two hundred thirty-three. And we could not score the graph search or the interface ourselves.", 8)
-for x, h, col, items in [(0.7, "How we checked ourselves", GREEN, [f"Judge matched human raters on {judge} points", "Test files fingerprinted before every run", "Withdrew a finding when GraphRAG was right"]),
-                         (6.85, "Limits", PINK, ["Each final system was run once", "Gold set covers 20 filings; the system searches 233", "Graph search and the interface not scored by us"])]:
-    box(s, x, 2.6, 5.8, 3.9)
-    text(s, x + 0.35, 2.8, 5.1, 0.6, h, 26, col, bold=True)
-    text(s, x + 0.35, 3.55, 5.1, 2.8, ["•  " + i for i in items], 21, INK)
-
-# 9 done vs in progress
-s = slide("Status", "What is finished, and what is still in progress",
-          "To be clear about status. Finished: the gold set and graders, RAG scored on sealed questions, the RAG and GraphRAG comparison, and the full system scored against the gold answers. "
-          f"Still in progress on the system side: reliable written answers, and reworded questions. We tried thirty rewordings of the demo questions and {rew['reached_the_use_case']} reached the graph tools. "
-          "On our side, the gold set needs to be rebuilt on the full corpus.", 9)
-for x, h, col, items in [(0.7, "Completed", GREEN, [f"Gold set ({n_q} questions) and graders", "RAG scored on sealed questions", "RAG and GraphRAG compared", "Full system scored on gold answers"]),
-                         (6.85, "Still in progress", AMBER, ["Reliable written answers", f"Reworded questions: {rew['reached_the_use_case']} of {rew['n']} reach the graph tools", "Gold set for the full 233 filings"])]:
-    box(s, x, 2.6, 5.8, 3.9)
-    text(s, x + 0.35, 2.8, 5.1, 0.6, h, 26, col, bold=True)
-    text(s, x + 0.35, 3.55, 5.1, 2.8, ["•  " + i for i in items], 21, INK)
+          f"Why trust our scores? Three checks. Our automatic judge for text answers agreed with two human raters on {judge} points, a kappa of {jg['kappa']:.2f}. "
+          "Our numeric grader and RAG's own grader, written separately, disagreed on zero questions. And when GraphRAG challenged one of our findings, we checked, they were right, and we withdrew it. "
+          "Now the limits. Each final run happened once, so we report intervals, not certainties. Our gold set was written for twenty-one filings and the final system searches two hundred thirty-three. "
+          "And we could not score the graph search or the interface ourselves.")
+two_boxes(s, ("How we checked ourselves", GREEN, [f"Judge matched human raters on {judge} points (κ = {jg['kappa']:.2f})", "Zero disagreements with RAG's own grader", "Withdrew a finding when GraphRAG was right"]),
+          ("Limits", PINK, ["Each final system was run once", "Gold set covers 21 filings; the system searches 233", "Graph search and the interface not scored by us"]))
 
 # 10 takeaways
 s = slide("Takeaways and recommendations", "Retrieval is ready. Answer writing is the next thing to fix.",
-          "Three takeaways. Retrieval works and the system declines when it should. Writing a correct answer is the weak step. And a status code is not a score: you have to check the answer. "
-          "Our recommendations: fix the revenue calculator first, since it causes every wrong answer we saw. Route reworded questions to the graph tools. And rebuild the gold set on all two hundred thirty-three filings. "
-          "For KPMG, the significance is this: an analyst can trust the evidence the system shows today, and should still review any written answer. Thank you. We are happy to take questions.", 10)
-for i, (h, b) in enumerate([("Fix the calculator", f"It caused all {len(gr['wrong'])} wrong answers"), ("Handle rewordings", "So the graph tools are actually used"), ("Rebuild the gold set", "On all 233 filings")]):
+          "Three takeaways. Retrieval works, at scale, and the system declines when it should. Writing a correct answer is the weak step. And a status code is not a score: you have to check the answer. "
+          "Three recommendations, in order. Fix the revenue calculator, since it caused every wrong answer we saw. Handle reworded questions, so the graph tools are used outside the demo sentences. "
+          "And rebuild the gold set on all 233 filings. What is finished: the benchmark, the graders, and three systems scored. What is in progress: answer writing and rewordings. "
+          "For KPMG: an analyst can trust the evidence the assistant shows today, and should still review any written answer. Thank you. We are happy to take questions.")
+for i, (h, b) in enumerate([("Fix the calculator", f"It caused all {len(gr['wrong'])} wrong answers"), ("Handle rewordings", f"{rew['reached_the_use_case']} of {rew['n']} reach the graph tools"),
+                            ("Rebuild the gold set", "On all 233 filings")]):
     x = 0.7 + i * 4.05
-    box(s, x, 2.6, 3.8, 2.5)
-    text(s, x + 0.3, 2.8, 3.2, 0.6, str(i + 1), 40, PINK, bold=True)
-    text(s, x + 0.3, 3.55, 3.2, 0.6, h, 24, NAVY, bold=True)
-    text(s, x + 0.3, 4.2, 3.2, 0.8, b, 19, INK)
-text(s, 0.7, 5.5, 11.9, 1.0, "For KPMG: trust the evidence the assistant shows today; keep an analyst reviewing written answers.", 24, NAVY, bold=True)
+    box(s, x, 2.1, 3.8, 2.2)
+    text(s, x + 0.3, 2.2, 3.2, 0.6, str(i + 1), 36, PINK, bold=True)
+    text(s, x + 0.3, 2.9, 3.2, 0.5, h, 24, NAVY, bold=True)
+    text(s, x + 0.3, 3.5, 3.2, 0.7, b, 18, INK)
+text(s, 0.7, 4.65, 12, 0.5, "Completed: benchmark and graders; RAG, GraphRAG and the full system scored", 20, GREEN, bold=True)
+text(s, 0.7, 5.2, 12, 0.5, "In progress: reliable written answers; reworded questions; gold set for 233 filings", 20, AMBER, bold=True)
+text(s, 0.7, 5.95, 12, 0.9, "For KPMG: trust the evidence the assistant shows today; keep an analyst reviewing written answers.", 22, NAVY, bold=True)
 
-# backup
-s = slide("Backup", "Where each number comes from",
-          "Backup slide for questions. Every number in this deck is read by a script from these result files in our repository.", 11)
-rows = [("Sealed RAG test", "Week 10: holdout A and B"), ("RAG and GraphRAG", "Week 10: re-run of 12/02, 20-filing store"), ("Full system", "Week 11: three runs of 197 questions, 12/07"),
-        ("Judge check", "Week 10: 126 human-labelled points"), ("Repository", "github.com/thomassong0604-oss/kpmg-eval")]
-for i, (a, b) in enumerate(rows):
-    text(s, 0.7, 2.5 + i * 0.8, 4.0, 0.6, a, 22, NAVY, bold=True)
-    text(s, 4.9, 2.5 + i * 0.8, 7.7, 0.6, b, 22, INK)
+# ---- backup ----
+co = rr["at_k10"]["by_company"]
+s = slide("Backup · RAG and GraphRAG", "Backup: the two systems overlap on fewer than half the questions",
+          f"Of {ov['scored_by_both']} questions, both find the evidence for {ov['both']}, only RAG for {ov['only_rag']}, only GraphRAG for {ov['only_graphrag']}, neither for {ov['neither']}. "
+          "By company, RAG is stronger on Microsoft, where most text questions are; GraphRAG is stronger on the other nine companies.")
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.4, 2.3, 6.2, 4.4, ["Both", "Only RAG", "Only GraphRAG", "Neither"], [("Questions", [ov["both"], ov["only_rag"], ov["only_graphrag"], ov["neither"]])],
+      [[GREEN, NAVY, PINK, GREY]], 60)
+text(s, 0.7, 2.0, 6, 0.4, f"Who finds the evidence (of {ov['scored_by_both']})", 18, GREY)
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 6.9, 2.3, 6.0, 4.4, [f"Microsoft ({co['Microsoft'][R]['n']})", f"Other nine ({co['other'][R]['n']})"],
+      [("RAG", [co[c][R]["k"] for c in co]), ("GraphRAG", [co[c][G]["k"] for c in co])], [NAVY, PINK], 85)
+text(s, 7.1, 2.0, 5.6, 0.4, "Evidence in top 10, by company", 18, GREY)
+
+pert = [("typo_company", "Company typo"), ("typo_terms", "Term typo"), ("casual", "Casual wording")]
+s = slide("Backup · messy wording", "Backup: knowing the right filing is worth more than fixing the wording",
+          f"On {d_none['n']} messy number questions, RAG with no filters got {d_none['k']}. With the correct filing filters it got {d_runs['gold']['numeric_accuracy']['k']}. "
+          "So most of the loss from messy wording is picking the wrong filing, not reading it.")
+chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, 0.5, 2.3, 12.2, 4.4, [b for _, b in pert],
+      [(lab, [frac(d_runs[r]["by_perturbation"][a]) for a, _ in pert]) for r, lab in (("none", "No filters"), ("precheck", "Agent pre-check"), ("gold", "Correct filters"))],
+      [GREY, NAVY, GREEN], 1.12, fmt="0%")
+text(s, 0.7, 2.0, 12, 0.4, f"Numeric accuracy on {n_d} rewritten questions, by kind of rewrite and filter source", 18, GREY)
+
+lat = ha["cost_and_latency"]
+s = slide("Backup · cost and speed", "Backup: cost and response time",
+          "RAG's cost and latency come from its own logs on sealed batch A. The agent's time is the median over our 197-question run in full mode.")
+table(s, 0.7, 2.3, [5.2, 3.4, 3.4], [("", "RAG", "Full agent"), ("Median time per question", f"{lat['total_ms']['median'] / 1000:.1f} s", f"{full['median_seconds']:.1f} s"),
+                                     ("95th-percentile time", f"{lat['total_ms']['p95'] / 1000:.1f} s", "not measured"), ("Cost per question", f"${lat['cost_usd_per_question']:.3f}", "not measured")], size=20, row_h=0.8)
+
+s = slide("Backup · sources", "Backup: where each number comes from", "Every number in this deck is read by a script from these result files in our repository.")
+table(s, 0.7, 2.2, [3.6, 8.4], [("Result", "Source"), ("Sealed holdout", "Week 10: holdout A (RAG v1) and B (RAG v2)"), ("XBRL, messy, abstention", "Week 10: sets B, C2, D, E"),
+                                ("RAG and GraphRAG", "Week 10: re-run of 12/02, 20-filing store"), ("Full system", "Week 11: 197 questions, three runs, 12/07"),
+                                ("Repository", "github.com/thomassong0604-oss/kpmg-eval")], row_h=0.66)
 
 prs.save(HERE / "KPMG_Eval_Final_Presentation.pptx")
-words = [sum(len(sh.text_frame.text.split()) for sh in sl.shapes if sh.has_text_frame) for sl in prs.slides]
-print("words per slide:", words, "| notes words:", sum(len(sl.notes_slide.notes_text_frame.text.split()) for sl in prs.slides))
+main = list(prs.slides)[:10]
+print("words per slide:", [sum(len(sh.text_frame.text.split()) for sh in sl.shapes if sh.has_text_frame) for sl in prs.slides])
+print("script words (10 main slides):", sum(len(sl.notes_slide.notes_text_frame.text.split()) for sl in main))
+small = [(i + 1, r.text) for i, sl in enumerate(prs.slides) for sh in sl.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs for r in p.runs if r.font.size and r.font.size < Pt(16)]
+assert not small, small
