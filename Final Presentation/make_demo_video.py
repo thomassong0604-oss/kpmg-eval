@@ -58,8 +58,8 @@ for i, (title, caption, lines) in enumerate(scenes):
     hold(frame(title, lines, 0, None), 0.5)
     for n in range(1, len(lines) + 1):
         if lines[n - 1][0]:
-            hold(frame(title, lines, n, None), 1.5 if i == 0 and n > 2 else 0.9)
-    hold(frame(title, lines, len(lines), caption), 4.0)
+            hold(frame(title, lines, n, None), 2.0)   # slow enough to talk over
+    hold(frame(title, lines, len(lines), caption), 6.0)
     ff.stdin.close()
     assert ff.wait() == 0
     tmp.rename(final)
