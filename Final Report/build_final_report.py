@@ -293,7 +293,12 @@ T("Table 2. The six test sets.", [
 ], [1.45, 0.8, 2.25, 2.0])
 d.add_heading("2.5 Running other teams' systems", 2)
 P("Our workspace could not reach GraphRAG's graph, the Agents' API or the Data team's database. Instead of waiting for access, we packaged each evaluation as a one-command kit that the owning team ran, returning the output files to us privately. "
-  "We pinned every commit and file hash, and re-ran what we could on shared stores to confirm the numbers (for example, 155 of 155 questions matched on GraphRAG's 20-filing store). Because the Data team keeps exports off GitHub and our repository is public, other teams' raw outputs stay in private folders and only scores are published. Inside the team, each of the eight members owned one metric or interface (Appendix A), and each of the other teams had one named liaison, so that a question about a result always had one person to go to.")
+  "We pinned every commit and file hash, and re-ran what we could on shared stores to confirm the numbers (for example, 155 of 155 questions matched on GraphRAG's 20-filing store). Because the Data team keeps exports off GitHub and our repository is public, other teams' raw outputs stay in private folders and only scores are published. ")
+d.add_heading("2.6 How the team was organised", 2)
+P("Each of the eight members owned one metric or interface from Week 3 to the end, and each of the other teams had one named liaison on ours, so a question about a result always had one person to go to. "
+  "The two leads divided the work, set weekly priorities and brought the results together: Thomas Song owned the gold set and the links to the Data team and KPMG, and Binyu Wang owned reasoning-step scoring, the link to the Agents team, and most of the slides and scripts. "
+  "Round 1 and round 2 were led by Shenyi Feng (numeric accuracy), with Shuhan Bian on RAG retrieval, Ruofei Duan on GraphRAG, Bo Yuan on latency, cost and consistency, Yupin Wang on refusals and Fei Huang on citations and evidence anchors. "
+  "Each member also carried out an individual analysis on the team's results; several are cited in Section 3, and Appendix A lists each person's contributions.")
 
 # ---------------- 3 ----------------
 d.add_heading("3. Results and Evidence of Accomplishments", 1)
@@ -307,15 +312,16 @@ T("Table 3. Final scorecard against the criteria proposed in the Benchmark & Exp
     ("Narrative: reported once the judge agrees with humans (κ at least 0.6)", f"κ = {jg['kappa']:.2f}; {kn(g.h_nar)} complete", "Not applicable", "Not scored", "Met"),
 ], [1.75, 1.3, 1.05, 1.4, 1.0], size=8.5)
 d.add_heading("3.1 RAG: accurate on unseen questions, with known weak spots", 2)
-P(f"In round 1 (11/11) RAG gave the project its first answer-level result: 89 of 94 numbers right on Gold Set v2.2 and 12 of 12 unanswerable questions declined (Check-In 4). The sealed sets then tested whether that would hold on questions RAG had never seen (Figure 2). "
+P(f"In round 1 (11/11) RAG gave the project its first answer-level result: 89 of 94 numbers right on Gold Set v2.2 and 12 of 12 unanswerable questions declined (Check-In 4). Yupin Wang's review of the 16 answerable questions RAG declined in that round found that 10 needed a source no team had loaded (7 Exhibit 21, 3 a held NetApp filing), 3 required ranking several companies, 1 was a retrieval miss and 2 stated the right number but were flagged as unanswered, which is why we report misses by cause and list out-of-corpus questions apart. The sealed sets then tested whether that would hold on questions RAG had never seen (Figure 2). "
   f"It did: {kn(g.h_num)} numeric answers were right on the sealed holdout. The set is small, so the 95% interval is wide ({wilson(g.h_num)}) [6]. On the 645-filing index RAG scored {kn(xbg['numeric_accuracy_strict'])}, "
   f"and the same {scale['frozen']['n']} questions scored {scale['frozen']['k']} on a 20-filing index and {scale['full']['k']} on 645, so a corpus about thirty times larger did not reduce accuracy. "
   f"Accuracy fell to {kn(xcg['numeric_accuracy_strict'])} on one hundred companies outside the gold set, mostly quarterly filings, and to {kn(g.d_none)} on messy wording.")
 F("fig2_rag_sets.png", "Figure 2. RAG numeric accuracy across four test sets. Black lines are 95% Wilson intervals.", 5.2)
 P(f"Three behaviours stayed strong on every set. Narrative answers stated every required point on {kn(g.h_nar)} sealed questions (17 of 18 with RAG's final version). Every question with no answer was declined: {kn(g.all_dec)} across the holdout and abstention sets. "
-  f"And on the large index every answer cited the filing the gold answer uses ({kn(g.cite)}). The run cost about ${lat['cost_usd_per_question']:.3f} per question with a median response time of {lat['total_ms']['median'] / 1000:.1f} seconds (RAG's own logs, holdout A).")
+  f"And on the large index every answer cited the filing the gold answer uses ({kn(g.cite)}). The run cost about ${lat['cost_usd_per_question']:.3f} per question with a median response time of {lat['total_ms']['median'] / 1000:.1f} seconds (RAG's own logs, holdout A); across the holdout runs the 95th-percentile response time was between 5.6 and 6.5 seconds (Bo Yuan's latency and cost analysis).")
 P(f"The cause labels explain the misses. Of {miss_b} misses on the 645-filing set, {xbg['labels']['false_refusal']} were refusals of answerable questions and {xbg['labels']['wrong_sign']} were sign errors, mostly cash payments reported as negative; only {xbg['labels']['wrong_value']} gave a wrong value. "
   f"For an analyst this is the safer way to fail. On messy wording, giving RAG the correct filing raised the score from {g.d_none['k']} to {d_gold['k']} of {d_gold['n']}, so most of that loss comes from choosing the wrong filing, not from misreading it. "
+  "Shuhan Bian's paired analysis of RAG's own rerun points the same way but shows how thin the evidence is: counting a question as passed only if all three rewrites were answered correctly, a filing filter raised the count from 49 to 55 of 78, with seven questions improving and one getting worse (exact McNemar p = 0.07), so we treat the filter as a sensible default and not a proven gain. "
   f"The drop on other companies is not explained by filing type alone: on the 645-filing set 10-Qs and 10-Ks scored alike ({kn(xbg['by_form']['10-Q'])} and {kn(xbg['by_form']['10-K'])}). "
   f"Of the {c2['numeric_accuracy_strict']['n'] - c2['numeric_accuracy_strict']['k']} misses on those companies, {c2['labels']['false_refusal']} were refusals and {c2['labels']['wrong_value']} were wrong values, and RAG's own trace splits them evenly between retrieval ({c2['misses_by_rags_error_source']['retrieval']}) and reading ({c2['misses_by_rags_error_source']['reading']}). "
   "Our reading is that the system was tuned on ten companies' reporting styles and is less sure of itself on the rest, which is a reason to widen the gold set (Section 5).")
@@ -326,7 +332,8 @@ P(f"We compared the two retrieval systems on the same questions with each team's
   f"It also follows company: on Microsoft RAG leads {co['Microsoft'][R]['k']} to {co['Microsoft'][GR]['k']} of {co['Microsoft'][R]['n']}, and on the other nine companies GraphRAG leads {co['other'][GR]['k']} to {co['other'][R]['k']} of {co['other'][R]['n']}.")
 F("fig3_rag_graphrag.png", "Figure 3. (a) Questions for which each system returns the needed evidence in its top 10, by question type. (b) Number questions found as more results are allowed. GraphRAG = structured search; the graph search was not re-run.", 6.4)
 P(f"GraphRAG is the more precise of the two. Allowed a single result, it returns the right fact for {cut['1'][GR]['k']} of {cut['1'][GR]['n']} number questions against {cut['1'][R]['k']} for RAG; from five results on, RAG leads (Figure 3b). "
-  "Neither system replaces the other, which is the empirical case for the Agents team's design of routing between them.")
+  "Rank and coverage are different things, as Ruofei Duan's analysis of GraphRAG's November ranking update showed: the right figure at rank one rose from 26 to 60 of 93 questions while complete coverage in the top ten stayed at 63, and in nine questions the first result held one required number while another input was still missing (five of them calculations). "
+  "A calculation needs every input, so we report both measures. Neither system replaces the other, which is the empirical case for the Agents team's design of routing between them.")
 d.add_heading("3.3 The full system: safe by design, with few written answers so far", 2)
 P(f"The Agents team ran our 197-question kit on its baseline and its frozen final candidate (12/7). The candidate's safety behaviour is its clearest achievement. In full mode it declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode, so the answer validator is doing real work. "
   f"When the model wrote an answer and the validator accepted it, {llm['correct_on_what_was_asked']} of {llm['answered']} were correct. Retrieval inside the agent also works: the gold filing was among the returned evidence for {kn(fil)} answerable questions and the needed evidence for {kn(ev)}. "
@@ -418,16 +425,22 @@ for ref in [
     "[7] U.S. Securities and Exchange Commission. EDGAR application programming interfaces (XBRL company facts and frames). https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
     "[8] Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
     "[9] Evaluation & Testing team (2026). kpmg-eval repository: benchmarks, graders, run kits and result files. https://github.com/thomassong0604-oss/kpmg-eval",
-    "[10] Evaluation & Testing team (2026). Midpoint Memo (October 26); Weekly Check-Ins 1–4 (October 17 to November 15); Benchmark & Experimental Protocol. Course submissions.",
+    "[10] Evaluation & Testing team (2026). Midpoint Memo (October 26); Weekly Check-Ins 1–4 (October 17 to November 15); Benchmark & Experimental Protocol (November 16); members' individual exploratory analyses and final reflections. Course submissions.",
     "[11] Agents team (2026). KPMG_Practicum repository, README section “Calculator safety gate”. https://github.com/violetttttt1/KPMG_Practicum",
     "[12] RAG team (2026). KPMG_RAG repository. GraphRAG team (2026). KPMG-GraphRAG repository. Project repositories.",
 ]:
     P(ref, size=10, after=3)
 
 d.add_heading("Appendix A. Team roles", 1)
-T("", [("Member", "Responsibility"), ("Chuan-Yeu (Thomas) Song (lead)", "Gold set; Data and KPMG liaison; presenter"), ("Binyu Wang (lead)", "Reasoning steps; Agents liaison; slides and scripts"),
-       ("Shenyi Feng", "Numeric accuracy"), ("Fei Huang", "Citation support; narrative labels"), ("Shuhan Bian", "Retrieval metrics; RAG liaison"), ("Yupin Wang", "Refusal and abstention"),
-       ("Ruofei Duan", "GraphRAG metrics; GraphRAG liaison"), ("Bo Yuan", "Latency, cost and consistency")], [2.6, 3.9])
+T("", [("Member", "Role", "Main contributions"),
+       ("Chuan-Yeu (Thomas) Song, co-lead", "Gold set; Data and KPMG liaison; presenter", "Built and versioned the gold set and the sealed and generated test sets; repository and build scripts; scored the Agents' final candidate; presented to KPMG"),
+       ("Binyu Wang, co-lead", "Reasoning steps; Agents liaison; slides and scripts", "Proposed reasoning-step accuracy, which checks the inputs and arithmetic of a calculation separately; agreed the structured answer format and trace logs with the Agents team; wrote and revised most decks and scripts"),
+       ("Shenyi Feng", "Numeric accuracy", "Numeric grading criteria and error classes; led the round 1 and round 2 evaluations, including the first answer-level result (89 of 94)"),
+       ("Fei Huang", "Citation support", "Reviewed evidence anchors (33 over-broad and 2 non-matching in RAG's draft); citation and faithfulness checks; hand labels for narrative answers"),
+       ("Shuhan Bian", "Retrieval metrics; RAG liaison", "Recall and rank metrics; reviewed RAG's interface and proposed trace IDs and versioned passages; paired analysis of the messy-wording rerun"),
+       ("Yupin Wang", "Refusal and abstention", "Balanced refusal accuracy; unanswerable questions in the gold set; cause analysis of the 16 declined questions; abstention cases for the Agents test plan"),
+       ("Ruofei Duan", "GraphRAG metrics; GraphRAG liaison", "GraphRAG criteria, hop counts and relationship questions; round 1 on both GraphRAG arms; rank-versus-coverage analysis of the ranking update"),
+       ("Bo Yuan", "Latency, cost and consistency", "Latency and cost per question; judge agreement statistics (agreement, Cohen's κ, McNemar's test); trace-log format with the Agents team")], [1.6, 1.6, 3.3], size=9)
 d.add_heading("Appendix B. Where each result comes from", 1)
 T("", [("Result", "File in the repository"), ("Sealed holdout A and B", "Week 10/results/holdout_A_final_v1.json, holdout_B_final_v2.json"), ("XBRL sets and scale test", "Week 10/results/xbrl_B_final_v1.json, xbrl_C2_final_v1.json, xbrl_A_vs_B.json"),
        ("Messy wording and abstention", "Week 10/results/suites_DE_1117.json"), ("Judge against hand labels", "Week 10/results/judge_vs_hand_labels.json"), ("RAG and GraphRAG comparison", "Week 10/results/rag_vs_graphrag_rerun.json"),
