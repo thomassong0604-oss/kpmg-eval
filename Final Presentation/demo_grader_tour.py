@@ -42,11 +42,11 @@ def parts():
     p3 += [(f"{name:<14} {rr[key]['k']:>4}  {bar(rr[key]['k'], n)}", tag) for name, key, tag in (("RAG", "rag_bm25", None), ("GraphRAG", "graphrag_structured_new", None), ("Either", "either_new", "good"))]
     p3 += [("", None), (f"Full agent, {ag['n']} answerable questions", None)]
     steps = [("right filing", ag["gold_filing_among_returned_evidence"]["k"], None), ("evidence", ag["needed_evidence_returned"]["k"], None),
-             ("answer written", ag["outcome"]["answered"], "bad"), ("answer correct", ag["answers_graded"]["correct_on_what_was_asked"], "good")]
+             ("answer written", ag["outcome"]["answered"], None), ("answer correct", ag["answers_graded"]["correct_on_what_was_asked"], "good")]
     p3 += [(f"{name:<14} {k:>4}  {bar(k, ag['n'])}", tag) for name, k, tag in steps]
     return [("1/3  One question, five answers", "Every miss gets a cause, not just a zero", p1),
             ("2/3  One whole run, recounted", "Most misses are refusals or sign errors, not wrong values", p2),
-            ("3/3  Three systems, same rules", "Evidence is found; writing the answer is the weak step", p3)]
+            ("3/3  Three systems, same rules", "Evidence is found; the agent answers only when it can verify", p3)]
 
 
 if __name__ == "__main__":

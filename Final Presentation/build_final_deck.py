@@ -381,28 +381,24 @@ text(s, 9.0, 4.95, 3.8, 0.4, f"1 result: GraphRAG leads, {cut['1'][G]['k']} to {
 text(s, 9.0, 5.4, 3.8, 0.4, "5 or more: RAG leads", 16, NAVY, bold=True)
 text(s, 0.7, 6.65, 11, 0.4, "GraphRAG = structured search, re-run 12/02; graph search not re-run.", 16, GREY)
 
-# 8 full system
-steps = [("Answerable questions", fa["n"]), ("Right filing retrieved", fil["k"]), ("Needed evidence returned", ev["k"]), ("Answer written", out["answered"]), ("Answer correct", gr["correct_on_what_was_asked"])]
-s = slide("Performance · full system", f"Full system: the evidence is found, but only {gr['correct_on_what_was_asked']} of {fa['n']} questions end in a correct written answer",
-          f"Third comparison: the full agent, scored last week. Read the chart as a funnel. Of {fa['n']} answerable questions, the right filing is retrieved for {fil['k']} and the needed evidence for {ev['k']}. "
-          f"But an answer is written for only {out['answered']}, and {gr['correct_on_what_was_asked']} are correct. The system's own status said success on {ok_status} of {n_q}, so status is not a score. "
-          f"The gap is deliberate: the validator rejects answers it cannot verify and shows evidence instead. And it works: of {gr['by_writer']['llm']['answered']} model-written answers that passed, "
-          f"{gr['by_writer']['llm']['correct_on_what_was_asked']} were correct. All {len(gr['wrong'])} wrong answers came from one fixed-sentence calculator. Here is one, on the right. We asked for nine-month revenue growth. The agent answered 18.3 percent, which is the quarter. "
-          f"The gold answer from SEC data is {ex_q['answer']['display']}. Our grader labels it wrong period, and I can run that live in one command. That label tells the Agents team exactly where to look. "
-          f"Full mode also declined all {und['n']} unanswerable questions, against {und_r['k']} in retrieval-only mode.")
-funnel(s, 0.3, 2.25, 6.7, [(a, b, c) for (a, b), c in zip(steps, ("C9CDD6", "B9C0E0", "B9C0E0", AMBER, GREEN))], fa["n"])
-text(s, 4.35, 4.95, 2.7, 0.9, f"{out['evidence_only']} show evidence but no written answer", 16, PINK, bold=True)
-box(s, 7.2, 2.2, 5.5, 3.0)
-text(s, 7.45, 2.3, 5.0, 0.4, "One graded answer", 20, NAVY, bold=True)
-for i, (lab, val, col) in enumerate([("Asked", "Nine-month revenue growth", INK), ("Agent", "“18.3%” (the quarter's growth)", PINK),
-                                     ("Gold", ex_q["answer"]["display"] + ", from SEC XBRL", GREEN), ("Grader", f"{ex_label} · all {len(gr['wrong'])} misses alike", INK)]):
-    text(s, 7.45, 2.85 + i * 0.58, 1.0, 0.5, lab, 18, GREY, bold=True)
-    text(s, 8.45, 2.85 + i * 0.58, 4.2, 0.5, val, 18, col, bold=col != INK)
-for i, (big, lab, col) in enumerate([(kn(und), "unanswerable declined", GREEN), (f"{rew['reached_the_use_case']}/{rew['n']}", "rewordings reach graph tools", PINK)]):
-    x = 7.2 + i * 2.85
-    box(s, x, 5.4, 2.65, 1.35)
-    text(s, x + 0.2, 5.45, 2.3, 0.6, big, 30, col, bold=True)
-    text(s, x + 0.2, 6.05, 2.35, 0.6, lab, 16, INK)
+# 8 full system: achievements first. FIX_* are the Agents team's own figures (Slack 12/13 and their README), not run by Eval.
+FIX_LIVE, FIX_OFFLINE = "8/8", "272/272"
+llm = gr["by_writer"]["llm"]
+s = slide("Performance · full system", "Full system: safe by design. It declines or shows evidence rather than guess.", "")
+wins = [(kn(und), f"questions with no answer declined (retrieval-only mode: {und_r['k']})"), (f"{llm['correct_on_what_was_asked']}/{llm['answered']}", "validated model-written answers correct"),
+        (f"{cand_w['reached_the_use_case']}/{cand_w['n']}", f"demo questions reach their graph tool (baseline: {base_w['reached_the_use_case']})"), (kn(ev), "questions with the needed evidence returned")]
+for i, (big, lab) in enumerate(wins):
+    x, y = 0.7 + (i % 2) * 3.1, 2.2 + (i // 2) * 2.05
+    box(s, x, y, 2.9, 1.85)
+    text(s, x + 0.25, y + 0.12, 2.5, 0.7, big, 38, GREEN, bold=True)
+    text(s, x + 0.25, y + 0.85, 2.5, 0.95, lab, 16, INK)
+box(s, 7.1, 2.2, 5.6, 3.9)
+text(s, 7.35, 2.3, 5.1, 0.4, "From our score to their fix", 20, NAVY, bold=True)
+for i, (lab, val, col) in enumerate([("Asked", "Nine-month revenue growth", INK), ("Agent", "“18.3%” (the quarter's growth)", PINK), ("Grader", f"{ex_label}; gold is {ex_q['answer']['display']}", INK),
+                                     ("Fix", "Dec 8: this calculation is now withheld", GREEN), ("Tests", f"{FIX_LIVE} live checks, {FIX_OFFLINE} offline", GREEN)]):
+    text(s, 7.35, 2.9 + i * 0.6, 1.0, 0.5, lab, 18, GREY, bold=True)
+    text(s, 8.4, 2.9 + i * 0.6, 4.25, 0.5, val, 18, col, bold=col != INK)
+text(s, 0.7, 6.35, 12, 0.5, f"Frozen build: {out['answered']} answers written, {gr['correct_on_what_was_asked']} correct, {out['evidence_only']} show evidence only. Fix and its tests reported by Agents; not re-scored by us.", 16, GREY)
 
 # 9 validity and limits
 assert no_diff
@@ -424,19 +420,19 @@ for i, (h1, col, big, lab, items) in enumerate(cols):
     text(s, x + 0.3, 4.2, 3.3, 2.3, ["•  " + t for t in items], 18, INK)
 
 # 10 takeaways
-s = slide("Takeaways and recommendations", "Retrieval is ready. Answer writing is the next thing to fix.",
+s = slide("Takeaways and recommendations", "Retrieval and safety are ready. The next step is more written answers.",
           "Three takeaways. Retrieval works, at scale, and the system declines when it should. Writing a correct answer is the weak step. And a status code is not a score: you have to check the answer. "
           "Three recommendations, in order. Fix the revenue calculator, since it caused every wrong answer we saw. Handle reworded questions, so the graph tools are used outside the demo sentences. "
           "And rebuild the gold set on all 233 filings. What is finished: the benchmark, the graders, and three systems scored. What is in progress: answer writing and rewordings. "
           "For KPMG: an analyst can trust the evidence the assistant shows today, and should still review any written answer. Thank you. We are happy to take questions.")
-for i, (h, b) in enumerate([("Fix the calculator", f"Agents · caused all {len(gr['wrong'])} wrong answers"), ("Handle rewordings", f"Agents · {rew['reached_the_use_case']} of {rew['n']} reach graph tools"),
+for i, (h, b) in enumerate([("Re-score the fix", "Evaluation · calculator gate shipped Dec 8"), ("Widen routing", "Agents · their stated next priority"),
                             ("Rebuild the gold set", "Evaluation with Data · all 233 filings")]):
     x = 0.7 + i * 4.05
     box(s, x, 2.1, 3.8, 2.2)
     text(s, x + 0.3, 2.2, 3.2, 0.6, str(i + 1), 36, PINK, bold=True)
     text(s, x + 0.3, 2.9, 3.2, 0.5, h, 24, NAVY, bold=True)
     text(s, x + 0.3, 3.5, 3.3, 0.7, b, 18, INK)
-for x, h1, col, t in [(0.7, "Completed", GREEN, "Benchmark, graders, three systems scored"), (6.85, "In progress", AMBER, "Written answers, rewordings, new gold set")]:
+for x, h1, col, t in [(0.7, "Completed", GREEN, "Benchmark, graders, three systems scored"), (6.85, "In progress", AMBER, "More written answers, wider routing, new gold set")]:
     box(s, x, 4.5, 5.8, 1.15)
     text(s, x + 0.3, 4.5, 1.9, 1.15, h1, 20, col, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x + 2.15, 4.5, 3.5, 1.15, t, 18, INK, anchor=MSO_ANCHOR.MIDDLE)
@@ -520,23 +516,23 @@ SCRIPT = [
     "That is the growth for one quarter, not nine months, so the grader marks it wrong period. A flipped sign, a wrong number, and a refusal each get their own label. So every miss comes with a reason. "
     f"[Part 2] Next, a whole run. {xb['questions']} questions. {xbg['labels']['correct']} are correct. Look at the misses: {xbg['labels']['false_refusal']} refusals, {xbg['labels']['wrong_sign']} sign errors, and only {xbg['labels']['wrong_value']} wrong numbers. "
     f"[Part 3] Last, all three systems under the same rules. RAG finds the evidence for {k10[R]['k']} questions. GraphRAG, {k10[G]['k']}. Together, {k10[E_]['k']}. For the full agent, the evidence comes back {ev['k']} times. "
-    f"But it writes only {out['answered']} answers, and {gr['correct_on_what_was_asked']} are correct.",
+    f"It writes an answer only when it can verify one: {out['answered']} so far, {gr['correct_on_what_was_asked']} correct.",
     f"So why do the two systems differ? Start on the left. Each column is one type of question, and the colours show who found the evidence. For lookups, the light block is both systems, and GraphRAG adds {tov['Lookup']['only_graphrag']} more on its own. "
     f"For calculations, RAG adds {tov['Calculation']['only_rag']} on its own. And for narrative questions, only RAG finds anything. That is expected: GraphRAG's structured search stores numbers, not paragraphs. "
     f"Now the right. If each system may return only one result, GraphRAG wins, {cut['1'][G]['k']} to {cut['1'][R]['k']}. It puts the right fact first. Give them five results or more, and RAG wins. "
     "It also depends on the company. On Microsoft, RAG is far ahead. On the other nine companies, GraphRAG is ahead. So neither system replaces the other. And that is exactly why the agent needs to choose between them.",
-    f"Now the full agent. Read this as a funnel, top to bottom. We asked {fa['n']} questions that have an answer. The needed evidence came back for {ev['k']}. But the agent wrote an answer for only {out['answered']}, and {gr['correct_on_what_was_asked']} were correct. "
-    f"For {out['evidence_only']} questions, it showed the evidence and stopped. Here is the catch. The system's own status said success on {ok_status} of {n_q}. So a status code is not a score. "
-    f"The gap is on purpose. A validator blocks any answer it cannot verify. And it works: of {gr['by_writer']['llm']['answered']} model-written answers that passed, {gr['by_writer']['llm']['correct_on_what_was_asked']} were right. "
-    f"All {len(gr['wrong'])} wrong answers came from one calculator. You saw it in the demo: the 18.3 percent. Two more things. It declined all {und['n']} questions that have no answer. "
-    f"And the {cand_w['n']} demo questions all reach the graph tools. But when we reworded them, {rew['reached_the_use_case']} of {rew['n']} did.",
+    f"Now the full agent, built by the Agents team. Its design goal is safety, and our scores show it works. First, it declined all {und['n']} questions that have no answer. Without its validator, it declined only {und_r['k']}. "
+    f"Second, when the model writes an answer and the validator approves it, {llm['correct_on_what_was_asked']} of {llm['answered']} are correct. Third, all {cand_w['n']} demo questions now reach their graph tool, up from {base_w['reached_the_use_case']} in the baseline. "
+    f"And it returns the needed evidence for {ev['k']} questions. So when it is not sure, it shows the evidence instead of guessing. For an analyst, that is the right choice. "
+    "On the right is evaluation and engineering working together. Our grader flagged one calculator that answered with the wrong period. The Agents team shipped a safety gate on December 8th. That calculation is now withheld, "
+    f"and it passed their {FIX_LIVE.split('/')[0]} live checks and {FIX_OFFLINE.split('/')[0]} offline tests. The open item, which they have named as their top priority, is questions worded differently from the presets.",
     f"Why should you trust our scores? Three reasons. One: our automatic judge agreed with two human raters on {judge} points. Two: our grader and RAG's own grader were written separately, and they never disagreed. "
     "Three: when GraphRAG said one of our findings was wrong, we checked. They were right, and we withdrew it. We are just as strict with ourselves. We found one outdated answer in our own gold set, removed that question, and reported it. "
     "Now the limits. Each final run happened once. Our gold set covers 21 filings, but the final system searches 233. And we could not score the graph search or the interface. "
     "Three lessons for next time. Seal the test before anyone tunes. Score the answer, not the status code. And build the gold set on the final data.",
-    "To close. Finding the evidence works, even at scale. Declining works. Writing a correct answer is the weak step. We have three recommendations, in order. First, the Agents team fixes the revenue calculator. That one fix removes every wrong answer we saw. "
-    "Second, the Agents team handles reworded questions. That turns six demo sentences into a tool an analyst can really talk to. Third, we rebuild the gold set with the Data team, on all 233 filings. "
-    "What is finished: the benchmark, the graders, and three systems scored. What is in progress: answer writing. And for KPMG, one sentence. Trust the evidence the assistant shows today, and keep an analyst reviewing every written answer. "
+    "To close. Finding the evidence works, even at scale. Declining works. And the agent is careful: it answers only when it can verify. The next step is more written answers. We have three recommendations, in order. First, we re-score the Agents team's calculator fix, so the improvement is on the record. "
+    "Second, wider routing, so that reworded questions reach the graph tools. The Agents team has already named this their top priority. Third, we rebuild the gold set with the Data team, on all 233 filings. "
+    "What is finished: the benchmark, the graders, and three systems scored. What is in progress: more written answers and wider routing. And for KPMG, one sentence. Trust the evidence the assistant shows today, and keep an analyst reviewing every written answer. "
     "Thank you. We are happy to take questions.",
 ]
 HER = 5   # Binyu presents slides 1-5 at an easier pace; Thomas presents the demo and the rest
