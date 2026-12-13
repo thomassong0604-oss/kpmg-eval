@@ -248,7 +248,7 @@ P(f"The deliverables were (1) a gold set, which ended at {g.n_q} questions on {g
   "(3) a harness and one-command run kits that any team can run on its own system; and (4) a diagnosis sent to each team after every round. Figure 1 shows where each measurement sits in the project's pipeline.")
 F("fig1_pipeline.png", "Figure 1. The assistant's pipeline (top) and what the Evaluation workstream scores at each stage (bottom).", 6.2)
 P(f"Our work connects to the broader project as a feedback loop. Over the semester we built {g.n_q + g.n_extra} test questions, scored {g.n_scored:,} system responses across {len(g.builds)} builds of three systems, and reported to the teams in weekly rounds. "
-  "Section 3.4 lists the changes other teams shipped in response.")
+  "Section 3.4 lists the changes other teams shipped in response, and Appendix D shows the repository and a grader run.")
 
 # ---------------- 2 ----------------
 d.add_heading("2. Approach and Implementation", 1)
@@ -312,7 +312,8 @@ T("Table 3. Final scorecard against the criteria proposed in the Benchmark & Exp
     ("Narrative: reported once the judge agrees with humans (κ at least 0.6)", f"κ = {jg['kappa']:.2f}; {kn(g.h_nar)} complete", "Not applicable", "Not scored", "Met"),
 ], [1.75, 1.3, 1.05, 1.4, 1.0], size=8.5)
 d.add_heading("3.1 RAG: accurate on unseen questions, with known weak spots", 2)
-P(f"In round 1 (11/11) RAG gave the project its first answer-level result: 89 of 94 numbers right on Gold Set v2.2 and 12 of 12 unanswerable questions declined (Check-In 4). Yupin Wang's review of the 16 answerable questions RAG declined in that round found that 10 needed a source no team had loaded (7 Exhibit 21, 3 a held NetApp filing), 3 required ranking several companies, 1 was a retrieval miss and 2 stated the right number but were flagged as unanswered, which is why we report misses by cause and list out-of-corpus questions apart. The sealed sets then tested whether that would hold on questions RAG had never seen (Figure 2). "
+P(f"In round 1 (11/11) RAG gave the project its first answer-level result: 89 of 94 numbers right on Gold Set v2.2 and 12 of 12 unanswerable questions declined (Check-In 4). Yupin Wang's review of the 16 answerable questions RAG declined in that round found that 10 needed a source no team had loaded (7 Exhibit 21, 3 a held NetApp filing), 3 required ranking several companies, 1 was a retrieval miss and 2 stated the right number but were flagged as unanswered, which is why we report misses by cause and list out-of-corpus questions apart.")
+P(f"The sealed sets then tested whether that would hold on questions RAG had never seen (Figure 2). "
   f"It did: {kn(g.h_num)} numeric answers were right on the sealed holdout. The set is small, so the 95% interval is wide ({wilson(g.h_num)}) [6]. On the 645-filing index RAG scored {kn(xbg['numeric_accuracy_strict'])}, "
   f"and the same {scale['frozen']['n']} questions scored {scale['frozen']['k']} on a 20-filing index and {scale['full']['k']} on 645, so a corpus about thirty times larger did not reduce accuracy. "
   f"Accuracy fell to {kn(xcg['numeric_accuracy_strict'])} on one hundred companies outside the gold set, mostly quarterly filings, and to {kn(g.d_none)} on messy wording.")
@@ -320,9 +321,10 @@ F("fig2_rag_sets.png", "Figure 2. RAG numeric accuracy across four test sets. Bl
 P(f"Three behaviours stayed strong on every set. Narrative answers stated every required point on {kn(g.h_nar)} sealed questions (17 of 18 with RAG's final version). Every question with no answer was declined: {kn(g.all_dec)} across the holdout and abstention sets. "
   f"And on the large index every answer cited the filing the gold answer uses ({kn(g.cite)}). The run cost about ${lat['cost_usd_per_question']:.3f} per question with a median response time of {lat['total_ms']['median'] / 1000:.1f} seconds (RAG's own logs, holdout A); across the holdout runs the 95th-percentile response time was between 5.6 and 6.5 seconds (Bo Yuan's latency and cost analysis).")
 P(f"The cause labels explain the misses. Of {miss_b} misses on the 645-filing set, {xbg['labels']['false_refusal']} were refusals of answerable questions and {xbg['labels']['wrong_sign']} were sign errors, mostly cash payments reported as negative; only {xbg['labels']['wrong_value']} gave a wrong value. "
-  f"For an analyst this is the safer way to fail. On messy wording, giving RAG the correct filing raised the score from {g.d_none['k']} to {d_gold['k']} of {d_gold['n']}, so most of that loss comes from choosing the wrong filing, not from misreading it. "
-  "Shuhan Bian's paired analysis of RAG's own rerun points the same way but shows how thin the evidence is: counting a question as passed only if all three rewrites were answered correctly, a filing filter raised the count from 49 to 55 of 78, with seven questions improving and one getting worse (exact McNemar p = 0.07), so we treat the filter as a sensible default and not a proven gain. "
-  f"The drop on other companies is not explained by filing type alone: on the 645-filing set 10-Qs and 10-Ks scored alike ({kn(xbg['by_form']['10-Q'])} and {kn(xbg['by_form']['10-K'])}). "
+  f"For an analyst this is the safer way to fail.")
+P(f"On messy wording, giving RAG the correct filing raised the score from {g.d_none['k']} to {d_gold['k']} of {d_gold['n']}, so most of that loss comes from choosing the wrong filing, not from misreading it. "
+  "Shuhan Bian's paired analysis of RAG's own rerun points the same way but shows how thin the evidence is: counting a question as passed only if all three rewrites were answered correctly, a filing filter raised the count from 49 to 55 of 78, with seven questions improving and one getting worse (exact McNemar p = 0.07), so we treat the filter as a sensible default and not a proven gain.")
+P(f"The drop on other companies is not explained by filing type alone: on the 645-filing set 10-Qs and 10-Ks scored alike ({kn(xbg['by_form']['10-Q'])} and {kn(xbg['by_form']['10-K'])}). "
   f"Of the {c2['numeric_accuracy_strict']['n'] - c2['numeric_accuracy_strict']['k']} misses on those companies, {c2['labels']['false_refusal']} were refusals and {c2['labels']['wrong_value']} were wrong values, and RAG's own trace splits them evenly between retrieval ({c2['misses_by_rags_error_source']['retrieval']}) and reading ({c2['misses_by_rags_error_source']['reading']}). "
   "Our reading is that the system was tuned on ten companies' reporting styles and is less sure of itself on the rest, which is a reason to widen the gold set (Section 5).")
 d.add_heading("3.2 RAG and GraphRAG are complementary", 2)
@@ -416,11 +418,11 @@ P("The most important takeaway for the client is practical. An analyst can trust
 d.add_page_break()
 d.add_heading("References", 1)
 for ref in [
-    "[1] Chen, Z., et al. (2021). FinQA: A Dataset of Numerical Reasoning over Financial Data. EMNLP 2021.",
-    "[2] Zhu, F., et al. (2021). TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance. ACL 2021.",
-    "[3] Islam, P., et al. (2023). FinanceBench: A New Benchmark for Financial Question Answering. arXiv:2311.11944.",
-    "[4] Es, S., James, J., Espinosa-Anke, L., and Schockaert, S. (2023). Ragas: Automated Evaluation of Retrieval Augmented Generation. arXiv:2309.15217.",
-    "[5] Gao, T., Yen, H., Yu, J., and Chen, D. (2023). Enabling Large Language Models to Generate Text with Citations (ALCE). EMNLP 2023.",
+    "[1] Chen, Z., Chen, W., Smiley, C., Shah, S., Borova, I., Langdon, D., Moussa, R., Beane, M., Huang, T.-H., Routledge, B., and Wang, W. Y. (2021). FinQA: A Dataset of Numerical Reasoning over Financial Data. Proceedings of EMNLP 2021, 3697–3711.",
+    "[2] Zhu, F., Lei, W., Huang, Y., Wang, C., Zhang, S., Lv, J., Feng, F., and Chua, T.-S. (2021). TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance. Proceedings of ACL-IJCNLP 2021, 3277–3287.",
+    "[3] Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N., and Vidgen, B. (2023). FinanceBench: A New Benchmark for Financial Question Answering. arXiv:2311.11944.",
+    "[4] Es, S., James, J., Espinosa-Anke, L., and Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. Proceedings of EACL 2024: System Demonstrations, 150–158.",
+    "[5] Gao, T., Yen, H., Yu, J., and Chen, D. (2023). Enabling Large Language Models to Generate Text with Citations. Proceedings of EMNLP 2023, 6465–6488.",
     "[6] Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209–212.",
     "[7] U.S. Securities and Exchange Commission. EDGAR application programming interfaces (XBRL company facts and frames). https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
     "[8] Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
@@ -449,6 +451,9 @@ T("", [("Result", "File in the repository"), ("Sealed holdout A and B", "Week 10
 d.add_heading("Appendix C. Cause labels assigned by the numeric grader", 1)
 P(", ".join(l for l in g.LABELS if l != "correct") + ". A miss receives exactly one label; “correct” is the twelfth outcome.", size=10)
 
+d.add_heading("Appendix D. Repository and grader output", 1)
+F("appendix_repo_folders.png", "Figure D1. The kpmg-eval repository: one folder per week of work.", 5.6)
+F("appendix_grader_run.png", "Figure D2. Output of the grader tour script on the 645-filing XBRL run: every miss carries a cause label (rendered from Final Presentation/demo_grader_tour.py).", 5.6)
 d.save(HERE / "KPMG_Eval_Final_Team_Report.docx")
 import re  # noqa: E402
 body = []
