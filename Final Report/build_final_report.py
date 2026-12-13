@@ -217,6 +217,13 @@ llm, jg, lat, scale = gr["by_writer"]["llm"], g.jg, g.lat, g.scale
 miss_b = xbg["numeric_accuracy_strict"]["n"] - xbg["numeric_accuracy_strict"]["k"]
 d_gold = g.d_runs["gold"]["numeric_accuracy"]
 partial = out["answered"] - gr["correct_on_what_was_asked"] - len(gr["wrong"])
+msft = sum(q["tickers"] == ["MSFT"] for q in g.gold if q["answerable"])
+ca, cb = g.ha["citations"], g.hb["citations"]
+chunks_exist = {"k": ca["cited_chunks_exist"]["k"] + cb["cited_chunks_exist"]["k"], "n": ca["cited_chunks_exist"]["n"] + cb["cited_chunks_exist"]["n"]}
+fig_in_chunk = ca["lookup_figure_in_a_cited_chunk"]
+c2 = g.xc["configs"]["gold"]
+import demo_grade_one  # noqa: E402
+demo = demo_grade_one.lines()
 
 # ---------------- title ----------------
 t = d.add_paragraph()
@@ -261,11 +268,18 @@ T("Table 1. How the benchmark and the test suite grew.", [
 d.add_heading("2.2 Choosing metrics and labelling causes", 2)
 P("Each member first proposed a metric adapted from published work on financial question answering (FinQA, TAT-QA, FinanceBench) and on RAG evaluation (Ragas, ALCE) [1–5]. By Week 5 we had 18 candidates, and KPMG asked for three to five. "
   "We scored all 18 on five criteria (does it measure an outcome, is it automatic, is it validated, does it have an owner, does it work for any architecture) and kept four headline metrics: numeric answer accuracy, evidence found, correct refusals and citation support. The rest became diagnostics. "
-  f"A score alone does not tell a team what to fix, so the numeric grader also assigns one of {len(g.LABELS) - 1} cause labels to every miss, such as wrong period, wrong sign, wrong scale or false refusal (Appendix C).")
+  f"A score alone does not tell a team what to fix, so the numeric grader also assigns one of {len(g.LABELS) - 1} cause labels to every miss, such as wrong period, wrong sign, wrong scale or false refusal (Appendix C). In our Benchmark & Experimental Protocol (November 16) we proposed a success criterion for each metric before the final runs [10]; Table 3 in Section 3 reports the final results against those criteria.")
 d.add_heading("2.3 Testing the tester", 2)
 P("A score is only as good as its grader. Our first pattern-based grader agreed with human labels on 2 of 10 answers. The rebuilt grader agreed on 28 of 31 held-out answers and graded structured answers correctly 99.5% of the time across 189 planted errors (Midpoint Memo). "
   "That result led to a design decision: we asked the Agents team for a structured answer format so that grading would not depend on parsing free text. For narrative answers we built an LLM judge and did not use it until it had been checked: "
   f"against two human raters it agreed on {jg['agree']} of {jg['points']} points (Cohen's κ = {jg['kappa']:.2f}) [8]. As a second check, our numeric grader and RAG's own grader, written separately, were compared on every sealed and XBRL question and disagreed on none.")
+P("A worked example shows the whole path. The gold question below has its answer computed from two XBRL revenue facts. The grader passes the correct answer and labels the agent's actual answer with its cause: the 18.3% is real, but it is the growth for the quarter, not the nine months.", after=3)
+for line in demo:
+    q = d.add_paragraph()
+    q.paragraph_format.left_indent, q.paragraph_format.space_after = Inches(0.3), Pt(0)
+    rr_ = q.add_run(line)
+    rr_.font.name, rr_.font.size = "Consolas", Pt(8.5)
+P("Output of Final Presentation/demo_grade_one.py, which runs the production grader on gold question EV1-030.", size=9.5, italic=True, after=8)
 d.add_heading("2.4 Sealed and generated test sets", 2)
 P("The most important change in approach came after round 1. Once teams had seen the gold questions, a high score on them could mean a better system or a system tuned to the test. We therefore added five sets that could not be tuned to (Table 2). "
   "For the sealed sets we published a hash of the question file before the run, fixed the settings in advance, and each system ran once.")
@@ -279,10 +293,19 @@ T("Table 2. The six test sets.", [
 ], [1.45, 0.8, 2.25, 2.0])
 d.add_heading("2.5 Running other teams' systems", 2)
 P("Our workspace could not reach GraphRAG's graph, the Agents' API or the Data team's database. Instead of waiting for access, we packaged each evaluation as a one-command kit that the owning team ran, returning the output files to us privately. "
-  "We pinned every commit and file hash, and re-ran what we could on shared stores to confirm the numbers (for example, 155 of 155 questions matched on GraphRAG's 20-filing store). Because the Data team keeps exports off GitHub and our repository is public, other teams' raw outputs stay in private folders and only scores are published.")
+  "We pinned every commit and file hash, and re-ran what we could on shared stores to confirm the numbers (for example, 155 of 155 questions matched on GraphRAG's 20-filing store). Because the Data team keeps exports off GitHub and our repository is public, other teams' raw outputs stay in private folders and only scores are published. Inside the team, each of the eight members owned one metric or interface (Appendix A), and each of the other teams had one named liaison, so that a question about a result always had one person to go to.")
 
 # ---------------- 3 ----------------
 d.add_heading("3. Results and Evidence of Accomplishments", 1)
+P("Table 3 is the final scorecard: the three systems on the four headline metrics, against the criteria we proposed in the protocol before the final runs. Sections 3.1 to 3.3 interpret each column.")
+T("Table 3. Final scorecard against the criteria proposed in the Benchmark & Experimental Protocol (95% intervals in brackets).", [
+    ("Metric and proposed criterion", "RAG", "GraphRAG (structured search)", "Full agent (frozen candidate)", "Criterion"),
+    ("Numeric accuracy: at least 0.90 on the holdout", f"{kn(g.h_num)} = {frac(g.h_num):.2f} [{wilson(g.h_num)}]", "Retrieval only; not applicable", f"{gr['correct_on_what_was_asked']} of {g.fa['n']} questions answered correctly; {llm['correct_on_what_was_asked']} of {llm['answered']} validated model answers correct", "Met by RAG; interval reaches below 0.90"),
+    ("Refusal: no invented figure for an unanswerable question", f"{kn(g.all_dec)} declined", "Not applicable", f"{kn(und)} declined", "Met by both"),
+    ("Evidence in the top 10: at least 0.85", f"{kn(k10[R])} = {frac(k10[R]):.2f} (keyword search, re-run)", f"{kn(k10[GR])} = {frac(k10[GR]):.2f}", f"Needed evidence returned for {kn(ev)} = {frac(ev):.2f}", f"Met only by the two together: {kn(k10[EI])} = {frac(k10[EI]):.2f}"),
+    ("Citation support: cited passages exist; at least 95% contain the figure", f"{kn(chunks_exist)} exist; figure in a cited passage {kn(fig_in_chunk)}", "Not applicable", f"Gold filing among the evidence for {kn(fil)}", "Met by RAG"),
+    ("Narrative: reported once the judge agrees with humans (κ at least 0.6)", f"κ = {jg['kappa']:.2f}; {kn(g.h_nar)} complete", "Not applicable", "Not scored", "Met"),
+], [1.75, 1.3, 1.05, 1.4, 1.0], size=8.5)
 d.add_heading("3.1 RAG: accurate on unseen questions, with known weak spots", 2)
 P(f"In round 1 (11/11) RAG gave the project its first answer-level result: 89 of 94 numbers right on Gold Set v2.2 and 12 of 12 unanswerable questions declined (Check-In 4). The sealed sets then tested whether that would hold on questions RAG had never seen (Figure 2). "
   f"It did: {kn(g.h_num)} numeric answers were right on the sealed holdout. The set is small, so the 95% interval is wide ({wilson(g.h_num)}) [6]. On the 645-filing index RAG scored {kn(xbg['numeric_accuracy_strict'])}, "
@@ -292,7 +315,10 @@ F("fig2_rag_sets.png", "Figure 2. RAG numeric accuracy across four test sets. Bl
 P(f"Three behaviours stayed strong on every set. Narrative answers stated every required point on {kn(g.h_nar)} sealed questions (17 of 18 with RAG's final version). Every question with no answer was declined: {kn(g.all_dec)} across the holdout and abstention sets. "
   f"And on the large index every answer cited the filing the gold answer uses ({kn(g.cite)}). The run cost about ${lat['cost_usd_per_question']:.3f} per question with a median response time of {lat['total_ms']['median'] / 1000:.1f} seconds (RAG's own logs, holdout A).")
 P(f"The cause labels explain the misses. Of {miss_b} misses on the 645-filing set, {xbg['labels']['false_refusal']} were refusals of answerable questions and {xbg['labels']['wrong_sign']} were sign errors, mostly cash payments reported as negative; only {xbg['labels']['wrong_value']} gave a wrong value. "
-  f"For an analyst this is the safer way to fail. On messy wording, giving RAG the correct filing raised the score from {g.d_none['k']} to {d_gold['k']} of {d_gold['n']}, so most of that loss comes from choosing the wrong filing, not from misreading it.")
+  f"For an analyst this is the safer way to fail. On messy wording, giving RAG the correct filing raised the score from {g.d_none['k']} to {d_gold['k']} of {d_gold['n']}, so most of that loss comes from choosing the wrong filing, not from misreading it. "
+  f"The drop on other companies is not explained by filing type alone: on the 645-filing set 10-Qs and 10-Ks scored alike ({kn(xbg['by_form']['10-Q'])} and {kn(xbg['by_form']['10-K'])}). "
+  f"Of the {c2['numeric_accuracy_strict']['n'] - c2['numeric_accuracy_strict']['k']} misses on those companies, {c2['labels']['false_refusal']} were refusals and {c2['labels']['wrong_value']} were wrong values, and RAG's own trace splits them evenly between retrieval ({c2['misses_by_rags_error_source']['retrieval']}) and reading ({c2['misses_by_rags_error_source']['reading']}). "
+  "Our reading is that the system was tuned on ten companies' reporting styles and is less sure of itself on the rest, which is a reason to widen the gold set (Section 5).")
 d.add_heading("3.2 RAG and GraphRAG are complementary", 2)
 P(f"We compared the two retrieval systems on the same questions with each team's own code (re-run 12/02 on the shared 20-filing store). RAG returned the needed evidence in its top ten results for {k10[R]['k']} of {k10[R]['n']} questions, GraphRAG's structured search for {k10[GR]['k']}, "
   f"and at least one of them for {k10[EI]['k']}. Only {ov['both']} questions were found by both; {ov['only_rag']} were found only by RAG and {ov['only_graphrag']} only by GraphRAG (Figure 3a). "
@@ -312,8 +338,8 @@ P(f"Figure 4 shows the cost of that caution. Of {g.fa['n']} answerable questions
   f"The Agents team responded with a safety gate on December 8 that withholds that calculation, and reports that it passed 8 of 8 live checks and 272 of 272 offline tests. We have not re-scored that build, and the team's own notes say the gate does not by itself establish higher accuracy. "
   f"Finally, routing depends on exact wording: when we reworded the preset questions, {rew['reached_the_use_case']} of {rew['n']} reached the graph tools. The Agents team had identified this limit and has named routing generalisation its main priority.")
 d.add_heading("3.4 How the findings advanced the project", 2)
-P("The purpose of evaluation is to change the system. Table 3 lists changes other teams made after our reports, with the re-score where one exists. We report sequence, not proof of cause: the teams did the engineering.")
-T("Table 3. Findings, the owning team's response, and the re-score.", [
+P("The purpose of evaluation is to change the system. Table 4 lists changes other teams made after our reports, with the re-score where one exists. We report sequence, not proof of cause: the teams did the engineering.")
+T("Table 4. Findings, the owning team's response, and the re-score.", [
     ("Our finding", "Owning team's response", "Re-score"),
     ("GraphRAG ranks the right figure first on 26 of 93 questions (round 1, 11/11)", "Ranking changes within two days (PRs #72, #76)", "60 of 93 at rank 1, no question lost (11/14)"),
     ("RAG narrative answers miss required points", "RAG final_v2 reader", f"{g.nar_dev[0]} → {g.nar_dev[1]} complete answers on the development set"),
@@ -334,17 +360,17 @@ B("Run kits turned our lack of access into a process the teams could repeat on e
 d.add_heading("4.2 Challenges", 2)
 P("For the first five weeks there was no system to test, and the project's dataset arrived more than four weeks into the semester. We used the time to build reference systems (a perfect system, a refuse-everything system and a simple no-LLM reader) so that the metrics and harness were proven before real output arrived, "
   "but the early benchmark had to be rebuilt twice when the company list changed. We had no API budget for an LLM judge until late, so narrative answers went ungraded through round 1; hand labels came first and RAG ran the judge with its own key. "
-  "The corpus also moved under the benchmark: the gold set was written for 21 filings and the final system searches 233. Coordination ran mostly through direct messages between team leads; a shared weekly leads meeting would have surfaced dependencies such as the corpus change earlier.")
+  "The corpus also moved under the benchmark: the gold set was written for 21 filings and the final system searches 233. Coordination ran mostly through direct messages between team leads; a shared weekly leads meeting would have surfaced dependencies such as the corpus change earlier. Within our own team, dividing work evenly among eight people was hard while there was no system to test; giving each member one metric to own, and later one liaison role, is what made the weekly rounds possible.")
 P("We also made errors of our own, and report them because they bear on how far the scores can be trusted: four evidence anchors that did not exist in the filing text, a precision rule stricter than the filing prints, two mislabelled questions, number matching that was too loose for per-share values, "
   "one early finding about GraphRAG that we withdrew when the team showed it was wrong, and one stale gold label that we excluded from the agent scores. Each fix has a test and a change-log entry.")
 d.add_heading("4.3 Limitations", 2)
 B("Each final system ran once on each sealed set. We report 95% intervals, but we did not measure run-to-run variation.", "Single runs.")
 B(f"The sealed holdout has {g.h_num['n']} numeric questions; the judge check rests on {jg['points']} points; the agent wrote only {out['answered']} answers.", "Small samples.")
-B(f"The gold set covers 21 of the 233 filings in the final corpus, and Microsoft accounts for 92 of the {g.n_ans} answerable questions.", "Coverage.")
+B(f"The gold set covers 21 of the 233 filings in the final corpus, and {msft} of the {g.n_ans} answerable questions are about Microsoft alone.", "Coverage.")
 B("GraphRAG's graph search was scored in round 1 only and was not re-run; the interface was not scored by us; end-to-end latency and cost were measured for RAG only.", "Not measured.")
 B("Results for the agent come from files the Agents team produced by running our kit; we verified their internal consistency but could not run the system ourselves.", "Dependence on other teams' runs.")
 d.add_heading("4.4 Demonstrated versus untested", 2)
-T("Table 4. What the evidence supports, and what remains open.", [
+T("Table 5. What the evidence supports, and what remains open.", [
     ("Demonstrated by our runs", "Incomplete or untested"),
     ("RAG answers unseen numeric questions accurately and declines unanswerable ones", "RAG on companies and wording far from the gold set (76% and 79%)"),
     ("RAG accuracy holds when the index grows from 20 to 645 filings", "Any system on the full 233-filing project corpus with a matching gold set"),
@@ -356,13 +382,13 @@ P("For the broader project, the findings say where the remaining risk sits. Evid
 
 # ---------------- 5 ----------------
 d.add_heading("5. Recommendations and Future Work", 1)
-P("Table 5 lists our recommendations in priority order. Each is tied to a finding in Section 3 and has a check that would show it is done.")
-T("Table 5. Recommendations.", [
-    ("#", "Recommendation", "Owner", "Evidence", "Done when"),
+P("Table 6 lists our recommendations in priority order. Each is tied to a finding in Section 3. The checks in the last column are our proposals, not targets the teams have agreed.")
+T("Table 6. Recommendations.", [
+    ("#", "Recommendation", "Owner", "Evidence", "Proposed check"),
     ("1", "Re-score the calculator safety gate with the 197-question kit", "Evaluation, Agents", f"All {len(gr['wrong'])} wrong answers came from this calculator", "Zero wrong-period answers; no loss of correct answers"),
     ("2", "Widen routing so that reworded questions reach the graph tools; use our 30 rewordings as the acceptance test", "Agents", f"{rew['reached_the_use_case']} of {rew['n']} rewordings routed", "At least 24 of 30 routed, with presets still 6 of 6"),
     ("3", "Raise the share of questions that end in a verified written answer", "Agents", f"{out['evidence_only']} of {g.fa['n']} stop at evidence", "More answers written with validated accuracy kept near 8 of 9"),
-    ("4", "Rebuild the gold set on all 233 filings and balance it across companies", "Evaluation, Data", "Gold covers 21 filings; Microsoft is 92 of 143", "New set with a published hash and change log"),
+    ("4", "Rebuild the gold set on all 233 filings and balance it across companies", "Evaluation, Data", f"Gold covers 21 filings; Microsoft alone is {msft} of {g.n_ans}", "New set with a published hash and change log"),
     ("5", "Route by question type: lookups to GraphRAG first, calculations and narrative to RAG", "Agents, RAG, GraphRAG", f"{ov['only_rag']} questions only RAG finds, {ov['only_graphrag']} only GraphRAG", "Combined coverage near 115 of 136 in the agent"),
     ("6", "RAG: reduce refusals of answerable questions, fix the sign convention for cash payments, and match misspelled company names", "RAG", f"{xbg['labels']['false_refusal']} refusals and {xbg['labels']['wrong_sign']} sign errors of {miss_b} misses; {g.d_none['k']} → {d_gold['k']} with the right filing", "Re-run of the XBRL and messy-wording sets"),
     ("7", "Run each system three times and log latency and token cost per question", "All teams", "Single runs; cost known for RAG only", "Variation and cost reported beside every score"),
